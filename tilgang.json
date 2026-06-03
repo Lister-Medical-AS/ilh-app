@@ -1,0 +1,9 @@
+{
+  "_om": "Tilgangsstyring for ILH. apenForAlle=false betyr at kun e-poster i 'godkjente' (eller domener i 'domener') kan logge inn. Legg til/fjern e-post her for a gi/fjerne tilgang - appen leser fila ved innlogging (ingen ny utrulling).",
+  "apenForAlle": false,
+  "godkjente": [
+    "matsh@sshf.no",
+    "mats@listermedical.no"
+  ],
+  "domener": []
+}

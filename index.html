@@ -1,0 +1,1600 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>ILH – Logg &amp; Styringsverktøy</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ILH">
+<meta name="application-name" content="ILH">
+<meta name="theme-color" content="#1a1a1a">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="stylesheet" href="leaflet.css">
+<style>
+/* ============================ DESIGN-TOKENS ============================ */
+:root{
+  --bg:#e9e7e1; --bg-glow1:rgba(24,95,165,.05); --bg-glow2:rgba(216,90,48,.045);
+  --surface:#ffffff; --surface-2:#f3f1ec;
+  --text:#1b1a17; --muted:#74726a; --line:#e4e0d8; --line-2:#d8d3ca;
+  --accent:#185FA5; --accent-ink:#0f4a85; --focus:rgba(24,95,165,.18);
+  --radius:16px;
+  --shadow:0 1px 2px rgba(20,19,16,.05),0 6px 20px -8px rgba(20,19,16,.14);
+  --shadow-lg:0 2px 6px rgba(20,19,16,.07),0 18px 40px -14px rgba(20,19,16,.24);
+  /* markørfarger */
+  --skadested:#D85A30; --ilko:#185FA5; --samleplass:#639922; --oppmarsj:#EF9F27;
+  --ambulanse:#1D9E75; --helikopter:#7F77DD; --fare:#E24B4A; --neutral:#888780;
+  /* triage */
+  --t-rod:#D85A30; --t-gul:#EF9F27; --t-gronn:#639922; --t-svart:#2C2C2A;
+}
+[data-theme="dark"]{
+  --bg:#131210; --bg-glow1:rgba(90,155,213,.06); --bg-glow2:rgba(216,90,48,.05);
+  --surface:#1e1d19; --surface-2:#26241f;
+  --text:#ece8e0; --muted:#9b988e; --line:#332f28; --line-2:#3e3930;
+  --accent:#6aa8e0; --accent-ink:#9cc6ee; --focus:rgba(106,168,224,.22);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -10px rgba(0,0,0,.6);
+  --shadow-lg:0 2px 8px rgba(0,0,0,.5),0 20px 44px -16px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Roboto,Arial,sans-serif;
+  font-size:15px; line-height:1.5; color:var(--text); -webkit-text-size-adjust:100%;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  background:
+    radial-gradient(1100px 540px at 102% -8%, var(--bg-glow1), transparent 60%),
+    radial-gradient(900px 480px at -6% 2%, var(--bg-glow2), transparent 55%),
+    var(--bg);
+  background-attachment:fixed;
+}
+body,.card,.topbar,.phases,.btn,.check,.phase-tab,input,select,textarea{
+  transition:background-color .25s ease,border-color .25s ease,color .25s ease,box-shadow .2s ease;
+}
+h1,h2,h3{font-weight:700}
+.muted{color:var(--muted)}
+.small{font-size:.82rem}
+::selection{background:rgba(24,95,165,.18)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:8px;border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:var(--muted);background-clip:padding-box}
+
+/* ============================ APPBAR ============================ */
+.appbar{position:sticky; top:0; z-index:30}
+.topbar{
+  background:linear-gradient(180deg,#262521,#171612); color:#f3f1ea;
+  display:flex; align-items:center; gap:.7rem; padding:.6rem 1.1rem; flex-wrap:wrap;
+  box-shadow:0 1px 0 rgba(255,255,255,.05),0 10px 30px -16px rgba(0,0,0,.6);
+  border-bottom:1px solid rgba(0,0,0,.45);
+}
+.topbar h1{font-size:1rem; margin:0; display:flex; align-items:center; gap:.55rem; font-weight:600; letter-spacing:.01em}
+.topbar .logo{
+  width:2rem; height:2rem; display:grid; place-items:center; border-radius:11px; font-size:1.05rem;
+  background:linear-gradient(150deg,#322f29,#1b1a16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 2px 6px rgba(0,0,0,.45);
+}
+.topbar .brand{font-weight:800; letter-spacing:.07em}
+.topbar h1 small{font-weight:400; font-size:.72rem; color:#b4b1a8; letter-spacing:.01em}
+.topbar .spacer{flex:1}
+.topbar .btn{
+  background:rgba(255,255,255,.06); color:#eceae3; border:1px solid rgba(255,255,255,.1);
+  font-weight:500; box-shadow:none;
+}
+.topbar .btn:hover{background:rgba(255,255,255,.13); border-color:rgba(255,255,255,.2)}
+.save-status{
+  font-size:.74rem; color:#b4b1a8; min-width:118px; text-align:right;
+  display:flex; align-items:center; gap:.4rem; justify-content:flex-end;
+}
+.save-status::before{content:''; width:7px; height:7px; border-radius:50%; background:#62c06d;
+  box-shadow:0 0 0 3px rgba(98,192,109,.2); flex:none}
+
+.phases{
+  background:var(--surface); display:flex; gap:.45rem; padding:.6rem 1.1rem;
+  overflow-x:auto; border-bottom:1px solid var(--line); scrollbar-width:thin;
+}
+.phases::-webkit-scrollbar{height:6px}
+.phase-tab{
+  --pc:#1a1a1a;
+  white-space:nowrap; border:1px solid var(--line); background:var(--surface); color:var(--text);
+  border-radius:999px; padding:.4rem .85rem .4rem .4rem; cursor:pointer; font:inherit;
+  font-weight:600; font-size:.9rem; display:flex; gap:.5rem; align-items:center;
+  box-shadow:0 1px 1.5px rgba(0,0,0,.03);
+}
+.phase-tab:nth-child(1){--pc:#185FA5}
+.phase-tab:nth-child(2){--pc:#639922}
+.phase-tab:nth-child(3){--pc:#D85A30}
+.phase-tab:nth-child(4){--pc:#7F77DD}
+.phase-tab:nth-child(5){--pc:#E24B4A}
+.phase-tab:nth-child(6){--pc:#1D9E75}
+.phase-tab:hover{border-color:var(--line-2); transform:translateY(-1px)}
+.phase-tab .pn{
+  width:1.55rem; height:1.55rem; display:inline-grid; place-items:center; border-radius:50%;
+  font-size:.78rem; font-weight:800; color:#fff; background:var(--pc);
+  box-shadow:0 2px 7px -2px color-mix(in srgb,var(--pc) 65%, transparent);
+}
+.phase-tab.active{background:#1a1a1a; color:#fff; border-color:#1a1a1a;
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--pc) 55%, transparent),0 6px 18px -8px rgba(0,0,0,.55)}
+.phase-tab.active .pn{background:var(--pc); box-shadow:0 0 0 2px rgba(255,255,255,.14)}
+
+/* fremdriftsindikator */
+.progress{display:flex; align-items:center; gap:.75rem; padding:.5rem 1.1rem;
+  background:var(--surface); border-bottom:1px solid var(--line)}
+.progress-label{font-size:.7rem; font-weight:800; text-transform:uppercase; letter-spacing:.07em;
+  color:var(--muted); flex:none}
+.progress-track{display:flex; gap:4px; flex:1; height:8px; min-width:0}
+.progress .seg{--sc:var(--accent); flex:1; background:var(--surface-2); border:1px solid var(--line);
+  border-radius:999px; overflow:hidden; cursor:pointer; transition:box-shadow .15s}
+.progress .seg:nth-child(1){--sc:#185FA5}
+.progress .seg:nth-child(2){--sc:#639922}
+.progress .seg:nth-child(3){--sc:#D85A30}
+.progress .seg:nth-child(4){--sc:#7F77DD}
+.progress .seg:nth-child(5){--sc:#E24B4A}
+.progress .seg:nth-child(6){--sc:#1D9E75}
+.progress .seg:hover{box-shadow:0 0 0 2px color-mix(in srgb,var(--sc) 35%, transparent)}
+.progress .seg.current{box-shadow:0 0 0 2px color-mix(in srgb,var(--sc) 65%, transparent)}
+.progress .seg i{display:block; height:100%; width:0; border-radius:999px;
+  background:var(--sc);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--sc) 72%, #ffffff),var(--sc));
+  transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.progress-pct{font-size:.78rem; font-weight:800; color:var(--text); flex:none; min-width:3.6ch;
+  text-align:right; font-variant-numeric:tabular-nums}
+
+/* ============================ LAYOUT ============================ */
+main{max-width:1020px; margin:0 auto; padding:1.3rem}
+.phase{display:none; --pa:var(--accent); animation:fade .22s ease}
+.phase[data-phase="1"]{--pa:#185FA5}
+.phase[data-phase="2"]{--pa:#639922}
+.phase[data-phase="3"]{--pa:#D85A30}
+.phase[data-phase="4"]{--pa:#7F77DD}
+.phase[data-phase="5"]{--pa:#E24B4A}
+.phase[data-phase="6"]{--pa:#1D9E75}
+.phase.active{display:block}
+@keyframes fade{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+
+.card{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  padding:1.15rem 1.3rem; margin-bottom:1.15rem; box-shadow:var(--shadow); position:relative;
+}
+.card h2{margin:.1rem 0 1rem; font-size:1.06rem; font-weight:700; letter-spacing:-.01em;
+  display:flex; align-items:center; gap:.6rem}
+.card h2::before{content:''; width:4px; height:1.15em; border-radius:3px; background:var(--pa); flex:none;
+  box-shadow:0 1px 6px -1px color-mix(in srgb,var(--pa) 70%, transparent)}
+.card h2 .num{
+  display:inline-grid; place-items:center; min-width:1.9rem; height:1.9rem; padding:0 .55rem;
+  background:var(--surface-2); color:var(--text); border:1px solid var(--line);
+  border-radius:10px; font-size:.82rem; font-weight:800; letter-spacing:.02em;
+}
+.card .hint{margin:-.55rem 0 1rem; font-size:.86rem; color:var(--muted); line-height:1.5}
+
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:.9rem}
+.grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:.9rem}
+.field{display:flex; flex-direction:column; gap:.35rem; margin-bottom:.3rem}
+.field.wide{grid-column:1/-1}
+.field label{font-size:.74rem; font-weight:700; color:var(--muted); letter-spacing:.04em; text-transform:uppercase}
+
+input,select,textarea,.inp{
+  width:100%; padding:.6rem .7rem; border:1px solid var(--line-2); border-radius:10px;
+  background:var(--surface); color:var(--text); font:inherit; font-size:.92rem;
+}
+input::placeholder,textarea::placeholder{color:var(--muted); opacity:.75}
+input:focus,select:focus,textarea:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--focus)}
+input[type=checkbox]{width:auto}
+input[type=color]{padding:3px; height:38px; cursor:pointer}
+input[type=range]{accent-color:var(--accent)}
+select{cursor:pointer}
+textarea{resize:vertical; min-height:80px; line-height:1.55}
+.mono{font-family:"Cascadia Code",ui-monospace,"SF Mono",Consolas,monospace; font-size:.86rem; line-height:1.6}
+
+/* knapper */
+.btn{background:var(--surface); border:1px solid var(--line-2); color:var(--text);
+  padding:.55rem .9rem; border-radius:10px; cursor:pointer; font:inherit; font-weight:600; font-size:.9rem;
+  display:inline-flex; align-items:center; gap:.4rem; box-shadow:0 1px 1.5px rgba(0,0,0,.04)}
+.btn:hover{background:var(--surface-2); border-color:var(--line-2)}
+.btn:active{transform:translateY(1px)}
+.btn.small{padding:.4rem .65rem; font-size:.82rem}
+.btn-accent{background:linear-gradient(180deg,#2670b8,#185FA5); color:#fff; border-color:transparent;
+  box-shadow:0 4px 12px -4px rgba(24,95,165,.5)}
+.btn-accent:hover{filter:brightness(1.07)}
+.btn-dark{background:linear-gradient(180deg,#2a2926,#1a1a1a); color:#fff; border-color:#141413;
+  box-shadow:0 4px 12px -5px rgba(0,0,0,.5)}
+.btn-dark:hover{filter:brightness(1.12)}
+.btn-danger{background:var(--surface); color:var(--fare); border-color:color-mix(in srgb,var(--fare) 45%,var(--line-2))}
+.btn-danger:hover{background:color-mix(in srgb,var(--fare) 10%,var(--surface)); border-color:var(--fare)}
+.btn-row{display:flex; flex-wrap:wrap; gap:.55rem; margin-top:.7rem}
+.icon-btn{background:transparent; border:1px solid var(--line-2); border-radius:9px; width:36px; height:36px;
+  cursor:pointer; color:var(--muted); font-size:1rem; line-height:1; display:grid; place-items:center; transition:.15s}
+.icon-btn:hover{color:#fff; background:var(--fare); border-color:var(--fare)}
+
+/* sjekklister */
+.check{display:flex; gap:.65rem; align-items:flex-start; padding:.65rem .8rem; border:1px solid var(--line);
+  border-radius:12px; background:var(--surface); cursor:pointer; margin-bottom:.45rem; user-select:none}
+.check:hover{background:var(--surface-2); border-color:var(--line-2)}
+.check input{width:21px; height:21px; margin-top:1px; accent-color:var(--samleplass); flex:none; cursor:pointer}
+.check span{transition:color .15s}
+.check.done{background:rgba(99,153,34,.13); border-color:rgba(99,153,34,.42)}
+.check.done span{text-decoration:line-through; color:var(--muted)}
+.henspe .check{border-left:4px solid var(--accent)}
+
+/* dynamiske rader */
+.res-row{display:grid; grid-template-columns:1fr 140px 38px; gap:.55rem; margin-bottom:.5rem; align-items:center}
+.res-row.mottak{grid-template-columns:150px 1fr 92px 38px}
+.res-row.marker{grid-template-columns:26px 130px 1fr 38px; align-items:center}
+.res-row .swatch{width:20px; height:20px; border-radius:50%; border:2px solid var(--surface);
+  box-shadow:0 0 0 1px var(--line-2),0 1px 3px rgba(0,0,0,.2)}
+.res-row .mtype{font-size:.86rem; font-weight:700}
+.sub-list{margin:.3rem 0 .2rem}
+.sub-head{font-size:.74rem; font-weight:800; margin:.9rem 0 .45rem; color:var(--muted);
+  text-transform:uppercase; letter-spacing:.06em; display:flex; align-items:center; gap:.55rem}
+.sub-head::after{content:''; flex:1; height:1px; background:var(--line)}
+
+/* ============================ KART ============================ */
+.map-toolbar{margin-bottom:.7rem}
+.chips{display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:.7rem}
+.chip{--c:var(--neutral);
+  display:flex; align-items:center; gap:.45rem; border:1px solid var(--line-2); background:var(--surface);
+  color:var(--text); border-radius:999px; padding:.34rem .7rem; cursor:pointer; font:inherit; font-size:.85rem; font-weight:600; transition:.15s}
+.chip:hover{background:var(--surface-2); transform:translateY(-1px)}
+.chip .dot{width:13px; height:13px; border-radius:50%; flex:none; box-shadow:0 0 0 2px rgba(0,0,0,.05)}
+.chip.active{border-color:var(--c); box-shadow:0 0 0 2px var(--c) inset,0 3px 10px -4px var(--c); font-weight:700}
+.tools{display:flex; flex-wrap:wrap; gap:.45rem; align-items:center}
+.tool-btn{border:1px solid var(--line-2); background:var(--surface); color:var(--text); border-radius:10px;
+  padding:.45rem .75rem; cursor:pointer; font:inherit; font-size:.85rem; font-weight:600; transition:.15s}
+.tool-btn:hover{background:var(--surface-2)}
+.tool-btn.active{background:linear-gradient(180deg,#2a2926,#1a1a1a); color:#fff; border-color:#141413;
+  box-shadow:0 3px 10px -4px rgba(0,0,0,.45)}
+.tool-sep{width:1px; align-self:stretch; min-height:28px; background:var(--line); margin:0 .25rem}
+.tool-inline{display:flex; align-items:center; gap:.4rem; font-size:.8rem; color:var(--muted); font-weight:600}
+.tool-inline input[type=color]{width:40px; height:34px; padding:2px}
+.tool-inline input[type=range]{width:96px}
+#toolStatus{font-size:.82rem; font-weight:700; margin:.6rem 0; color:var(--pa); display:flex; align-items:center; gap:.45rem}
+#toolStatus::before{content:'●'; font-size:.7rem}
+canvas.board{width:100%; height:auto; display:block; border:1px solid var(--line-2); border-radius:14px;
+  background:#f0ede8; touch-action:none; -webkit-user-select:none; user-select:none;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.06),0 2px 8px -3px rgba(0,0,0,.12)}
+#markerList{margin-top:.8rem}
+/* ekte kart (Leaflet) */
+#map{height:min(60vh,560px); position:relative; z-index:0; border-radius:14px;
+  border:1px solid var(--line-2); overflow:hidden;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.06),0 2px 8px -3px rgba(0,0,0,.12)}
+.leaflet-container{font-family:inherit; background:#aadaff}
+.geo-marker{background:transparent; border:0}
+.geo-marker .pin{width:30px; height:30px; border-radius:50%; border:3px solid #fff;
+  box-shadow:0 2px 6px rgba(0,0,0,.45); display:grid; place-items:center}
+.geo-marker .pin b{color:#fff; font-size:9px; font-weight:800; letter-spacing:.02em}
+.leaflet-tooltip.geo-lbl{background:rgba(255,255,255,.94); color:#1a1a1a; border:0; border-radius:6px;
+  font-weight:700; font-size:11px; padding:1px 6px; box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.leaflet-tooltip.geo-lbl::before{display:none}
+.kart-koord{display:block; margin-top:.35rem; font-size:.74rem; font-weight:700; color:var(--accent)}
+.kart-koord:empty{display:none}
+.bilde-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:.7rem; margin-top:.7rem}
+.bilde-item{position:relative; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--surface-2)}
+.bilde-item img{width:100%; height:130px; object-fit:cover; display:block}
+.bilde-item input{border:0; border-top:1px solid var(--line); border-radius:0; font-size:.8rem; padding:.45rem .55rem; background:var(--surface)}
+.bilde-item .del{position:absolute; top:6px; right:6px; width:30px; height:30px; border:0; border-radius:8px;
+  background:rgba(0,0,0,.55); color:#fff; cursor:pointer; font-size:.95rem; line-height:1}
+.bilde-item .del:hover{background:var(--fare)}
+
+/* ============================ TRIAGE ============================ */
+.triage-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:.9rem}
+.tri-card{--tc:var(--neutral);
+  position:relative; border-radius:16px; padding:1rem .85rem; color:#fff; text-align:center; overflow:hidden;
+  background:linear-gradient(155deg,rgba(255,255,255,.2),rgba(0,0,0,.16)),var(--tc);
+  box-shadow:0 10px 26px -12px var(--tc),inset 0 1px 0 rgba(255,255,255,.18)}
+.triage-grid .tri-card:nth-child(1){--tc:var(--t-rod)}
+.triage-grid .tri-card:nth-child(2){--tc:var(--t-gul)}
+.triage-grid .tri-card:nth-child(3){--tc:var(--t-gronn)}
+.triage-grid .tri-card:nth-child(4){--tc:var(--t-svart)}
+.tri-card .lbl{font-weight:800; letter-spacing:.04em; margin-bottom:.55rem; font-size:.82rem; text-shadow:0 1px 2px rgba(0,0,0,.22)}
+.tri-card .num-wrap{display:flex; align-items:center; justify-content:center; gap:.45rem}
+.tri-card input{width:66px; text-align:center; font-size:1.6rem; font-weight:800; padding:.15rem;
+  font-variant-numeric:tabular-nums; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.32);
+  color:#fff; border-radius:10px}
+.tri-card input:focus{box-shadow:0 0 0 3px rgba(255,255,255,.25); border-color:rgba(255,255,255,.6)}
+.tri-card .step{width:36px; height:36px; border-radius:10px; border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.14); color:#fff; font-size:1.35rem; cursor:pointer; line-height:1; transition:.12s}
+.tri-card .step:hover{background:rgba(255,255,255,.28)}
+.tri-card .step:active{transform:translateY(1px)}
+.triage-total{margin-top:1rem; display:flex; align-items:center; gap:1rem; padding:.9rem 1.1rem;
+  background:linear-gradient(180deg,var(--surface),var(--surface-2)); border:1px solid var(--line);
+  border-radius:14px; box-shadow:var(--shadow)}
+.triage-total .big{font-size:2.2rem; font-weight:800; line-height:1; font-variant-numeric:tabular-nums;
+  min-width:2.4ch; text-align:center; color:var(--accent);
+  background:linear-gradient(180deg,var(--accent),var(--accent-ink));
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
+.triage-total span:last-child{color:var(--muted); font-weight:600}
+
+/* ============================ DIV ============================ */
+.phase-nav{display:flex; justify-content:space-between; align-items:center; margin-top:.2rem; gap:.6rem}
+.toast{position:fixed; left:50%; bottom:1.4rem; transform:translateX(-50%) translateY(40px);
+  background:linear-gradient(180deg,#2a2926,#171612); color:#fff; padding:.7rem 1.2rem; border-radius:12px;
+  font-size:.9rem; font-weight:600; opacity:0; pointer-events:none;
+  transition:.28s cubic-bezier(.2,.8,.2,1); z-index:50;
+  box-shadow:0 12px 30px -10px rgba(0,0,0,.5); border:1px solid rgba(255,255,255,.08)}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+@media(max-width:760px){
+  .grid2,.grid3{grid-template-columns:1fr}
+  .triage-grid{grid-template-columns:1fr 1fr}
+  main{padding:.9rem}
+  .topbar h1 small{display:none}
+  .card{padding:1rem 1.05rem}
+  .user-badge{display:none}
+}
+
+/* ============================ INNLOGGING ============================ */
+#loginScreen{position:fixed; inset:0; z-index:100; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:clamp(1rem,4vh,2.6rem); padding:1.4rem 1rem; overflow:auto; background:#ffffff;}
+body.authed #loginScreen{display:none}
+body:not(.authed) .appbar, body:not(.authed) main{display:none}
+.login-logo-img{margin-top:auto; flex:none; width:auto; height:auto;
+  max-width:min(92vw,580px); max-height:44vh; object-fit:contain;
+  -webkit-user-select:none; user-select:none; -webkit-user-drag:none}
+.login-card{margin-bottom:auto; width:100%; max-width:min(96vw,1040px); background:#ffffff;
+  border:1px solid rgba(20,30,60,.14); border-radius:24px; padding:clamp(1.6rem,4vw,2.8rem); text-align:center;
+  box-shadow:0 20px 60px -18px rgba(20,30,60,.34)}
+.login-card h1{font-size:clamp(1.4rem,3vw,2.1rem); margin:0 0 .3rem; letter-spacing:-.01em; color:#16263f}
+.login-sub{margin:0 0 1.5rem; color:#5a6472; font-size:clamp(.9rem,1.5vw,1.05rem)}
+.login-grid{display:grid; gap:1rem; margin-bottom:1.2rem; text-align:left}
+.login-card .field{text-align:left; margin-bottom:0}
+.login-card .field label{color:#5a6472}
+@media (min-width:680px){
+  .login-grid{grid-template-columns:1fr 1fr; gap:1rem 1.4rem}
+  .login-grid .span2{grid-column:1/-1}
+}
+#loginScreen input{background:#fff; color:#16263f; border-color:rgba(20,30,60,.2)}
+#loginScreen input:focus{border-color:#2670b8; box-shadow:0 0 0 3px rgba(38,112,184,.18)}
+.login-btn{width:100%; max-width:440px; justify-content:center; margin:.6rem auto 0; padding:1rem; font-size:1.05rem}
+.login-err{color:#d23b3b; font-size:.85rem; font-weight:700; min-height:1.1em; margin:.2rem 0}
+.login-foot{margin:1.2rem 0 0; color:#5a6472; font-size:.8rem}
+/* alltid stablet: logo øverst, innloggingsinfo under (også i landskap) */
+@media (orientation:landscape){
+  .login-logo-img{max-height:22vh}
+}
+@media (max-width:600px){
+  .login-logo-img{max-height:34vh}
+}
+.user-badge{font-size:.74rem; color:#d8d6cd; display:flex; align-items:center; gap:.35rem; font-weight:600; white-space:nowrap}
+
+/* låst felt + e-postrader */
+.locked-field{display:flex; align-items:center; gap:.5rem; background:var(--surface-2);
+  border:1px solid var(--line-2); border-radius:10px; padding:0 .7rem}
+.locked-field .lock{color:var(--muted); font-size:.9rem; flex:none}
+.locked-field input{border:none; background:transparent; padding:.6rem 0; color:var(--muted); cursor:not-allowed; font-weight:600}
+.locked-field input:focus{box-shadow:none}
+.epost-row{display:grid; grid-template-columns:1fr 38px; gap:.55rem; margin-bottom:.5rem; align-items:center}
+
+/* ============================ iPad / PWA (app-modus) ============================ */
+html{-webkit-text-size-adjust:100%}
+body{overscroll-behavior:none; -webkit-tap-highlight-color:transparent}
+button,.btn,.tool-btn,.chip,.phase-tab,.check,.step,.icon-btn,.seg{
+  -webkit-touch-callout:none; touch-action:manipulation}
+canvas.board{-webkit-touch-callout:none}
+/* trygge soner (notch / home-indikator) i fullskjerm app-modus */
+.topbar{padding-top:calc(.6rem + env(safe-area-inset-top));
+  padding-left:calc(1.1rem + env(safe-area-inset-left));
+  padding-right:calc(1.1rem + env(safe-area-inset-right))}
+.progress,.phases{padding-left:calc(1.1rem + env(safe-area-inset-left));
+  padding-right:calc(1.1rem + env(safe-area-inset-right))}
+main{padding-left:calc(1.3rem + env(safe-area-inset-left));
+  padding-right:calc(1.3rem + env(safe-area-inset-right));
+  padding-bottom:calc(1.3rem + env(safe-area-inset-bottom))}
+.toast{bottom:calc(1.4rem + env(safe-area-inset-bottom))}
+#loginScreen{padding-top:calc(1.2rem + env(safe-area-inset-top));
+  padding-bottom:calc(1.2rem + env(safe-area-inset-bottom))}
+/* større touch-mål på berøringsskjerm (iPad) */
+@media (pointer:coarse){
+  input,select,textarea,.inp{font-size:16px; padding:.7rem .75rem}  /* 16px hindrer iOS auto-zoom */
+  .btn{padding:.7rem 1rem}
+  .tool-btn,.chip{padding:.6rem .9rem}
+  .icon-btn{width:44px; height:44px}
+  .tri-card .step{width:46px; height:46px; font-size:1.5rem}
+  .tri-card input{width:74px}
+  .check{padding:.8rem .85rem}
+  .check input{width:26px; height:26px}
+  .phase-tab{padding:.55rem 1rem .55rem .5rem}
+  .res-row,.epost-row{gap:.65rem}
+}
+/* litt bredere på store iPad-skjermer i landskap */
+@media (min-width:1080px){main{max-width:1100px}}
+/* installasjons-tips (iOS Safari) */
+.ios-install{position:fixed; left:50%; transform:translateX(-50%);
+  bottom:calc(1rem + env(safe-area-inset-bottom)); z-index:120;
+  display:flex; align-items:center; gap:.7rem; max-width:min(92vw,470px);
+  background:linear-gradient(180deg,#2a2926,#171612); color:#fff;
+  padding:.7rem .85rem; border-radius:14px; font-size:.82rem; font-weight:600; line-height:1.35;
+  box-shadow:0 14px 34px -12px rgba(0,0,0,.6); border:1px solid rgba(255,255,255,.12)}
+.ios-install b{font-weight:800}
+.ios-install .btn{flex:none; background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.22)}
+.ios-install[hidden]{display:none}
+
+/* ============================ UTSKRIFT ============================ */
+#printReport{display:none}
+@media print{
+  *{-webkit-print-color-adjust:exact !important; print-color-adjust:exact !important}
+  .appbar, main, .toast{display:none !important}
+  #printReport{display:block !important; color:#000; font-size:11px}
+  @page{margin:14mm}
+  html,body{background:#fff}
+  #printReport h1{font-size:18px; margin:0 0 2px}
+  #printReport h2{font-size:13px; border-bottom:1.5px solid #000; padding-bottom:2px; margin:14px 0 6px}
+  #printReport h3{font-size:12px; margin:8px 0 3px}
+  .rep-meta{display:grid; grid-template-columns:1fr 1fr 1fr; gap:2px 16px}
+  .rep-meta div{padding:1px 0}
+  .rep-meta b{display:inline-block; min-width:120px}
+  .rep-tab{width:100%; border-collapse:collapse; margin:4px 0}
+  .rep-tab th,.rep-tab td{border:1px solid #777; padding:3px 6px; text-align:left; font-size:10.5px}
+  .rep-tab th{background:#e8e8e8}
+  .rep-sw{display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:5px; vertical-align:middle; border:1px solid #000}
+  .rep-triwrap{display:flex; gap:8px; margin:6px 0}
+  .rep-tri{flex:1; color:#fff; text-align:center; padding:8px 4px; border-radius:6px; border:1px solid #000}
+  .rep-tri-n{font-size:20px; font-weight:800}
+  .rep-total{font-size:13px; font-weight:700; margin-top:4px}
+  .rep-check{list-style:none; padding:0; margin:0; columns:2}
+  .rep-check li{font-size:10.5px; padding:1px 0; break-inside:avoid}
+  .rep-log{white-space:pre-wrap; font-family:ui-monospace,Consolas,monospace; font-size:10px;
+    border:1px solid #777; padding:6px; border-radius:4px}
+  .rep-img{max-width:100%; border:1px solid #777; border-radius:4px; margin-top:4px}
+  .rep-bilder{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px}
+  .rep-bilder figure{margin:0; break-inside:avoid}
+  .rep-bilder img{width:100%; border:1px solid #777; border-radius:4px}
+  .rep-bilder figcaption{font-size:9.5px; color:#333; padding:2px 0}
+  .rep-cols{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  .rep-sign{margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:30px}
+  .rep-sign div{border-top:1px solid #000; padding-top:3px}
+  .muted{color:#555}
+}
+</style>
+</head>
+<body>
+
+<div id="loginScreen">
+  <img class="login-logo-img" src="ilh-logo.png" alt="ILH – Innsatsleder Helse · Lister Medical">
+  <form class="login-card" onsubmit="doLogin(event)">
+    <h1>Logg inn</h1>
+    <p class="login-sub">Bruk foretaks-e-posten din for å åpne verktøyet</p>
+    <div class="login-grid">
+      <div class="field"><label for="login_navn">Navn</label><input id="login_navn" autocomplete="name" placeholder="Ditt navn" required></div>
+      <div class="field"><label for="login_epost">Foretaks-e-post</label><input id="login_epost" type="email" autocomplete="email" placeholder="navn@foretak.no" required></div>
+      <div class="field span2"><label for="login_sted">Tjenestested / enhet</label><input id="login_sted" placeholder="f.eks. Ambulanse Nord"></div>
+      <div class="field span2" id="kodeField" hidden><label for="login_kode">Tilgangskode</label><input id="login_kode" type="password" placeholder="Tilgangskode"></div>
+    </div>
+    <div class="login-err" id="loginErr"></div>
+    <button class="btn btn-accent login-btn" type="submit">Logg inn →</button>
+    <p class="login-foot">🔒 Data lagres kun lokalt i nettleseren din.</p>
+  </form>
+</div>
+
+<header class="appbar">
+  <div class="topbar">
+    <h1><span class="logo">🚑</span> <span class="brand">ILH</span> <small>Innsatsleder Helse · Logg &amp; styring</small></h1>
+    <span class="spacer"></span>
+    <span class="save-status" id="saveStatus">Ikke lagret ennå</span>
+    <button class="btn" onclick="manualSave()">💾 Lagre</button>
+    <button class="btn" onclick="exportJSON()">⬇ JSON</button>
+    <button class="btn" onclick="printReport()">🖨 Rapport</button>
+    <button class="btn" onclick="resetAll()">↺ Nullstill</button>
+    <button class="btn" id="themeBtn" onclick="toggleTheme()" title="Bytt tema">🌙</button>
+    <span class="user-badge" id="userBadge"></span>
+    <button class="btn" onclick="logout()" title="Logg ut">⎋ Logg ut</button>
+  </div>
+  <div class="progress" aria-label="Fremdrift gjennom fasene">
+    <span class="progress-label">Fremdrift</span>
+    <div class="progress-track">
+      <span class="seg" title="1 · Utrykning" onclick="showPhase(1)"><i></i></span>
+      <span class="seg" title="2 · Ressurser" onclick="showPhase(2)"><i></i></span>
+      <span class="seg" title="3 · Kart" onclick="showPhase(3)"><i></i></span>
+      <span class="seg" title="4 · Drift" onclick="showPhase(4)"><i></i></span>
+      <span class="seg" title="5 · Pasienter" onclick="showPhase(5)"><i></i></span>
+      <span class="seg" title="6 · Normalisering" onclick="showPhase(6)"><i></i></span>
+    </div>
+    <span class="progress-pct" id="progressPct">0 %</span>
+  </div>
+  <nav class="phases" id="phaseTabs">
+    <button class="phase-tab" data-phase="1" onclick="showPhase(1)"><span class="pn">1</span>Utrykning</button>
+    <button class="phase-tab" data-phase="2" onclick="showPhase(2)"><span class="pn">2</span>Ressurser</button>
+    <button class="phase-tab" data-phase="3" onclick="showPhase(3)"><span class="pn">3</span>Kart</button>
+    <button class="phase-tab" data-phase="4" onclick="showPhase(4)"><span class="pn">4</span>Drift</button>
+    <button class="phase-tab" data-phase="5" onclick="showPhase(5)"><span class="pn">5</span>Pasienter</button>
+    <button class="phase-tab" data-phase="6" onclick="showPhase(6)"><span class="pn">6</span>Normalisering</button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ===================== FASE 1: UTRYKNING ===================== -->
+  <section class="phase" data-phase="1">
+    <div class="card henspe">
+      <h2><span class="num">HENSPE</span> Huskeliste – innledende melding</h2>
+      <p class="hint">Innhent og bekreft situasjonsbildet ved ankomst. Kryss av etter hvert som punktene er avklart.</p>
+      <div id="chk_henspe"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">1</span> Hendelsesinformasjon</h2>
+      <div class="grid3">
+        <div class="field"><label for="amis">AMIS-nr</label><input id="amis" placeholder="f.eks. 2026-12345"></div>
+        <div class="field"><label for="dato">Dato</label><input id="dato" type="date"></div>
+        <div class="field"><label for="kl">Klokkeslett</label><input id="kl" type="time"></div>
+        <div class="field"><label for="niva">Beredskapsnivå</label>
+          <select id="niva">
+            <option value="">— velg —</option>
+            <option>Grønn beredskap</option>
+            <option>Gul beredskap</option>
+            <option>Rød beredskap</option>
+          </select>
+        </div>
+        <div class="field"><label for="hendelsestype">Hendelsestype</label>
+          <select id="hendelsestype">
+            <option value="">— velg —</option>
+            <option>PLIVO</option>
+            <option>CBRNE</option>
+            <option>Trafikkulykke</option>
+            <option>Brann</option>
+            <option>Drukning</option>
+            <option>Skred / ras</option>
+            <option>Masseskadehendelse</option>
+            <option>Industri-/arbeidsulykke</option>
+            <option>Togulykke</option>
+            <option>Flyulykke</option>
+            <option>Akutt sykdom</option>
+            <option>Event / arrangement</option>
+            <option>Annet</option>
+          </select>
+        </div>
+        <div class="field"><label for="ilhId">ILH ID / kallesignal</label><input id="ilhId" placeholder="f.eks. Helse 1-0"></div>
+        <div class="field"><label for="ilhNavn">ILH navn</label><input id="ilhNavn" placeholder="Navn på innsatsleder helse"></div>
+        <div class="field wide"><label for="hendelse">Hendelse / kort beskrivelse</label>
+          <textarea id="hendelse" placeholder="Hva har skjedd, hvor og omfang"></textarea></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">📻</span> Talegrupper</h2>
+      <div class="grid3">
+        <div class="field"><label for="tg_helse">Helse</label><input id="tg_helse" placeholder="f.eks. Helse Innsats 1"></div>
+        <div class="field"><label for="tg_samvirke">Samvirke</label><input id="tg_samvirke" placeholder="f.eks. BAPS 1"></div>
+        <div class="field"><label for="tg_andre">Andre</label><input id="tg_andre" placeholder="Øvrige talegrupper"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">✓</span> Sjekkliste – utrykning</h2>
+      <div id="chk_fase1"></div>
+    </div>
+    <div class="phase-nav"><span></span><button class="btn btn-dark" onclick="showPhase(2)">Neste: Ressurser →</button></div>
+  </section>
+
+  <!-- ===================== FASE 2: RESSURSER ===================== -->
+  <section class="phase" data-phase="2">
+    <div class="card">
+      <h2><span class="num">2</span> Delledere</h2>
+      <div class="grid2">
+        <div class="field"><label for="dl_ambulanse">Delleder ambulanse</label><input id="dl_ambulanse"></div>
+        <div class="field"><label for="dl_samleplass">Delleder samleplass</label><input id="dl_samleplass"></div>
+        <div class="field"><label for="dl_oppmarsj">Delleder oppmarsj</label><input id="dl_oppmarsj"></div>
+        <div class="field"><label for="dl_evakuering">Delleder evakuering</label><input id="dl_evakuering"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">📍</span> VOS – Vei, Oppmarsj, Samleplass</h2>
+      <p class="hint">Plotter du «Vei inn»/«Vei ut» på kartet, vises koordinatene automatisk under feltene her.</p>
+      <div class="grid3">
+        <div class="field"><label for="vos_vei_inn">Vei inn</label><input id="vos_vei_inn" placeholder="Beskrivelse (adkomst)"><span class="kart-koord" id="veiInnKoord"></span></div>
+        <div class="field"><label for="vos_vei_ut">Vei ut</label><input id="vos_vei_ut" placeholder="Beskrivelse (rømningsvei)"><span class="kart-koord" id="veiUtKoord"></span></div>
+        <div class="field"><label for="vos_oppmarsj">Oppmarsjområde</label><input id="vos_oppmarsj"></div>
+        <div class="field"><label for="vos_samleplass">Samleplass skadde</label><input id="vos_samleplass"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">🚑</span> Ressurser</h2>
+      <div class="sub-list">
+        <div class="sub-head">Ambulanser</div>
+        <div id="list_amb"></div>
+        <button class="btn" onclick="addRes('ambulanser')">+ Legg til ambulanse</button>
+      </div>
+      <div class="sub-list">
+        <div class="sub-head">Helikopter</div>
+        <div id="list_heli"></div>
+        <button class="btn" onclick="addRes('helikopter')">+ Legg til helikopter</button>
+      </div>
+      <div class="sub-list">
+        <div class="sub-head">Annet (brann, politi, frivillige m.m.)</div>
+        <div id="list_annet"></div>
+        <button class="btn" onclick="addRes('annet')">+ Legg til ressurs</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">⚕️</span> Medisinsk leder helse</h2>
+      <div class="grid2">
+        <div class="field"><label for="ml_navn">Navn</label><input id="ml_navn"></div>
+        <div class="field"><label>&nbsp;</label>
+          <label class="check" style="margin:0"><input type="checkbox" id="ml_nyLeder"><span>Medisinsk leder er overtatt av annen / ny leder utpekt</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">✓</span> Sjekkliste – ressurser</h2>
+      <div id="chk_fase2"></div>
+    </div>
+    <div class="phase-nav"><button class="btn" onclick="showPhase(1)">← Utrykning</button><button class="btn btn-dark" onclick="showPhase(3)">Neste: Kart →</button></div>
+  </section>
+
+  <!-- ===================== FASE 3: KART ===================== -->
+  <section class="phase" data-phase="3">
+    <div class="card">
+      <h2><span class="num">3</span> Situasjonskart</h2>
+      <p class="hint">Kartet sentreres på din posisjon (GPS). Velg en markørtype og trykk på kartet for å plassere. Dra en markør for å flytte, eller velg «Slett» og trykk på en markør.</p>
+      <div class="map-toolbar">
+        <div class="chips" id="markerChips"></div>
+        <div class="tools">
+          <button class="tool-btn" id="locBtn" onclick="locateMe()">📍 Min posisjon</button>
+          <button class="tool-btn" data-tool="delete" onclick="setTool('delete')">🗑 Slett</button>
+          <span class="tool-sep"></span>
+          <button class="btn small" onclick="clearMarkers()">Fjern markører</button>
+        </div>
+        <div id="toolStatus"></div>
+      </div>
+      <div id="map"></div>
+      <div id="markerList"></div>
+      <div class="field wide" style="margin-top:.8rem">
+        <label for="kart_notater">Kartnotater</label>
+        <textarea id="kart_notater" placeholder="Beskrivelse av soner, akser, vindretning, fareområder m.m."></textarea>
+      </div>
+    </div>
+    <div class="phase-nav"><button class="btn" onclick="showPhase(2)">← Ressurser</button><button class="btn btn-dark" onclick="showPhase(4)">Neste: Drift →</button></div>
+  </section>
+
+  <!-- ===================== FASE 4: DRIFT ===================== -->
+  <section class="phase" data-phase="4">
+    <div class="card">
+      <h2><span class="num">4</span> Løpende logg</h2>
+      <div class="res-row" style="grid-template-columns:1fr auto">
+        <input id="logg_input" placeholder="Ny hendelse / beslutning – Enter for å legge til med tidsstempel">
+        <button class="btn btn-accent" onclick="addLogg()">+ Logg</button>
+      </div>
+      <textarea id="logg" class="mono" style="min-height:200px; margin-top:.6rem" placeholder="[DD.MM TT:MM:SS] hendelse ..."></textarea>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">🧭</span> Situasjonsvurderinger</h2>
+      <textarea id="vurderinger" style="min-height:120px" placeholder="Risiko, prioriteringer, behov, plan videre ..."></textarea>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">📷</span> Bilder / dokumentasjon</h2>
+      <p class="hint">Ta bilder av skadested, ressurser m.m. Bildene blir med i den ferdige rapporten. Lagres lokalt på enheten.</p>
+      <input type="file" id="bildeInput" accept="image/*" multiple hidden>
+      <div class="btn-row">
+        <button class="btn btn-accent" onclick="document.getElementById('bildeInput').click()">📷 Legg til bilde</button>
+      </div>
+      <div id="bildeListe" class="bilde-grid"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">✓</span> Utstyrssjekk</h2>
+      <div id="chk_utstyr"></div>
+    </div>
+    <div class="phase-nav"><button class="btn" onclick="showPhase(3)">← Kart</button><button class="btn btn-dark" onclick="showPhase(5)">Neste: Pasienter →</button></div>
+  </section>
+
+  <!-- ===================== FASE 5: PASIENTER ===================== -->
+  <section class="phase" data-phase="5">
+    <div class="card">
+      <h2><span class="num">5</span> Triagestatus</h2>
+      <div class="triage-grid">
+        <div class="tri-card">
+          <div class="lbl">RØD – Akutt</div>
+          <div class="num-wrap"><button class="step" onclick="stepTriage('p_rod',-1)">−</button>
+            <input type="number" id="p_rod" min="0" value="0"><button class="step" onclick="stepTriage('p_rod',1)">+</button></div>
+        </div>
+        <div class="tri-card">
+          <div class="lbl">GUL – Haster</div>
+          <div class="num-wrap"><button class="step" onclick="stepTriage('p_gul',-1)">−</button>
+            <input type="number" id="p_gul" min="0" value="0"><button class="step" onclick="stepTriage('p_gul',1)">+</button></div>
+        </div>
+        <div class="tri-card">
+          <div class="lbl">GRØNN – Lett</div>
+          <div class="num-wrap"><button class="step" onclick="stepTriage('p_gronn',-1)">−</button>
+            <input type="number" id="p_gronn" min="0" value="0"><button class="step" onclick="stepTriage('p_gronn',1)">+</button></div>
+        </div>
+        <div class="tri-card">
+          <div class="lbl">SVART – Død</div>
+          <div class="num-wrap"><button class="step" onclick="stepTriage('p_svart',-1)">−</button>
+            <input type="number" id="p_svart" min="0" value="0"><button class="step" onclick="stepTriage('p_svart',1)">+</button></div>
+        </div>
+      </div>
+      <div class="triage-total">
+        <span class="big" id="triageTotal">0</span>
+        <span>Totalt registrerte pasienter</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">🏥</span> Mottakssteder</h2>
+      <div id="list_mottak"></div>
+      <button class="btn" onclick="addMottak()">+ Legg til mottakssted</button>
+    </div>
+    <div class="phase-nav"><button class="btn" onclick="showPhase(4)">← Drift</button><button class="btn btn-dark" onclick="showPhase(6)">Neste: Normalisering →</button></div>
+  </section>
+
+  <!-- ===================== FASE 6: NORMALISERING ===================== -->
+  <section class="phase" data-phase="6">
+    <div class="card">
+      <h2><span class="num">6</span> Sjekkliste – normalisering</h2>
+      <div id="chk_normalisering"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">🏁</span> Avslutning</h2>
+      <div class="grid3">
+        <div class="field"><label for="av_tid">Avsluttet kl</label><input id="av_tid" type="time"></div>
+        <div class="field"><label for="av_ferdigAv">Ferdigstilt av</label><input id="av_ferdigAv"></div>
+        <div class="field"><label for="av_sign">Signatur</label><input id="av_sign" placeholder="Sign."></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-accent" onclick="printReport()">🖨 Skriv ut rapport</button>
+        <button class="btn" onclick="exportJSON()">⬇ Eksporter JSON</button>
+        <button class="btn btn-danger" onclick="resetAll()">↺ Nullstill rapport</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">📤</span> Send inn rapport</h2>
+      <p class="hint">Rapporten lages som PDF og åpnes i e-postklienten din med mottakerne ferdig utfylt. E-posten sendes fra kontoen e-postklienten din er innlogget med (din foretaks-e-post). Husk å legge ved PDF-en før du sender.</p>
+      <div class="field">
+        <label for="fastMottaker">Fast mottaker (låst)</label>
+        <div class="locked-field"><span class="lock">🔒</span><input id="fastMottaker" type="email" readonly tabindex="-1"></div>
+      </div>
+      <div class="sub-head">Flere mottakere</div>
+      <div id="list_epost"></div>
+      <button class="btn" onclick="addMottaker()">+ Legg til e-postadresse</button>
+      <div class="btn-row">
+        <button class="btn btn-accent" onclick="sendInn()">📤 Send inn rapport</button>
+      </div>
+      <p class="hint" id="innsendingStatus" style="margin-top:.7rem"></p>
+    </div>
+    <div class="phase-nav"><button class="btn" onclick="showPhase(5)">← Pasienter</button><span></span></div>
+  </section>
+
+</main>
+
+<div id="printReport"></div>
+<div class="toast" id="toast"></div>
+<div class="ios-install" id="iosInstall" hidden>
+  <span>📲 Installer som app: trykk <b>Del</b>-knappen og «<b>Legg til på Hjem-skjerm</b>».</span>
+  <button class="btn small" onclick="dismissInstall()">Lukk</button>
+</div>
+
+<script src="leaflet.js"></script>
+<script>
+'use strict';
+/* ============================ HJELPEFUNKSJONER ============================ */
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,'0');
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function nowTime(){const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes());}
+function nowSec(){const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());}
+function ts(){const d=new Date();return pad(d.getDate())+'.'+pad(d.getMonth()+1)+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());}
+function todayISO(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+
+const STORE_KEY='ilh_rapport';
+const THEME_KEY='ilh_theme';
+const SESSION_KEY='ilh_session';
+
+/* ============================ KUNDEKONFIG (endres per kunde) ============================ */
+const KONFIG = {
+  fastMottaker: '',                  // LÅST e-postmottaker (tom = ikke konfigurert ennå). Sett per kunde her.
+  tilgangskode: '',                  // valgfri felles tilgangskode for innlogging (tom = ingen kode kreves)
+  krevTilgang: true,                 // krev at e-posten er godkjent (styres av tilgang.json — se apenForAlle)
+  godkjenteEpost: ['matsh@sshf.no','mats@listermedical.no'], // innebygd reserve om tilgang.json ikke kan lastes
+  tilgangKontakt: 'Lister Medical'   // vises i «be om tilgang»-meldingen
+};
+let session = null;
+
+/* ============================ MARKØRTYPER ============================ */
+const MARKER_TYPES=[
+  {key:'skadested', navn:'Skadested',  kort:'SKA',  color:'#D85A30'},
+  {key:'ilko',      navn:'ILKO',       kort:'ILKO', color:'#185FA5'},
+  {key:'samleplass',navn:'Samleplass', kort:'SAM',  color:'#639922'},
+  {key:'oppmarsj',  navn:'Oppmarsj',   kort:'OPP',  color:'#EF9F27'},
+  {key:'ambulanse', navn:'Ambulanse',  kort:'AMB',  color:'#1D9E75'},
+  {key:'helikopter',navn:'Helikopter', kort:'HELI', color:'#7F77DD'},
+  {key:'politi',    navn:'Politi',     kort:'POL',  color:'#1b2a6b'},
+  {key:'brann',     navn:'Brann',      kort:'BRN',  color:'#C0392B'},
+  {key:'vei_inn',   navn:'Vei inn',    kort:'INN',  color:'#888780'},
+  {key:'vei_ut',    navn:'Vei ut',     kort:'UT',   color:'#888780'},
+  {key:'fareomrade',navn:'Fareområde', kort:'FARE', color:'#E24B4A'},
+  {key:'annet',     navn:'Annet',      kort:'ANN',  color:'#888780'}
+];
+
+/* ============================ SJEKKLISTER ============================ */
+const CHK={
+  henspe:[
+    'H – Hva har hendt?',
+    'E – Eksakt stedsangivelse',
+    'N – Nødvendige ressurser rekvirert',
+    'S – Skadeomfang / sikkerhet vurdert',
+    'P – Personer: antall skadde og involverte',
+    'E – Etablert ledelse og samband'
+  ],
+  fase1:[
+    'Meldt på hos AMK 113',
+    'Egensikkerhet vurdert (CBRNE, trafikk, brann)',
+    'Markeringsvest «Innsatsleder Helse» tatt på',
+    'Situasjonsrapport mottatt (HENSPE)',
+    'Talegrupper etablert og kontrollert',
+    'Overtatt ILH-funksjon og meldt klar til AMK'
+  ],
+  fase2:[
+    'Delledere utpekt',
+    'VOS (vei inn/ut, oppmarsj, samleplass) definert',
+    'Ankomne ressurser registrert',
+    'Medisinsk leder helse avklart',
+    'Behov for forsterkning meldt AMK',
+    'Forsyningslinje for utstyr etablert'
+  ],
+  utstyr:[
+    'Markeringsvester delt ut',
+    'Samband testet på alle talegrupper',
+    'Triagelapper og -utstyr tilgjengelig',
+    'Båre- og bæreutstyr klart',
+    'Oksygen og medisinsk forbruksmateriell',
+    'Samleplass for skadde etablert og merket'
+  ],
+  normalisering:[
+    'Alle pasienter triagert og evakuert',
+    'Samleplass avviklet',
+    'Ressurser frigjort og dimittert',
+    'Utstyr samlet, talt og kontrollert',
+    'Debrief / defusing gjennomført',
+    'Logg og rapport ferdigstilt',
+    'Hendelsen overlevert / avsluttet hos AMK'
+  ]
+};
+
+/* ============================ DATAMODELL ============================ */
+function defaultModel(){
+  return {
+    meta:{amis:'', dato:todayISO(), kl:nowTime(), niva:'', hendelsestype:'', hendelse:'', ilhId:'', ilhNavn:''},
+    talegrupper:{helse:'', samvirke:'', andre:''},
+    delledere:{ambulanse:'', samleplass:'', oppmarsj:'', evakuering:''},
+    vos:{veiInn:'', veiUt:'', oppmarsj:'', samleplass:''},
+    ressurser:{ambulanser:[], helikopter:[], annet:[]},
+    medisinskLeder:{navn:'', nyLeder:false},
+    kart:{markorer:[], notater:'', senter:null},
+    logg:'',
+    vurderinger:'',
+    bilder:[],
+    pasienter:{rod:0, gul:0, gronn:0, svart:0, mottakssteder:[]},
+    sjekklister:{fase1:[], fase2:[], normalisering:[], utstyr:[], henspe:[]},
+    innsending:{mottakere:[], tid:'', sendtAv:'', avsenderEpost:''},
+    avslutning:{tid:'', ferdigAv:'', sign:''}
+  };
+}
+let data = defaultModel();
+
+/* felt-id  ->  sti i modellen */
+const FIELD_MAP={
+  amis:'meta.amis', dato:'meta.dato', kl:'meta.kl', niva:'meta.niva',
+  hendelsestype:'meta.hendelsestype', hendelse:'meta.hendelse', ilhId:'meta.ilhId', ilhNavn:'meta.ilhNavn',
+  tg_helse:'talegrupper.helse', tg_samvirke:'talegrupper.samvirke', tg_andre:'talegrupper.andre',
+  dl_ambulanse:'delledere.ambulanse', dl_samleplass:'delledere.samleplass',
+  dl_oppmarsj:'delledere.oppmarsj', dl_evakuering:'delledere.evakuering',
+  vos_vei_inn:'vos.veiInn', vos_vei_ut:'vos.veiUt', vos_oppmarsj:'vos.oppmarsj', vos_samleplass:'vos.samleplass',
+  ml_navn:'medisinskLeder.navn', ml_nyLeder:'medisinskLeder.nyLeder',
+  kart_notater:'kart.notater', logg:'logg', vurderinger:'vurderinger',
+  p_rod:'pasienter.rod', p_gul:'pasienter.gul', p_gronn:'pasienter.gronn', p_svart:'pasienter.svart',
+  av_tid:'avslutning.tid', av_ferdigAv:'avslutning.ferdigAv', av_sign:'avslutning.sign'
+};
+
+function getPath(o,p){return p.split('.').reduce((a,k)=> (a&&a[k]!==undefined)?a[k]:'', o);}
+function setPath(o,p,v){const ks=p.split('.');let c=o;for(let i=0;i<ks.length-1;i++){if(c[ks[i]]==null)c[ks[i]]={};c=c[ks[i]];}c[ks[ks.length-1]]=v;}
+
+function syncScalars(){
+  for(const id in FIELD_MAP){
+    const el=$(id); if(!el) continue; let v;
+    if(el.type==='checkbox') v=el.checked;
+    else if(el.type==='number') v=(el.value===''?0:Number(el.value));
+    else v=el.value;
+    setPath(data,FIELD_MAP[id],v);
+  }
+}
+function renderScalars(){
+  for(const id in FIELD_MAP){
+    const el=$(id); if(!el) continue;
+    const v=getPath(data,FIELD_MAP[id]);
+    if(el.type==='checkbox') el.checked=!!v;
+    else el.value=(v==null?'':v);
+  }
+}
+
+/* ============================ LAGRING ============================ */
+let saveTimer=null;
+function debouncedSave(){clearTimeout(saveTimer);saveTimer=setTimeout(save,400);}
+function save(){
+  syncScalars();
+  try{localStorage.setItem(STORE_KEY,JSON.stringify(data));
+    $('saveStatus').textContent='Lagret kl '+nowSec();
+  }catch(e){$('saveStatus').textContent='Kunne ikke lagre';console.warn(e);}
+  updateProgress();
+}
+function manualSave(){save();toast('Rapport lagret');}
+function deepMerge(base,ext){
+  if(Array.isArray(base)) return ext!==undefined?ext:base;
+  if(base&&typeof base==='object'){
+    const o={};
+    for(const k in base) o[k]=deepMerge(base[k], ext?ext[k]:undefined);
+    if(ext) for(const k in ext) if(!(k in o)) o[k]=ext[k];
+    return o;
+  }
+  return ext!==undefined?ext:base;
+}
+function load(){
+  try{const raw=localStorage.getItem(STORE_KEY);
+    if(raw){data=deepMerge(defaultModel(),JSON.parse(raw));
+      if(data.kart){ data.kart.markorer=(data.kart.markorer||[]).filter(m=>m && typeof m.lat==='number' && typeof m.lng==='number'); if('streker' in data.kart) delete data.kart.streker; }
+      if(data.vos){ if(data.vos.vei && !data.vos.veiInn){ data.vos.veiInn=data.vos.vei; } if('vei' in data.vos) delete data.vos.vei; }
+      $('saveStatus').textContent='Gjenopprettet fra lagret';}
+  }catch(e){console.warn('Klarte ikke lese lagret rapport',e);}
+}
+
+/* ============================ SJEKKLISTER (render) ============================ */
+function ensureLen(a,n){if(!Array.isArray(a))a=[];while(a.length<n)a.push(false);a.length=n;return a;}
+function renderChecklist(containerId,key,labels){
+  data.sjekklister[key]=ensureLen(data.sjekklister[key],labels.length);
+  const arr=data.sjekklister[key], cont=$(containerId); cont.innerHTML='';
+  labels.forEach((lab,i)=>{
+    const row=document.createElement('label');
+    row.className='check'+(arr[i]?' done':'');
+    row.innerHTML='<input type="checkbox" '+(arr[i]?'checked':'')+'><span>'+esc(lab)+'</span>';
+    row.querySelector('input').addEventListener('change',e=>{
+      arr[i]=e.target.checked; row.classList.toggle('done',arr[i]); save();
+    });
+    cont.appendChild(row);
+  });
+}
+function renderAllChecklists(){
+  renderChecklist('chk_henspe','henspe',CHK.henspe);
+  renderChecklist('chk_fase1','fase1',CHK.fase1);
+  renderChecklist('chk_fase2','fase2',CHK.fase2);
+  renderChecklist('chk_utstyr','utstyr',CHK.utstyr);
+  renderChecklist('chk_normalisering','normalisering',CHK.normalisering);
+}
+
+/* ============================ RESSURSER ============================ */
+function renderRessursList(containerId,arr){
+  const c=$(containerId); c.innerHTML='';
+  arr.forEach((it,i)=>{
+    const row=document.createElement('div'); row.className='res-row';
+    row.innerHTML='<input placeholder="ID / kallesignal" value="'+esc(it.id)+'">'+
+      '<input type="time" value="'+esc(it.ankomst)+'">'+
+      '<button class="icon-btn" title="Fjern">✕</button>';
+    const ins=row.querySelectorAll('input');
+    ins[0].addEventListener('input',()=>{it.id=ins[0].value;debouncedSave();});
+    ins[1].addEventListener('input',()=>{it.ankomst=ins[1].value;debouncedSave();});
+    row.querySelector('button').addEventListener('click',()=>{arr.splice(i,1);renderRessurser();save();});
+    c.appendChild(row);
+  });
+}
+function renderRessurser(){
+  renderRessursList('list_amb',data.ressurser.ambulanser);
+  renderRessursList('list_heli',data.ressurser.helikopter);
+  renderRessursList('list_annet',data.ressurser.annet);
+}
+function addRes(kind){data.ressurser[kind].push({id:'',ankomst:nowTime()});renderRessurser();save();}
+
+/* ============================ MOTTAKSSTEDER ============================ */
+const MOTTAK_TYPER=['Sykehus','Akuttmottak','Lokal sykestue','Legevakt','AMK','Annet'];
+function renderMottak(){
+  const c=$('list_mottak'); c.innerHTML='';
+  data.pasienter.mottakssteder.forEach((m,i)=>{
+    const row=document.createElement('div'); row.className='res-row mottak';
+    const opts=MOTTAK_TYPER.map(o=>'<option '+(m.type===o?'selected':'')+'>'+o+'</option>').join('');
+    row.innerHTML='<select>'+opts+'</select>'+
+      '<input placeholder="Navn / sted" value="'+esc(m.navn)+'">'+
+      '<input type="number" min="0" value="'+(m.antall||0)+'">'+
+      '<button class="icon-btn" title="Fjern">✕</button>';
+    const sel=row.querySelector('select'), ins=row.querySelectorAll('input');
+    sel.addEventListener('change',()=>{m.type=sel.value;debouncedSave();});
+    ins[0].addEventListener('input',()=>{m.navn=ins[0].value;debouncedSave();});
+    ins[1].addEventListener('input',()=>{m.antall=Number(ins[1].value)||0;debouncedSave();});
+    row.querySelector('button').addEventListener('click',()=>{data.pasienter.mottakssteder.splice(i,1);renderMottak();save();});
+    c.appendChild(row);
+  });
+}
+function addMottak(){data.pasienter.mottakssteder.push({type:'Sykehus',navn:'',antall:0});renderMottak();save();}
+
+/* ============================ TRIAGE ============================ */
+function updateTriageTotal(){
+  const r=+$('p_rod').value||0,g=+$('p_gul').value||0,gr=+$('p_gronn').value||0,s=+$('p_svart').value||0;
+  $('triageTotal').textContent=r+g+gr+s;
+  updateProgress();
+}
+function stepTriage(id,delta){const el=$(id);el.value=Math.max(0,(+el.value||0)+delta);updateTriageTotal();debouncedSave();}
+
+/* ============================ FREMDRIFT ============================ */
+function phaseRatios(){
+  const sj=data.sjekklister, cnt=a=>(a||[]).filter(Boolean).length;
+  const p=data.pasienter;
+  // les triage live fra feltene (synkes til data først ved lagring)
+  const liv=id=>{const e=$(id);return e?(+e.value||0):0;};
+  const tot=$('p_rod')?(liv('p_rod')+liv('p_gul')+liv('p_gronn')+liv('p_svart'))
+                      :((+p.rod||0)+(+p.gul||0)+(+p.gronn||0)+(+p.svart||0));
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  return [
+    clamp((cnt(sj.henspe)+cnt(sj.fase1))/(CHK.henspe.length+CHK.fase1.length)), // 1 Utrykning
+    clamp(cnt(sj.fase2)/CHK.fase2.length),                                       // 2 Ressurser
+    clamp(data.kart.markorer.length/3),                                          // 3 Kart
+    clamp(cnt(sj.utstyr)/CHK.utstyr.length),                                      // 4 Drift
+    (tot>0?0.5:0)+((p.mottakssteder||[]).length>0?0.5:0),                         // 5 Pasienter
+    clamp(cnt(sj.normalisering)/CHK.normalisering.length)                         // 6 Normalisering
+  ];
+}
+function updateProgress(){
+  const segs=document.querySelectorAll('.progress .seg i');
+  if(!segs.length) return;
+  const r=phaseRatios();
+  r.forEach((v,i)=>{ if(segs[i]) segs[i].style.width=Math.round(v*100)+'%'; });
+  const pct=Math.round(r.reduce((a,b)=>a+b,0)/r.length*100);
+  const el=$('progressPct'); if(el) el.textContent=pct+' %';
+}
+
+/* ============================ KART (Leaflet + GPS) ============================ */
+let lmap=null, markerGroup=null, youMarker=null, mapInited=false, autoLocated=false;
+let mapTool='place', activeType=MARKER_TYPES[0].key;
+const mkMap=new WeakMap();   // datamarkør -> leaflet-markør (holdes utenfor lagret data)
+
+function buildMarkerChips(){
+  const c=$('markerChips'); c.innerHTML='';
+  MARKER_TYPES.forEach(t=>{
+    const b=document.createElement('button');
+    b.className='chip'; b.dataset.key=t.key; b.style.setProperty('--c',t.color);
+    b.innerHTML='<span class="dot" style="background:'+t.color+'"></span>'+esc(t.navn);
+    b.addEventListener('click',()=>setTool('place',t.key));
+    c.appendChild(b);
+  });
+}
+function setTool(tool,key){
+  mapTool=tool; if(key)activeType=key;
+  document.querySelectorAll('#markerChips .chip').forEach(ch=>ch.classList.toggle('active',tool==='place'&&ch.dataset.key===activeType));
+  document.querySelectorAll('.map-toolbar .tool-btn[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===tool));
+  const t=MARKER_TYPES.find(x=>x.key===activeType);
+  const st=$('toolStatus'); if(st) st.textContent='Aktivt verktøy: '+(tool==='place'?('Plasser «'+t.navn+'»'):'Slett markør (trykk på en markør)');
+  if(lmap){ lmap.getContainer().style.cursor = (tool==='delete')?'not-allowed':'crosshair'; }
+}
+function markerIcon(t,color){
+  return L.divIcon({className:'geo-marker', iconSize:[30,30], iconAnchor:[15,15],
+    html:'<div class="pin" style="background:'+(color||'#888780')+'"><b>'+esc(t.kort||'')+'</b></div>'});
+}
+function bindLabel(mk,label){
+  mk.unbindTooltip();
+  if(label) mk.bindTooltip(label,{permanent:true,direction:'bottom',className:'geo-lbl',offset:[0,4]});
+}
+function attachMarker(m){
+  const t=MARKER_TYPES.find(x=>x.key===m.type)||{kort:'?',navn:m.type,color:m.color};
+  const mk=L.marker([m.lat,m.lng],{draggable:true,icon:markerIcon(t,m.color||t.color)});
+  bindLabel(mk,m.label);
+  mk.on('dragend',()=>{const ll=mk.getLatLng(); m.lat=ll.lat; m.lng=ll.lng; renderMarkerList(); save();});
+  mk.on('click',ev=>{ if(mapTool==='delete'){ L.DomEvent.stop(ev); removeMarker(m); } });
+  mkMap.set(m,mk); mk.addTo(markerGroup); return mk;
+}
+function removeMarker(m){
+  const i=data.kart.markorer.indexOf(m); if(i>=0) data.kart.markorer.splice(i,1);
+  const mk=mkMap.get(m); if(mk&&markerGroup){ markerGroup.removeLayer(mk); mkMap.delete(m); }
+  renderMarkerList(); save();
+}
+function refreshMapMarkers(){
+  if(!lmap||!markerGroup) return;
+  markerGroup.clearLayers();
+  data.kart.markorer.forEach(m=>{ if(typeof m.lat==='number' && typeof m.lng==='number') attachMarker(m); });
+}
+function onMapClick(e){
+  if(mapTool!=='place') return;
+  const t=MARKER_TYPES.find(x=>x.key===activeType);
+  const m={type:t.key,label:t.navn,color:t.color,lat:e.latlng.lat,lng:e.latlng.lng};
+  data.kart.markorer.push(m); attachMarker(m); renderMarkerList(); save();
+}
+function initMap(){
+  if(mapInited || typeof L==='undefined') return;
+  lmap=L.map('map',{zoomControl:true});
+  const s=data.kart.senter;
+  if(s && typeof s.lat==='number') lmap.setView([s.lat,s.lng], s.zoom||15);
+  else lmap.setView([64.5,12.5], 5); // Norge som standard
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {maxZoom:19, attribution:'© OpenStreetMap-bidragsytere'}).addTo(lmap);
+  markerGroup=L.layerGroup().addTo(lmap);
+  lmap.on('click',onMapClick);
+  lmap.on('moveend zoomend',()=>{ const c=lmap.getCenter(); data.kart.senter={lat:c.lat,lng:c.lng,zoom:lmap.getZoom()}; debouncedSave(); });
+  mapInited=true;
+  refreshMapMarkers();
+  setTool(mapTool,activeType);
+  setTimeout(()=>{ if(lmap) lmap.invalidateSize(); },80);
+  if(!s && !autoLocated) locateMe(true);  // sentrér på iPadens posisjon ved første åpning
+}
+function showMap(){
+  if(!mapInited) initMap();
+  else setTimeout(()=>{ if(lmap) lmap.invalidateSize(); },80);
+}
+function locateMe(auto){
+  if(!('geolocation' in navigator)){ if(!auto) toast('Posisjon støttes ikke her'); return; }
+  autoLocated=true;
+  if(!auto) toast('Henter posisjon …');
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const lat=pos.coords.latitude, lng=pos.coords.longitude;
+    if(!lmap) return;
+    lmap.setView([lat,lng], 16);
+    if(!youMarker){
+      youMarker=L.circleMarker([lat,lng],{radius:8,color:'#fff',weight:3,fillColor:'#185FA5',fillOpacity:1})
+        .bindTooltip('Min posisjon',{direction:'top'}).addTo(lmap);
+    } else youMarker.setLatLng([lat,lng]);
+  }, err=>{
+    if(!auto) toast('Fikk ikke posisjon: '+(err && err.code===1?'tilgang avslått':'utilgjengelig'));
+  }, {enableHighAccuracy:true, timeout:10000, maximumAge:30000});
+}
+function syncVeiFields(){
+  [['vei_inn','veiInnKoord'],['vei_ut','veiUtKoord']].forEach(([tk,id])=>{
+    const el=$(id); if(!el) return;
+    const ms=data.kart.markorer.filter(m=>m.type===tk && typeof m.lat==='number');
+    el.textContent = ms.length ? ('📍 Kart: '+ms.map(m=>m.lat.toFixed(5)+', '+m.lng.toFixed(5)).join('  |  ')) : '';
+  });
+}
+function renderMarkerList(){
+  syncVeiFields();
+  const c=$('markerList'); if(!c) return; c.innerHTML='';
+  if(!data.kart.markorer.length){c.innerHTML='<p class="muted small">Ingen markører plassert ennå. Velg en type og trykk på kartet.</p>';return;}
+  data.kart.markorer.forEach((m)=>{
+    const t=MARKER_TYPES.find(x=>x.key===m.type)||{navn:m.type,color:m.color};
+    const pos=(typeof m.lat==='number')?(m.lat.toFixed(5)+', '+m.lng.toFixed(5)):'';
+    const row=document.createElement('div'); row.className='res-row marker';
+    row.innerHTML='<span class="swatch" style="background:'+(m.color||t.color)+'"></span>'+
+      '<span class="mtype">'+esc(t.navn)+'<br><span class="muted small" style="font-weight:400">'+pos+'</span></span>'+
+      '<input value="'+esc(m.label)+'" placeholder="Merkelapp">'+
+      '<button class="icon-btn" title="Fjern">✕</button>';
+    row.querySelector('input').addEventListener('input',e=>{
+      m.label=e.target.value; const mk=mkMap.get(m); if(mk) bindLabel(mk,m.label); debouncedSave();
+    });
+    row.querySelector('button').addEventListener('click',()=>removeMarker(m));
+    c.appendChild(row);
+  });
+}
+function clearMarkers(){
+  if(confirm('Fjerne alle markører fra kartet?')){
+    data.kart.markorer=[]; if(markerGroup) markerGroup.clearLayers(); renderMarkerList(); save();
+  }
+}
+
+/* ============================ INNSENDING (e-post) ============================ */
+function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((e||'').trim());}
+function renderMottakere(){
+  const c=$('list_epost'); if(!c) return; c.innerHTML='';
+  (data.innsending.mottakere||[]).forEach((e,i)=>{
+    const row=document.createElement('div'); row.className='epost-row';
+    row.innerHTML='<input type="email" placeholder="navn@firma.no" value="'+esc(e)+'">'+
+      '<button class="icon-btn" title="Fjern">✕</button>';
+    const inp=row.querySelector('input');
+    inp.addEventListener('input',()=>{data.innsending.mottakere[i]=inp.value;debouncedSave();});
+    row.querySelector('button').addEventListener('click',()=>{data.innsending.mottakere.splice(i,1);renderMottakere();save();});
+    c.appendChild(row);
+  });
+}
+function addMottaker(){
+  data.innsending.mottakere.push(''); renderMottakere(); save();
+  const inps=$('list_epost').querySelectorAll('input'); if(inps.length) inps[inps.length-1].focus();
+}
+function oppdaterInnsendingStatus(){
+  const el=$('innsendingStatus'); if(!el) return;
+  el.textContent=(data.innsending && data.innsending.tid)
+    ? ('Sist klargjort for innsending: '+data.innsending.tid+(data.innsending.sendtAv?' av '+data.innsending.sendtAv:''))
+    : '';
+}
+function epostKropp(alle){
+  const m=data.meta, p=data.pasienter;
+  const total=(+p.rod||0)+(+p.gul||0)+(+p.gronn||0)+(+p.svart||0);
+  return [
+    'ILH – Hendelsesrapport','',
+    'AMIS-nr: '+(m.amis||'-'),
+    'Dato/kl: '+(m.dato||'-')+' '+(m.kl||''),
+    'Beredskapsnivå: '+(m.niva||'-'),
+    'Hendelsestype: '+(m.hendelsestype||'-'),
+    'ILH: '+(m.ilhNavn||'-')+(m.ilhId?' ('+m.ilhId+')':''),
+    'Hendelse: '+(m.hendelse||'-'),'',
+    'Triage – Rød '+(p.rod||0)+', Gul '+(p.gul||0)+', Grønn '+(p.gronn||0)+', Svart '+(p.svart||0)+' (totalt '+total+')',
+    'Kartmarkører: '+data.kart.markorer.length,'',
+    'Sendt av: '+((session&&session.navn)||'-')+((session&&session.epost)?' <'+session.epost+'>':'')+' · '+ts(),
+    'Mottakere: '+alle.join(', '),'',
+    'Fullstendig rapport er vedlagt som PDF.'
+  ].join('\n');
+}
+async function sendInn(){
+  const extra=(data.innsending.mottakere||[]).map(s=>(s||'').trim()).filter(Boolean);
+  const ugyldig=extra.filter(e=>!validEmail(e));
+  if(ugyldig.length){toast('Ugyldig e-post: '+ugyldig[0]); return;}
+  const fixed=(KONFIG.fastMottaker||'').trim();
+  const alle=(fixed?[fixed]:[]).concat(extra.filter(e=>!fixed||e.toLowerCase()!==fixed.toLowerCase()));
+  if(!alle.length){toast('Legg til minst én mottaker'); return;}
+  if(!confirm('Send inn rapport?\n\nMottakere:\n• '+alle.join('\n• ')+
+    '\n\nDet lages en PDF (velg «Lagre som PDF» i utskriftsdialogen) og e-postklienten åpnes – sendt fra din innloggede e-post. Husk å legge ved PDF-en.')) return;
+  data.innsending.tid=ts();
+  data.innsending.sendtAv=(session&&session.navn)||'';
+  data.innsending.avsenderEpost=(session&&session.epost)||'';
+  if(!data.avslutning.tid) data.avslutning.tid=nowTime();
+  if(!data.avslutning.ferdigAv && session) data.avslutning.ferdigAv=session.navn;
+  renderScalars(); save(); oppdaterInnsendingStatus();
+  const kb=await lagKartbilde().catch(()=>''); buildReport(kb); window.print();
+  const emne='ILH-rapport'+(data.meta.amis?' '+data.meta.amis:'')+(data.meta.dato?' – '+data.meta.dato:'');
+  const url='mailto:'+encodeURIComponent(alle.join(','))+'?subject='+encodeURIComponent(emne)+'&body='+encodeURIComponent(epostKropp(alle));
+  setTimeout(()=>{window.location.href=url;}, 400);
+  toast('Rapport klargjort – legg ved PDF i e-posten');
+}
+
+/* ============================ INNLOGGING ============================ */
+function sessionGet(){try{const r=localStorage.getItem(SESSION_KEY);return r?JSON.parse(r):null;}catch(e){return null;}}
+function initAuth(){
+  const fm=$('fastMottaker');
+  if(fm){ if(KONFIG.fastMottaker){ fm.value=KONFIG.fastMottaker; } else { fm.value=''; fm.placeholder='Ikke konfigurert ennå'; } }
+  if(KONFIG.tilgangskode) $('kodeField').hidden=false;
+  const s=sessionGet();
+  if(s && s.navn){ session=s; enterApp(false); }
+  else{ document.body.classList.remove('authed'); $('loginScreen').style.display='flex';
+    setTimeout(()=>{const n=$('login_navn'); if(n) n.focus();},60); }
+}
+async function lastTilgang(){
+  try{ const r=await fetch('tilgang.json?ts='+Date.now(),{cache:'no-store'});
+    if(r.ok){ const j=await r.json(); try{localStorage.setItem('ilh_tilgang',JSON.stringify(j));}catch(e){} return j; }
+  }catch(e){}
+  try{ const c=localStorage.getItem('ilh_tilgang'); if(c) return JSON.parse(c); }catch(e){}
+  return null;
+}
+async function harTilgang(epost){
+  if(!KONFIG.krevTilgang) return true;
+  const e=(epost||'').toLowerCase();
+  const j=await lastTilgang();
+  if(!j) return (KONFIG.godkjenteEpost||[]).map(s=>String(s).toLowerCase()).includes(e);
+  if(j.apenForAlle) return true;
+  const liste=[].concat(j.godkjente||[], KONFIG.godkjenteEpost||[]).map(s=>String(s).toLowerCase());
+  if(liste.includes(e)) return true;
+  const dom=e.split('@')[1]||'';
+  const domener=(j.domener||[]).map(s=>String(s).toLowerCase().replace(/^@/,''));
+  return domener.includes(dom);
+}
+async function doLogin(ev){
+  if(ev) ev.preventDefault();
+  const navn=$('login_navn').value.trim(), epost=$('login_epost').value.trim(), err=$('loginErr');
+  if(!navn){err.textContent='Skriv inn navn.'; return;}
+  if(!validEmail(epost)){err.textContent='Skriv inn en gyldig foretaks-e-post.'; return;}
+  if(KONFIG.tilgangskode && $('login_kode').value!==KONFIG.tilgangskode){err.textContent='Feil tilgangskode.'; return;}
+  err.textContent='Sjekker tilgang …';
+  let ok=false; try{ ok=await harTilgang(epost); }catch(e){ ok=false; }
+  if(!ok){ err.textContent='«'+epost+'» har ikke tilgang ennå. Be om tilgang fra '+(KONFIG.tilgangKontakt||'administrator')+'.'; return; }
+  err.textContent='';
+  session={navn, epost, tjenestested:$('login_sted').value.trim(), tid:ts()};
+  try{localStorage.setItem(SESSION_KEY,JSON.stringify(session));}catch(e){}
+  enterApp(true);
+}
+function enterApp(fresh){
+  document.body.classList.add('authed');
+  $('loginScreen').style.display='none';
+  const ub=$('userBadge'); if(ub){ub.textContent='👤 '+((session&&session.navn)||''); ub.title=(session&&session.epost)||'';}
+  if(session && session.navn){
+    if(!data.meta.ilhNavn) data.meta.ilhNavn=session.navn;
+    if(!data.avslutning.ferdigAv) data.avslutning.ferdigAv=session.navn;
+    renderScalars();
+  }
+  if(fresh) save();
+  showPhase(1);
+}
+function logout(){
+  if(!confirm('Logge ut?\n\nRapporten beholdes lagret lokalt på denne enheten.')) return;
+  localStorage.removeItem(SESSION_KEY); session=null;
+  const k=$('login_kode'); if(k) k.value='';
+  const ep=$('login_epost'); if(ep) ep.value='';
+  $('loginErr').textContent='';
+  document.body.classList.remove('authed');
+  $('loginScreen').style.display='flex';
+  const n=$('login_navn'); if(n) n.focus();
+}
+
+/* ============================ PWA / iPad ============================ */
+function isStandalone(){
+  return window.navigator.standalone===true ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+}
+function isiOS(){
+  const ua=navigator.userAgent||'';
+  return /iphone|ipad|ipod/i.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+}
+function maybeShowInstall(){
+  if(isStandalone()){ document.body.classList.add('standalone'); return; }
+  if(isiOS() && !localStorage.getItem('ilh_install_dismiss')){
+    const el=$('iosInstall'); if(el) el.hidden=false;
+  }
+}
+function dismissInstall(){
+  const el=$('iosInstall'); if(el) el.hidden=true;
+  try{localStorage.setItem('ilh_install_dismiss','1');}catch(e){}
+}
+
+/* ============================ LØPENDE LOGG ============================ */
+function addLogg(){
+  const inp=$('logg_input'), v=inp.value.trim(); if(!v)return;
+  const line='['+ts()+'] '+v, ta=$('logg');
+  ta.value=ta.value?ta.value+'\n'+line:line;
+  inp.value=''; ta.scrollTop=ta.scrollHeight; save();
+}
+
+/* ============================ EKSPORT ============================ */
+function exportJSON(){
+  save();
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob), a=document.createElement('a');
+  let name='ILH-rapport_'+(data.meta.dato||todayISO())+(data.meta.amis?'_'+data.meta.amis:'');
+  a.href=url; a.download=name.replace(/[^\w.\-]/g,'_')+'.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  toast('JSON eksportert');
+}
+
+/* ============================ BILDER ============================ */
+function komprimerBilde(durl, cb){
+  const img=new Image();
+  img.onload=()=>{ const max=1200; let w=img.naturalWidth, h=img.naturalHeight;
+    if(w>max||h>max){ const s=Math.min(max/w,max/h); w=Math.round(w*s); h=Math.round(h*s); }
+    const cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+    cv.getContext('2d').drawImage(img,0,0,w,h);
+    try{ cb(cv.toDataURL('image/jpeg',0.6)); }catch(e){ cb(durl); } };
+  img.onerror=()=>cb(durl); img.src=durl;
+}
+function handleBilder(e){
+  const files=[...(e.target.files||[])]; e.target.value='';
+  files.forEach(f=>{ if(!f.type||!f.type.startsWith('image/')) return;
+    const r=new FileReader();
+    r.onload=()=>komprimerBilde(r.result, durl=>{ data.bilder.push({tid:ts(), tekst:'', data:durl}); renderBilder(); save(); });
+    r.readAsDataURL(f);
+  });
+}
+function renderBilder(){
+  const c=$('bildeListe'); if(!c) return; c.innerHTML='';
+  (data.bilder||[]).forEach((b,i)=>{
+    const d=document.createElement('div'); d.className='bilde-item';
+    d.innerHTML='<button class="del" title="Fjern">✕</button><img src="'+b.data+'" alt="bilde">'+
+      '<input placeholder="Bildetekst" value="'+esc(b.tekst)+'">';
+    d.querySelector('input').addEventListener('input',e=>{b.tekst=e.target.value;debouncedSave();});
+    d.querySelector('.del').addEventListener('click',()=>{data.bilder.splice(i,1);renderBilder();save();});
+    c.appendChild(d);
+  });
+}
+
+/* ============================ KARTBILDE TIL RAPPORT (OSM-fliser) ============================ */
+function _tileX(lon,z){ return (lon+180)/360*Math.pow(2,z); }
+function _tileY(lat,z){ const r=lat*Math.PI/180; return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*Math.pow(2,z); }
+function _lastBilde(url){ return new Promise(res=>{ const im=new Image(); im.crossOrigin='anonymous'; im.onload=()=>res(im); im.onerror=()=>res(null); im.src=url; }); }
+function drawSnapMarker(ctx,x,y,m){
+  const t=MARKER_TYPES.find(z=>z.key===m.type)||{kort:'?',navn:m.type,color:m.color}; const R=15;
+  ctx.save();
+  ctx.beginPath(); ctx.arc(x,y,R,0,Math.PI*2); ctx.fillStyle=m.color||t.color; ctx.fill();
+  ctx.lineWidth=3; ctx.strokeStyle='#fff'; ctx.stroke();
+  ctx.fillStyle='#fff'; ctx.font='bold 10px system-ui,Arial'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(t.kort||'',x,y);
+  const label=m.label||t.navn||'';
+  if(label){ ctx.font='600 11px system-ui,Arial'; ctx.textBaseline='top';
+    const w=ctx.measureText(label).width;
+    ctx.fillStyle='rgba(255,255,255,.9)'; ctx.fillRect(x-w/2-3,y+R+1,w+6,14);
+    ctx.fillStyle='#1a1a1a'; ctx.fillText(label,x,y+R+3); }
+  ctx.restore();
+}
+async function lagKartbilde(){
+  const mk=(data.kart.markorer||[]).filter(m=>typeof m.lat==='number');
+  let senter=data.kart.senter, z;
+  if(senter && typeof senter.lat==='number'){ z=Math.min(Math.max(Math.round(senter.zoom||15),3),18); }
+  else if(mk.length){ senter={lat:mk.reduce((a,m)=>a+m.lat,0)/mk.length, lng:mk.reduce((a,m)=>a+m.lng,0)/mk.length}; z=14; }
+  else return '';
+  const W=640,H=420,TS=256;
+  const cx=_tileX(senter.lng,z)*TS, cy=_tileY(senter.lat,z)*TS, x0=cx-W/2, y0=cy-H/2, n=Math.pow(2,z);
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const ctx=cv.getContext('2d');
+  ctx.fillStyle='#aadaff'; ctx.fillRect(0,0,W,H);
+  const jobs=[];
+  for(let tx=Math.floor(x0/TS); tx<=Math.floor((x0+W)/TS); tx++)
+    for(let ty=Math.floor(y0/TS); ty<=Math.floor((y0+H)/TS); ty++){
+      if(ty<0||ty>=n) continue;
+      const wx=((tx%n)+n)%n, px=tx*TS-x0, py=ty*TS-y0;
+      jobs.push(_lastBilde('https://tile.openstreetmap.org/'+z+'/'+wx+'/'+ty+'.png').then(im=>{ if(im){ try{ctx.drawImage(im,px,py,TS,TS);}catch(e){} } }));
+    }
+  await Promise.all(jobs);
+  mk.forEach(m=>drawSnapMarker(ctx,_tileX(m.lng,z)*TS-x0,_tileY(m.lat,z)*TS-y0,m));
+  if(youMarker){ try{ const yl=youMarker.getLatLng(); const px=_tileX(yl.lng,z)*TS-x0, py=_tileY(yl.lat,z)*TS-y0; ctx.beginPath(); ctx.arc(px,py,7,0,Math.PI*2); ctx.fillStyle='#185FA5'; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle='#fff'; ctx.stroke(); }catch(e){} }
+  try{ return cv.toDataURL('image/png'); }catch(e){ return ''; }
+}
+
+/* ============================ UTSKRIFTSRAPPORT ============================ */
+function buildReport(kartBilde){
+  syncScalars();
+  const m=data.meta;
+  const p=data.pasienter, total=(+p.rod||0)+(+p.gul||0)+(+p.gronn||0)+(+p.svart||0);
+  const veiRep=(tk)=>{const ms=data.kart.markorer.filter(x=>x.type===tk&&typeof x.lat==='number'); return ms.length?(' (kart: '+ms.map(x=>x.lat.toFixed(5)+', '+x.lng.toFixed(5)).join('; ')+')'):'';};
+
+  function resTable(arr){
+    if(!arr.length)return '<p class="muted">—</p>';
+    return '<table class="rep-tab"><tr><th>ID / kallesignal</th><th>Ankomst</th></tr>'+
+      arr.map(r=>'<tr><td>'+esc(r.id)+'</td><td>'+esc(r.ankomst)+'</td></tr>').join('')+'</table>';
+  }
+  function repChk(title,key,labels){
+    const arr=data.sjekklister[key]||[];
+    return '<h3>'+title+'</h3><ul class="rep-check">'+
+      labels.map((l,i)=>'<li>'+(arr[i]?'☑':'☐')+' '+esc(l)+'</li>').join('')+'</ul>';
+  }
+  const tri=[['RØD','#D85A30',p.rod],['GUL','#EF9F27',p.gul],['GRØNN','#639922',p.gronn],['SVART','#2C2C2A',p.svart]];
+  const triHtml=tri.map(t=>'<div class="rep-tri" style="background:'+t[1]+'"><div class="rep-tri-n">'+(t[2]||0)+'</div>'+t[0]+'</div>').join('');
+
+  const markRows=data.kart.markorer.length
+    ? data.kart.markorer.map(mk=>{const t=MARKER_TYPES.find(x=>x.key===mk.type)||{navn:mk.type,color:mk.color};
+        const pos=(typeof mk.lat==='number')?(mk.lat.toFixed(5)+', '+mk.lng.toFixed(5)):'';
+        return '<tr><td><span class="rep-sw" style="background:'+(mk.color||t.color)+'"></span>'+esc(t.navn)+'</td><td>'+esc(mk.label)+'</td><td>'+pos+'</td></tr>';}).join('')
+    : '<tr><td colspan="3" class="muted">Ingen markører</td></tr>';
+
+  const mott=data.pasienter.mottakssteder.length
+    ? '<table class="rep-tab"><tr><th>Type</th><th>Sted</th><th>Antall</th></tr>'+
+        data.pasienter.mottakssteder.map(x=>'<tr><td>'+esc(x.type)+'</td><td>'+esc(x.navn)+'</td><td>'+(x.antall||0)+'</td></tr>').join('')+'</table>'
+    : '<p class="muted">—</p>';
+
+  const html=
+    '<h1>Innsatsleder Helse – Hendelsesrapport</h1>'+
+    '<div class="muted">Skrevet ut '+esc(ts())+'</div>'+
+    '<h2>Hendelsesinformasjon</h2>'+
+    '<div class="rep-meta">'+
+      '<div><b>AMIS-nr:</b> '+esc(m.amis)+'</div>'+
+      '<div><b>Dato:</b> '+esc(m.dato)+'</div>'+
+      '<div><b>Klokkeslett:</b> '+esc(m.kl)+'</div>'+
+      '<div><b>Beredskapsnivå:</b> '+esc(m.niva)+'</div>'+
+      '<div><b>Hendelsestype:</b> '+esc(m.hendelsestype)+'</div>'+
+      '<div><b>ILH ID:</b> '+esc(m.ilhId)+'</div>'+
+      '<div><b>ILH navn:</b> '+esc(m.ilhNavn)+'</div>'+
+    '</div>'+
+    '<p><b>Hendelse:</b> '+esc(m.hendelse)+'</p>'+
+    '<div class="rep-cols"><div>'+
+      '<h3>Talegrupper</h3><div class="rep-meta" style="grid-template-columns:1fr">'+
+        '<div><b>Helse:</b> '+esc(data.talegrupper.helse)+'</div>'+
+        '<div><b>Samvirke:</b> '+esc(data.talegrupper.samvirke)+'</div>'+
+        '<div><b>Andre:</b> '+esc(data.talegrupper.andre)+'</div></div>'+
+      '<h3>Delledere</h3><div class="rep-meta" style="grid-template-columns:1fr">'+
+        '<div><b>Ambulanse:</b> '+esc(data.delledere.ambulanse)+'</div>'+
+        '<div><b>Samleplass:</b> '+esc(data.delledere.samleplass)+'</div>'+
+        '<div><b>Oppmarsj:</b> '+esc(data.delledere.oppmarsj)+'</div>'+
+        '<div><b>Evakuering:</b> '+esc(data.delledere.evakuering)+'</div></div>'+
+    '</div><div>'+
+      '<h3>VOS</h3><div class="rep-meta" style="grid-template-columns:1fr">'+
+        '<div><b>Vei inn:</b> '+esc(data.vos.veiInn)+veiRep('vei_inn')+'</div>'+
+        '<div><b>Vei ut:</b> '+esc(data.vos.veiUt)+veiRep('vei_ut')+'</div>'+
+        '<div><b>Oppmarsj:</b> '+esc(data.vos.oppmarsj)+'</div>'+
+        '<div><b>Samleplass:</b> '+esc(data.vos.samleplass)+'</div></div>'+
+      '<h3>Medisinsk leder helse</h3><div class="rep-meta" style="grid-template-columns:1fr">'+
+        '<div><b>Navn:</b> '+esc(data.medisinskLeder.navn)+'</div>'+
+        '<div><b>Ny leder overtatt:</b> '+(data.medisinskLeder.nyLeder?'Ja':'Nei')+'</div></div>'+
+    '</div></div>'+
+    '<h2>Ressurser</h2>'+
+    '<div class="rep-cols"><div><h3>Ambulanser</h3>'+resTable(data.ressurser.ambulanser)+'</div>'+
+      '<div><h3>Helikopter</h3>'+resTable(data.ressurser.helikopter)+'</div></div>'+
+    '<h3>Annet</h3>'+resTable(data.ressurser.annet)+
+    '<h2>Triagestatus</h2>'+
+    '<div class="rep-triwrap">'+triHtml+'</div>'+
+    '<div class="rep-total">Totalt registrerte pasienter: '+total+'</div>'+
+    '<h3>Mottakssteder</h3>'+mott+
+    '<h2>Situasjonskart</h2>'+
+    (kartBilde?'<img class="rep-img" src="'+kartBilde+'">':'')+
+    ((data.kart.senter&&typeof data.kart.senter.lat==='number')?'<p><b>Kartsenter:</b> '+data.kart.senter.lat.toFixed(5)+', '+data.kart.senter.lng.toFixed(5)+'</p>':'')+
+    '<h3>Kartmarkører</h3>'+
+    '<table class="rep-tab"><tr><th>Type</th><th>Merkelapp</th><th>Posisjon (lat, lng)</th></tr>'+markRows+'</table>'+
+    (data.kart.notater?'<p><b>Kartnotater:</b> '+esc(data.kart.notater)+'</p>':'')+
+    ((data.bilder&&data.bilder.length)?'<h2>Bilder</h2><div class="rep-bilder">'+data.bilder.map(b=>'<figure><img src="'+b.data+'">'+(b.tekst?'<figcaption>'+esc(b.tekst)+'</figcaption>':'')+'</figure>').join('')+'</div>':'')+
+    (data.vurderinger?'<h2>Situasjonsvurderinger</h2><p>'+esc(data.vurderinger)+'</p>':'')+
+    '<h2>Løpende logg</h2><div class="rep-log">'+esc(data.logg||'(tom)')+'</div>'+
+    '<h2>Sjekklister</h2>'+
+    repChk('HENSPE','henspe',CHK.henspe)+
+    repChk('Utrykning','fase1',CHK.fase1)+
+    repChk('Ressurser','fase2',CHK.fase2)+
+    repChk('Utstyr','utstyr',CHK.utstyr)+
+    repChk('Normalisering','normalisering',CHK.normalisering)+
+    '<h2>Avslutning</h2>'+
+    '<div class="rep-meta"><div><b>Avsluttet kl:</b> '+esc(data.avslutning.tid)+'</div>'+
+      '<div><b>Ferdigstilt av:</b> '+esc(data.avslutning.ferdigAv)+'</div>'+
+      ((data.innsending&&data.innsending.tid)?'<div><b>Klargjort for innsending:</b> '+esc(data.innsending.tid)+'</div><div><b>Sendt av:</b> '+esc(data.innsending.sendtAv)+(data.innsending.avsenderEpost?' &lt;'+esc(data.innsending.avsenderEpost)+'&gt;':'')+'</div>':'')+
+      '<div><b>Mottakere:</b> '+esc(((KONFIG.fastMottaker?[KONFIG.fastMottaker]:[]).concat((data.innsending&&data.innsending.mottakere||[]).filter(Boolean)).join(', '))||'—')+'</div>'+
+    '</div>'+
+    '<div class="rep-sign"><div>Signatur: '+esc(data.avslutning.sign)+'</div><div>Dato/sted</div></div>';
+
+  $('printReport').innerHTML=html;
+}
+async function printReport(){ save(); toast('Lager rapport …'); const kb=await lagKartbilde().catch(()=>''); buildReport(kb); setTimeout(()=>window.print(),60); }
+
+/* ============================ NULLSTILL ============================ */
+function resetAll(){
+  if(!confirm('Nullstille hele rapporten?\n\nAll registrert data, logg og kart slettes permanent.'))return;
+  localStorage.removeItem(STORE_KEY);
+  data=defaultModel();
+  if(session && session.navn){ data.meta.ilhNavn=session.navn; data.avslutning.ferdigAv=session.navn; }
+  applyModel(); save();
+  toast('Rapport nullstilt');
+}
+
+/* ============================ TEMA ============================ */
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  localStorage.setItem(THEME_KEY,t);
+  $('themeBtn').textContent=t==='dark'?'☀️':'🌙';
+}
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+  applyTheme(cur);
+}
+
+/* ============================ FASER ============================ */
+function showPhase(n){
+  document.querySelectorAll('.phase').forEach(s=>s.classList.toggle('active',s.dataset.phase===String(n)));
+  document.querySelectorAll('.phase-tab').forEach(b=>b.classList.toggle('active',b.dataset.phase===String(n)));
+  document.querySelectorAll('.progress .seg').forEach((s,i)=>s.classList.toggle('current',i===n-1));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===3)showMap();
+}
+
+/* ============================ TOAST ============================ */
+let toastTimer=null;
+function toast(msg){
+  const t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),1700);
+}
+
+/* ============================ APPLISER MODELL ============================ */
+function applyModel(){
+  renderScalars();
+  renderAllChecklists();
+  renderRessurser();
+  renderMottak();
+  renderMarkerList();
+  refreshMapMarkers();
+  renderMottakere();
+  oppdaterInnsendingStatus();
+  renderBilder();
+  updateTriageTotal();
+  updateProgress();
+}
+
+/* ============================ INIT ============================ */
+function init(){
+  load();
+  buildMarkerChips();
+  applyModel();
+  setTool('place',MARKER_TYPES[0].key);
+
+  // tema
+  const saved=localStorage.getItem(THEME_KEY);
+  const prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(saved||(prefersDark?'dark':'light'));
+
+  // autolagring ved endring av skjemafelt
+  $('main').addEventListener('input',e=>{
+    if(e.target.closest('.triage-grid')) updateTriageTotal();
+    debouncedSave();
+  });
+  // Enter i logg-feltet
+  $('logg_input').addEventListener('keydown',e=>{
+    if(e.key==='Enter'){e.preventDefault();addLogg();}
+  });
+  $('bildeInput').addEventListener('change', handleBilder);
+  // lagre før lukking
+  window.addEventListener('beforeunload',save);
+
+  showPhase(1);
+  initAuth();
+  maybeShowInstall();
+}
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>

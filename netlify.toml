@@ -1,0 +1,15 @@
+# Netlify-konfig for ILH (statisk side)
+[build]
+  publish = "."
+
+# tilgang.json skal aldri caches, slik at endringer i tilgang slar inn umiddelbart
+[[headers]]
+  for = "/tilgang.json"
+  [headers.values]
+    Cache-Control = "no-store, max-age=0"
+
+# manifest/ikoner kan caches en stund
+[[headers]]
+  for = "/manifest.json"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"

@@ -1,0 +1,3 @@
+# Netlify-headere (alternativ til netlify.toml). tilgang.json skal ikke caches.
+/tilgang.json
+  Cache-Control: no-store, max-age=0

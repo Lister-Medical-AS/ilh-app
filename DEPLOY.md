@@ -2,6 +2,8 @@
 
 Denne mappa er hele appen som statiske filer. Velg **én** av metodene under. Begge gir gratis `https`-adresse (kreves for GPS-kart og «Legg til på Hjem-skjerm»).
 
+> **Anbefaling:** Bruk **Netlify Drop** (Alternativ 1) — raskest, ingen koding, instant adresse. Koble deretter på subdomenet `ilh.listermedical.no` (se «Eget domene» nederst). GitHub Pages er like bra hvis du heller vil ha alt i git.
+
 ---
 
 ## Alternativ 1 — Netlify Drop (enklest, ingen koding)
@@ -52,6 +54,22 @@ Rediger **`tilgang.json`**:
 - `fastMottaker` — fast e-postmottaker for innsendt rapport (tom nå).
 - `tilgangskode` — valgfri felles kode for innlogging.
 - `tilgangKontakt` — navn som vises i «be om tilgang»-melding.
+
+## Eget domene (anbefalt: `ilh.listermedical.no`)
+Du eier trolig allerede `listermedical.no` (samme som e-posten din), så bruk et **subdomene** — det er enklest (kun én CNAME).
+
+**På Netlify:**
+1. Site → **Domain settings → Add a domain** → skriv `ilh.listermedical.no`.
+2. Netlify viser en **CNAME**-verdi (f.eks. `ditt-nettsted.netlify.app`).
+3. Hos domeneleverandøren din (der `listermedical.no` ligger — f.eks. domeneshop.no/one.com): legg til en post:
+   - Type: **CNAME**
+   - Navn/host: `ilh`
+   - Verdi/peker: `ditt-nettsted.netlify.app`
+4. Vent noen minutter → Netlify gir automatisk gratis **HTTPS**.
+
+**På GitHub Pages:** Settings → Pages → **Custom domain** → `ilh.listermedical.no`. Legg en **CNAME**-post hos leverandøren: `ilh` → `USERNAME.github.io`. (Filen `CNAME` opprettes automatisk i repoet.)
+
+> Vil du bruke selve `listermedical.no` (uten subdomene), trengs A/ALIAS-poster i stedet for CNAME — si fra, så gir jeg eksakte verdier.
 
 ## Etterpå
 Når du har en fast adresse, si fra — så lager jeg en **endelig QR-kode** for den.

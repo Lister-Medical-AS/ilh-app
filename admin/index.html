@@ -1,9 +1,9 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ILH – Brukeradministrasjon</title>
+<title>ILH â€“ Brukeradministrasjon</title>
 <style>
 :root{
   --bg:#eceae5; --surface:#fff; --surface-2:#f5f3ef; --line:#dcd8d0; --line-2:#cac7be;
@@ -115,44 +115,44 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 <body>
 
 <div class="topbar">
-  <span class="logo">🚑</span>
-  <h1>ILH – Brukeradministrasjon</h1>
+  <span class="logo">ðŸš‘</span>
+  <h1>ILH â€“ Brukeradministrasjon</h1>
   <span class="spacer"></span>
   <span class="muted-txt" id="adminBadge"></span>
-  <button style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#eee;border-radius:8px;padding:.35rem .55rem;cursor:pointer" onclick="toggleTheme()" id="themeBtn">🌙</button>
+  <button style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#eee;border-radius:8px;padding:.35rem .55rem;cursor:pointer" onclick="toggleTheme()" id="themeBtn">ðŸŒ™</button>
   <button class="btn btn-sm" id="logoutBtn" onclick="adminLogout()" style="background:rgba(255,255,255,.07);color:#eee;border-color:rgba(255,255,255,.15)" hidden>Logg ut</button>
 </div>
 
 <!-- AUTH GATE -->
 <div id="authGate">
-  <h2>🔑 Administratortilgang</h2>
-  <p style="color:var(--muted);font-size:.88rem;margin:0 0 1.3rem">Lim inn <strong>service_role</strong>-nøkkelen fra Supabase.<br><em>Project Settings → API → service_role</em></p>
+  <h2>ðŸ”‘ Administratortilgang</h2>
+  <p style="color:var(--muted);font-size:.88rem;margin:0 0 1.3rem">Lim inn <strong>service_role</strong>-nÃ¸kkelen fra Supabase.<br><em>Project Settings â†’ API â†’ service_role</em></p>
   <div class="field" style="text-align:left;margin-bottom:.8rem">
-    <label>service_role-nøkkel</label>
+    <label>service_role-nÃ¸kkel</label>
     <input type="password" id="srKey" placeholder="eyJ..." autocomplete="off">
   </div>
   <div class="msg msg-err" id="authErr" style="display:none"></div>
-  <button class="btn btn-accent" style="width:100%;justify-content:center;padding:.75rem;margin-top:.4rem" onclick="adminAuth()">Logg inn →</button>
+  <button class="btn btn-accent" style="width:100%;justify-content:center;padding:.75rem;margin-top:.4rem" onclick="adminAuth()">Logg inn â†’</button>
 </div>
 
 <!-- TAB BAR -->
 <nav class="tabs" id="tabBar" hidden>
-  <button class="tab active" onclick="visFane('brukere',this)">👥 Brukere</button>
-  <button class="tab" onclick="visFane('grupper',this)">🏥 Grupper</button>
-  <button class="tab" onclick="visFane('inviter',this)">✉ Inviter</button>
-  <button class="tab" onclick="visFane('admin',this)">⚠️ Admin</button>
+  <button class="tab active" onclick="visFane('brukere',this)">ðŸ‘¥ Brukere</button>
+  <button class="tab" onclick="visFane('grupper',this)">ðŸ¥ Grupper</button>
+  <button class="tab" onclick="visFane('inviter',this)">âœ‰ Inviter</button>
+  <button class="tab" onclick="visFane('admin',this)">âš ï¸ Admin</button>
 </nav>
 
 <main id="adminPanel" hidden>
 
   <!-- ===== STATISTIKK ===== -->
   <div class="stats" id="statsBar">
-    <div class="stat"><div class="n" id="statTotal">–</div><div class="l">Totalt brukere</div></div>
-    <div class="stat"><div class="n" id="statActive">–</div><div class="l">Aktive</div></div>
-    <div class="stat"><div class="n" id="statPending">–</div><div class="l">Venter</div></div>
-    <div class="stat"><div class="n" id="statGrupper">–</div><div class="l">Grupper</div></div>
-    <div class="stat"><div class="n" id="statLedere">–</div><div class="l">Ledere</div></div>
-    <div class="stat"><div class="n" id="statAdmin">–</div><div class="l">Admins</div></div>
+    <div class="stat"><div class="n" id="statTotal">â€“</div><div class="l">Totalt brukere</div></div>
+    <div class="stat"><div class="n" id="statActive">â€“</div><div class="l">Aktive</div></div>
+    <div class="stat"><div class="n" id="statPending">â€“</div><div class="l">Venter</div></div>
+    <div class="stat"><div class="n" id="statGrupper">â€“</div><div class="l">Grupper</div></div>
+    <div class="stat"><div class="n" id="statLedere">â€“</div><div class="l">Ledere</div></div>
+    <div class="stat"><div class="n" id="statAdmin">â€“</div><div class="l">Admins</div></div>
   </div>
 
   <!-- ===== FANE: BRUKERE ===== -->
@@ -160,13 +160,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
     <div class="card">
       <h2><span class="bar"></span> Brukere</h2>
       <div class="filter-bar">
-        <button class="btn btn-sm" onclick="lastBrukere()">↻ Oppdater</button>
-        <input placeholder="Søk navn / e-post …" oninput="filtrerBrukere(this.value)" id="sokInput">
+        <button class="btn btn-sm" onclick="lastBrukere()">â†» Oppdater</button>
+        <input placeholder="SÃ¸k navn / e-post â€¦" oninput="filtrerBrukere(this.value)" id="sokInput">
         <select id="gruppeFilter" onchange="filtrerBrukere($('sokInput').value)" style="width:auto;padding:.42rem .65rem;font-size:.85rem">
           <option value="">Alle grupper</option>
         </select>
       </div>
-      <div id="userTableWrap"><div class="loading-row"><span class="spinner"></span> Laster …</div></div>
+      <div id="userTableWrap"><div class="loading-row"><span class="spinner"></span> Laster â€¦</div></div>
     </div>
   </div>
 
@@ -177,19 +177,19 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
       <div class="grid2">
         <div class="field">
           <label>Gruppenavn / ILH-enhet</label>
-          <input id="nyGruppeNavn" placeholder="f.eks. ILH Sørlandet sykehus">
+          <input id="nyGruppeNavn" placeholder="f.eks. ILH SÃ¸rlandet sykehus">
         </div>
         <div class="field">
           <label>Helseforetak</label>
-          <input id="nyGruppeHF" list="hfListe" placeholder="f.eks. Helse Sør-Øst">
+          <input id="nyGruppeHF" list="hfListe" placeholder="f.eks. Helse SÃ¸r-Ã˜st">
           <datalist id="hfListe">
-            <option value="Helse Sør-Øst">
+            <option value="Helse SÃ¸r-Ã˜st">
             <option value="Helse Vest">
             <option value="Helse Midt-Norge">
             <option value="Helse Nord">
             <option value="Oslo universitetssykehus">
             <option value="Akershus universitetssykehus">
-            <option value="Sørlandet sykehus">
+            <option value="SÃ¸rlandet sykehus">
             <option value="Stavanger universitetssjukehus">
             <option value="Haukeland universitetssjukehus">
             <option value="St. Olavs hospital">
@@ -199,7 +199,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
             <option value="Sykehuset Innlandet">
             <option value="Sykehuset i Vestfold">
             <option value="Sykehuset Telemark">
-            <option value="Sykehuset Østfold">
+            <option value="Sykehuset Ã˜stfold">
             <option value="Vestre Viken">
             <option value="Diakonhjemmet sykehus">
             <option value="Lovisenberg Diakonale Sykehus">
@@ -214,7 +214,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
     <div class="card">
       <h2><span class="bar"></span> Alle grupper</h2>
       <div id="gruppeGrid" class="gruppe-grid">
-        <div class="loading-row"><span class="spinner"></span> Laster …</div>
+        <div class="loading-row"><span class="spinner"></span> Laster â€¦</div>
       </div>
     </div>
   </div>
@@ -235,7 +235,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
         <div class="field">
           <label>Gruppe (helseforetak)</label>
           <select id="invGruppe">
-            <option value="">— velg gruppe —</option>
+            <option value="">â€” velg gruppe â€”</option>
           </select>
         </div>
         <div class="field">
@@ -247,10 +247,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
           </select>
         </div>
       </div>
-      <button class="btn btn-accent" onclick="inviterBruker()" style="margin-top:.4rem">✉ Send invitasjon</button>
+      <button class="btn btn-accent" onclick="inviterBruker()" style="margin-top:.4rem">âœ‰ Send invitasjon</button>
       <div class="msg" id="invMsg"></div>
       <p style="font-size:.79rem;color:var(--muted);margin:.6rem 0 0">
-        Brukeren får en e-post med lenke for å sette eget passord. Lenken peker til <strong>https://matsholme.github.io/ilh-app</strong>.<br>
+        Brukeren fÃ¥r en e-post med lenke for Ã¥ sette eget passord. Lenken peker til <strong>https://lister-medical-as.github.io/ilh-app</strong>.<br>
         <strong>Leder:</strong> kan invitere og se brukere i sin gruppe. <strong>Bruker:</strong> kan kun bruke ILH-appen. Begge ser kun sin gruppe.
       </p>
     </div>
@@ -262,7 +262,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
       <h2><span class="bar" style="background:var(--fare)"></span> Farlige handlinger</h2>
       <p style="font-size:.88rem;color:var(--muted);margin:0 0 .7rem">Kun for deg som superadministrator.</p>
       <div class="btn-row">
-        <button class="btn btn-danger" onclick="slettAllePending()">🗑 Slett alle uaktiverte invitasjoner</button>
+        <button class="btn btn-danger" onclick="slettAllePending()">ðŸ—‘ Slett alle uaktiverte invitasjoner</button>
       </div>
       <div class="msg" id="dangerMsg"></div>
     </div>
@@ -273,7 +273,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 <!-- ===== PASSORD-MODAL ===== -->
 <div class="modal-overlay" id="pwModal" hidden>
   <div class="modal">
-    <h3>🔑 Endre passord</h3>
+    <h3>ðŸ”‘ Endre passord</h3>
     <p class="sub" id="pwModalSub"></p>
     <div class="field"><label>Nytt passord (min. 8 tegn)</label><input type="password" id="pwNytt" autocomplete="new-password" minlength="8"></div>
     <div class="field"><label>Gjenta passord</label><input type="password" id="pwNytt2" autocomplete="new-password" minlength="8"></div>
@@ -288,13 +288,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 <!-- ===== REDIGER BRUKER-MODAL ===== -->
 <div class="modal-overlay" id="editModal" hidden>
   <div class="modal">
-    <h3>✏️ Rediger bruker</h3>
+    <h3>âœï¸ Rediger bruker</h3>
     <p class="sub" id="editModalSub"></p>
     <div class="field"><label>Visningsnavn</label><input id="editNavn" placeholder="Fornavn Etternavn" autocomplete="off"></div>
     <div class="field">
       <label>Gruppe</label>
       <select id="editGruppe">
-        <option value="">— ingen gruppe —</option>
+        <option value="">â€” ingen gruppe â€”</option>
       </select>
     </div>
     <div class="field">
@@ -316,7 +316,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 <!-- ===== REDIGER GRUPPE-MODAL ===== -->
 <div class="modal-overlay" id="gruppeEditModal" hidden>
   <div class="modal">
-    <h3>✏️ Rediger gruppe</h3>
+    <h3>âœï¸ Rediger gruppe</h3>
     <div class="field"><label>Gruppenavn</label><input id="geNavn" autocomplete="off"></div>
     <div class="field"><label>Helseforetak</label><input id="geHF" list="hfListe" autocomplete="off"></div>
     <div class="msg" id="geMsg"></div>
@@ -330,7 +330,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 <script>
 'use strict';
 const SUPABASE_URL='https://xrxekxorppjqvzszpisr.supabase.co';
-const APP_URL='https://matsholme.github.io/ilh-app';
+const APP_URL='https://lister-medical-as.github.io/ilh-app';
 const GRUPPER_KEY='ilh_grupper_v2';
 const ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhyeGVreG9ycHBqcXZ6c3pwaXNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0ODk5MDUsImV4cCI6MjA5NjA2NTkwNX0.v6ODbOWQjswNbdLDkVz9cq_PURm8UT14JxjtCwfO8cU';
 
@@ -343,8 +343,8 @@ function uuid(){return crypto.randomUUID?crypto.randomUUID():(Math.random().toSt
 function showMsg(id,t,tp='ok'){const e=$(id);e.textContent=t;e.className='msg msg-'+tp+' show';if(tp==='ok')setTimeout(()=>e.classList.remove('show'),4000);}
 
 /* ---- TEMA ---- */
-function toggleTheme(){const d=document.documentElement,n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);$('themeBtn').textContent=n==='dark'?'☀️':'🌙';localStorage.setItem('adm_theme',n);}
-(()=>{const t=localStorage.getItem('adm_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);$('themeBtn').textContent=t==='dark'?'☀️':'🌙';})();
+function toggleTheme(){const d=document.documentElement,n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);$('themeBtn').textContent=n==='dark'?'â˜€ï¸':'ðŸŒ™';localStorage.setItem('adm_theme',n);}
+(()=>{const t=localStorage.getItem('adm_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);$('themeBtn').textContent=t==='dark'?'â˜€ï¸':'ðŸŒ™';})();
 
 /* ---- TABS ---- */
 function visFane(id,btn){
@@ -357,19 +357,19 @@ function visFane(id,btn){
 /* ---- AUTH ---- */
 async function adminAuth(){
   const key=($('srKey').value||'').trim();
-  if(!key){zeigMsg('authErr','Lim inn nøkkelen.','err');return;}
-  zeigMsg('authErr','Sjekker …','info');
+  if(!key){zeigMsg('authErr','Lim inn nÃ¸kkelen.','err');return;}
+  zeigMsg('authErr','Sjekker â€¦','info');
   try{
     const r=await fetch(SUPABASE_URL+'/auth/v1/admin/users?per_page=1',{headers:{apikey:key,Authorization:'Bearer '+key}});
     if(r.status===200){serviceKey=key;sessionStorage.setItem('adm_sk',key);visPanelet();}
-    else if(r.status===403){zeigMsg('authErr','Feil nøkkel – bruk service_role, ikke anon.','err');}
+    else if(r.status===403){zeigMsg('authErr','Feil nÃ¸kkel â€“ bruk service_role, ikke anon.','err');}
     else{zeigMsg('authErr','Feil '+r.status,'err');}
   }catch(e){zeigMsg('authErr','Nettverksfeil: '+e.message,'err');}
 }
 function zeigMsg(id,t,tp){const e=$(id);e.textContent=t;e.className='msg msg-'+tp+' show';e.style.display='block';}
 async function visPanelet(){
   vis($('authGate'),false);vis($('adminPanel'),true);vis($('tabBar'),true);vis($('logoutBtn'),true);
-  $('adminBadge').textContent='🔑 Admin';
+  $('adminBadge').textContent='ðŸ”‘ Admin';
   lastGrupper();
   await lastBrukere();
 }
@@ -397,7 +397,7 @@ function lagreGrupper(){
   oppdaterStats(alleB);
 }
 function renderGruppeDropdowns(){
-  const opts='<option value="">— ingen gruppe —</option>'+grupper.map(g=>`<option value="${esc(g.navn)}">${esc(g.navn)}${g.helseforetak?' · '+esc(g.helseforetak):''}</option>`).join('');
+  const opts='<option value="">â€” ingen gruppe â€”</option>'+grupper.map(g=>`<option value="${esc(g.navn)}">${esc(g.navn)}${g.helseforetak?' Â· '+esc(g.helseforetak):''}</option>`).join('');
   ['invGruppe','editGruppe'].forEach(id=>{const e=$(id);if(e){const v=e.value;e.innerHTML=opts;e.value=v;}});
   // filter-dropdown
   const gf=$('gruppeFilter');
@@ -410,11 +410,11 @@ function opprettGruppe(){
   grupper.push({id:uuid(),navn:n,helseforetak:hf,opprettet:new Date().toISOString()});
   lagreGrupper();
   $('nyGruppeNavn').value='';$('nyGruppeHF').value='';
-  showMsg('gruppeMsg','✅ Gruppe «'+n+'» opprettet.','ok');
+  showMsg('gruppeMsg','âœ… Gruppe Â«'+n+'Â» opprettet.','ok');
 }
 function renderGruppeGrid(){
   const c=$('gruppeGrid'); if(!c) return;
-  if(!grupper.length){c.innerHTML='<p style="color:var(--muted)">Ingen grupper opprettet ennå.</p>';return;}
+  if(!grupper.length){c.innerHTML='<p style="color:var(--muted)">Ingen grupper opprettet ennÃ¥.</p>';return;}
   c.innerHTML=grupper.map(g=>{
     const ant=alleB.filter(u=>(u.app_metadata?.gruppe||u.user_metadata?.gruppe)===g.navn).length;
     const brukere=alleB.filter(u=>(u.app_metadata?.gruppe||u.user_metadata?.gruppe)===g.navn)
@@ -425,7 +425,7 @@ function renderGruppeGrid(){
       <span class="ant">${ant} bruker${ant!==1?'e':''}</span>
       ${ant>0?`<details style="margin-top:.5rem"><summary style="cursor:pointer;font-size:.78rem;color:var(--accent);font-weight:600">Vis brukere</summary><div style="margin-top:.4rem">${brukere}</div></details>`:''}
       <div class="g-actions">
-        <button class="btn btn-sm" onclick="visGruppeEdit('${esc(g.id)}')">✏️ Rediger</button>
+        <button class="btn btn-sm" onclick="visGruppeEdit('${esc(g.id)}')">âœï¸ Rediger</button>
         <button class="btn btn-sm btn-danger" onclick="slettGruppe('${esc(g.id)}','${esc(g.navn)}',${ant})">Slett</button>
       </div>
     </div>`;
@@ -446,21 +446,21 @@ async function lagreGruppeEdit(){
   lagreGrupper();
   // oppdater brukere som hadde det gamle gruppenavnet
   if(gammeltNavn!==n){
-    showMsg('geMsg','Oppdaterer brukere …','info');
-    const berørt=alleB.filter(u=>(u.app_metadata?.gruppe||u.user_metadata?.gruppe)===gammeltNavn);
-    for(const u of berørt){ await oppdaterBrukerMeta(u.id,{gruppe:n}); }
+    showMsg('geMsg','Oppdaterer brukere â€¦','info');
+    const berÃ¸rt=alleB.filter(u=>(u.app_metadata?.gruppe||u.user_metadata?.gruppe)===gammeltNavn);
+    for(const u of berÃ¸rt){ await oppdaterBrukerMeta(u.id,{gruppe:n}); }
     await lastBrukere();
   }
   lukkModal('gruppeEditModal');
 }
 async function slettGruppe(id,navn,ant){
-  if(ant>0){if(!confirm(`Gruppen «${navn}» har ${ant} bruker(e).\n\nBrukerne beholdes, men mister gruppeknytningen. Fortsette?`)) return;}
-  else{if(!confirm(`Slette gruppen «${navn}»?`)) return;}
+  if(ant>0){if(!confirm(`Gruppen Â«${navn}Â» har ${ant} bruker(e).\n\nBrukerne beholdes, men mister gruppeknytningen. Fortsette?`)) return;}
+  else{if(!confirm(`Slette gruppen Â«${navn}Â»?`)) return;}
   grupper=grupper.filter(g=>g.id!==id);
   lagreGrupper();
   if(ant>0){
-    const berørt=alleB.filter(u=>(u.app_metadata?.gruppe||u.user_metadata?.gruppe)===navn);
-    for(const u of berørt){await oppdaterBrukerMeta(u.id,{gruppe:''});}
+    const berÃ¸rt=alleB.filter(u=>(u.app_metadata?.gruppe||u.user_metadata?.gruppe)===navn);
+    for(const u of berÃ¸rt){await oppdaterBrukerMeta(u.id,{gruppe:''});}
     await lastBrukere();
   }
 }
@@ -468,7 +468,7 @@ async function slettGruppe(id,navn,ant){
 /* ---- BRUKERE ---- */
 function headers(){return{apikey:serviceKey,Authorization:'Bearer '+serviceKey,'Content-Type':'application/json'};}
 async function lastBrukere(){
-  $('userTableWrap').innerHTML='<div class="loading-row"><span class="spinner"></span> Laster brukere …</div>';
+  $('userTableWrap').innerHTML='<div class="loading-row"><span class="spinner"></span> Laster brukere â€¦</div>';
   try{
     let alle=[],page=1,hasMore=true;
     while(hasMore){
@@ -498,16 +498,16 @@ function renderBrukere(liste){
     <tr>
       <td>
         <strong>${esc(brukerNavn(u)||u.email||'')}</strong>
-        <div style="font-size:.76rem;color:var(--muted)">${esc(u.email||'')}${u.last_sign_in_at?' · '+new Date(u.last_sign_in_at).toLocaleDateString('nb-NO'):''}</div>
+        <div style="font-size:.76rem;color:var(--muted)">${esc(u.email||'')}${u.last_sign_in_at?' Â· '+new Date(u.last_sign_in_at).toLocaleDateString('nb-NO'):''}</div>
       </td>
       <td>${brukerGruppe(u)?`<span class="g-badge" title="${esc(brukerGruppe(u))}">${esc(brukerGruppe(u))}</span>`:'-'}</td>
       <td>${statusPill(u)}</td>
       <td><span class="pill ${rolleLabel(u)==='Admin'?'pill-blue':rolleLabel(u)==='Leder'?'pill-green':'pill-grey'}">${rolleLabel(u)}</span></td>
       <td class="act-cell">
-        ${!u.email_confirmed_at&&!u.confirmed_at?`<button class="btn btn-sm" onclick="sendPaaInvitasjon('${esc(u.email||'')}')">↻ Lenke</button>`:''}
-        <button class="btn btn-sm" onclick="visEditBruker('${u.id}')">✏️</button>
-        <button class="btn btn-sm" onclick="visEndrePw('${u.id}','${esc(u.email||'')}')">🔑</button>
-        <button class="btn btn-sm btn-danger" onclick="slettBruker('${u.id}','${esc(u.email||'')}')">🗑</button>
+        ${!u.email_confirmed_at&&!u.confirmed_at?`<button class="btn btn-sm" onclick="sendPaaInvitasjon('${esc(u.email||'')}')">â†» Lenke</button>`:''}
+        <button class="btn btn-sm" onclick="visEditBruker('${u.id}')">âœï¸</button>
+        <button class="btn btn-sm" onclick="visEndrePw('${u.id}','${esc(u.email||'')}')">ðŸ”‘</button>
+        <button class="btn btn-sm btn-danger" onclick="slettBruker('${u.id}','${esc(u.email||'')}')">ðŸ—‘</button>
       </td>
     </tr>`).join('');
   $('userTableWrap').innerHTML=`<table><thead><tr>
@@ -546,7 +546,7 @@ async function inviterBruker(){
   const email=($('invEmail').value||'').trim(), navn=($('invNavn').value||'').trim();
   const rolle=$('invRole').value, gruppe=($('invGruppe').value||'').trim();
   if(!email||!email.includes('@')){showMsg('invMsg','Skriv inn en gyldig e-post.','err');return;}
-  showMsg('invMsg','Oppretter bruker og sender passord-lenke …','info');
+  showMsg('invMsg','Oppretter bruker og sender passord-lenke â€¦','info');
   try{
     const leder_epost=finnLederEpost(gruppe);
     const meta={rolle,gruppe,visningsnavn:navn,leder_epost};
@@ -555,7 +555,7 @@ async function inviterBruker(){
     const j=await r.json();
     if(!r.ok && !/already/i.test(j.message||'')){showMsg('invMsg','Feil: '+(j.message||JSON.stringify(j)),'err');return;}
     await sendPassordEpost(email);
-    showMsg('invMsg','✅ Invitasjon sendt til '+email+(gruppe?' (gruppe: '+gruppe+(leder_epost?', leder: '+leder_epost:'')+')'  :''),'ok');
+    showMsg('invMsg','âœ… Invitasjon sendt til '+email+(gruppe?' (gruppe: '+gruppe+(leder_epost?', leder: '+leder_epost:'')+')'  :''),'ok');
     $('invEmail').value='';$('invNavn').value='';
     await lastBrukere();
   }catch(e){showMsg('invMsg','Nettverksfeil: '+e.message,'err');}
@@ -567,7 +567,7 @@ async function sendPassordEpost(email){
 }
 async function sendPaaInvitasjon(email){
   if(!confirm('Sende ny passord-lenke til '+email+'?')) return;
-  try{await sendPassordEpost(email);showMsg('invMsg','✅ Passord-lenke sendt på nytt til '+email,'ok');}
+  try{await sendPassordEpost(email);showMsg('invMsg','âœ… Passord-lenke sendt pÃ¥ nytt til '+email,'ok');}
   catch(e){showMsg('invMsg','Feil: '+e.message,'err');}
 }
 
@@ -587,7 +587,7 @@ function visEditBruker(uid){
 }
 async function lagreEditBruker(){
   const navn=$('editNavn').value.trim(), gruppe=$('editGruppe').value, rolle=$('editRolle').value;
-  showMsg('editMsg','Lagrer …','info');
+  showMsg('editMsg','Lagrer â€¦','info');
   // oppdater leder_epost: finn leder i den valgte gruppen (ikke seg selv)
   const u=alleB.find(x=>x.id===_editUid);
   const erLeder=rolle==='leder';
@@ -600,11 +600,11 @@ async function lagreEditBruker(){
     const brukereIGruppe=alleB.filter(x=>x.id!==_editUid && (Object.assign({},x.app_metadata||{},x.user_metadata||{}).gruppe)===gruppe
       && (Object.assign({},x.app_metadata||{},x.user_metadata||{}).rolle)!=='leder' && (Object.assign({},x.app_metadata||{},x.user_metadata||{}).rolle)!=='admin');
     if(brukereIGruppe.length && nyLederEpost){
-      showMsg('editMsg','Oppdaterer brukere i gruppen …','info');
+      showMsg('editMsg','Oppdaterer brukere i gruppen â€¦','info');
       for(const b of brukereIGruppe) await oppdaterBrukerMeta(b.id,{leder_epost:nyLederEpost});
     }
   }
-  if(ok){showMsg('editMsg','✅ Lagret','ok');setTimeout(()=>{lukkModal('editModal');lastBrukere();},900);}
+  if(ok){showMsg('editMsg','âœ… Lagret','ok');setTimeout(()=>{lukkModal('editModal');lastBrukere();},900);}
   else{showMsg('editMsg','Feil ved lagring.','err');}
 }
 async function oppdaterBrukerMeta(uid,felter){
@@ -622,7 +622,7 @@ async function oppdaterRolle(uid,rolle){
 
 /* ---- SLETT ---- */
 async function slettBruker(uid,email){
-  if(!confirm('Slette brukeren «'+email+'»?\n\nDette kan ikke angres.')) return;
+  if(!confirm('Slette brukeren Â«'+email+'Â»?\n\nDette kan ikke angres.')) return;
   try{
     const r=await fetch(SUPABASE_URL+'/auth/v1/admin/users/'+uid,{method:'DELETE',headers:headers()});
     if(r.ok||r.status===204){await lastBrukere();}else{alert('Klarte ikke slette brukeren.');}
@@ -632,7 +632,7 @@ async function slettAllePending(){
   const p=alleB.filter(u=>!u.email_confirmed_at&&!u.confirmed_at);
   if(!p.length){showMsg('dangerMsg','Ingen uaktiverte invitasjoner.','info');return;}
   if(!confirm('Slette '+p.length+' uaktiverte invitasjoner?')) return;
-  showMsg('dangerMsg','Sletter …','info');
+  showMsg('dangerMsg','Sletter â€¦','info');
   let ok=0;
   for(const u of p){try{await fetch(SUPABASE_URL+'/auth/v1/admin/users/'+u.id,{method:'DELETE',headers:headers()});ok++;}catch(e){}}
   showMsg('dangerMsg','Slettet '+ok+' av '+p.length+' brukere.','ok');
@@ -648,13 +648,13 @@ function visEndrePw(uid,email){
 }
 async function lagrePassord(){
   const pw=$('pwNytt').value,pw2=$('pwNytt2').value,msg=$('pwModalMsg');
-  if(pw.length<8){msg.className='msg msg-err show';msg.textContent='Passordet må være minst 8 tegn.';return;}
+  if(pw.length<8){msg.className='msg msg-err show';msg.textContent='Passordet mÃ¥ vÃ¦re minst 8 tegn.';return;}
   if(pw!==pw2){msg.className='msg msg-err show';msg.textContent='Passordene er ikke like.';return;}
-  msg.className='msg msg-info show';msg.textContent='Lagrer …';
+  msg.className='msg msg-info show';msg.textContent='Lagrer â€¦';
   try{
     const r=await fetch(SUPABASE_URL+'/auth/v1/admin/users/'+_pwUid,{method:'PUT',headers:headers(),body:JSON.stringify({password:pw})});
     const j=await r.json();
-    if(r.ok){msg.className='msg msg-ok show';msg.textContent='✅ Passord oppdatert for '+_pwEmail;setTimeout(()=>lukkModal('pwModal'),1500);}
+    if(r.ok){msg.className='msg msg-ok show';msg.textContent='âœ… Passord oppdatert for '+_pwEmail;setTimeout(()=>lukkModal('pwModal'),1500);}
     else{msg.className='msg msg-err show';msg.textContent='Feil: '+(j.message||JSON.stringify(j));}
   }catch(e){msg.className='msg msg-err show';msg.textContent='Nettverksfeil: '+e.message;}
 }
@@ -679,3 +679,4 @@ document.addEventListener('keydown',e=>{
 </script>
 </body>
 </html>
+

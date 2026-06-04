@@ -1,9 +1,9 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
-<title>ILH – Logg &amp; Styringsverktøy</title>
+<title>ILH â€“ Logg &amp; StyringsverktÃ¸y</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -25,7 +25,7 @@
   --radius:16px;
   --shadow:0 1px 2px rgba(20,19,16,.05),0 6px 20px -8px rgba(20,19,16,.14);
   --shadow-lg:0 2px 6px rgba(20,19,16,.07),0 18px 40px -14px rgba(20,19,16,.24);
-  /* markørfarger */
+  /* markÃ¸rfarger */
   --skadested:#D85A30; --ilko:#185FA5; --samleplass:#639922; --oppmarsj:#EF9F27;
   --ambulanse:#1D9E75; --helikopter:#7F77DD; --fare:#E24B4A; --neutral:#888780;
   /* triage */
@@ -259,7 +259,7 @@ textarea{resize:vertical; min-height:80px; line-height:1.55}
 .tool-inline input[type=color]{width:40px; height:34px; padding:2px}
 .tool-inline input[type=range]{width:96px}
 #toolStatus{font-size:.82rem; font-weight:700; margin:.6rem 0; color:var(--pa); display:flex; align-items:center; gap:.45rem}
-#toolStatus::before{content:'●'; font-size:.7rem}
+#toolStatus::before{content:'â—'; font-size:.7rem}
 canvas.board{width:100%; height:auto; display:block; border:1px solid var(--line-2); border-radius:14px;
   background:#f0ede8; touch-action:none; -webkit-user-select:none; user-select:none;
   box-shadow:inset 0 1px 3px rgba(0,0,0,.06),0 2px 8px -3px rgba(0,0,0,.12)}
@@ -378,7 +378,7 @@ body:not(.authed) .appbar,body:not(.authed) main{display:none}
 .gp-bruker-row{display:flex; align-items:center; justify-content:space-between; padding:.45rem .1rem; border-bottom:1px solid var(--line); font-size:.88rem}
 .gp-bruker-row:last-child{border-bottom:0}
 
-/* låst felt + e-postrader */
+/* lÃ¥st felt + e-postrader */
 .locked-field{display:flex; align-items:center; gap:.5rem; background:var(--surface-2);
   border:1px solid var(--line-2); border-radius:10px; padding:0 .7rem}
 .locked-field .lock{color:var(--muted); font-size:.9rem; flex:none}
@@ -404,7 +404,7 @@ main{padding-left:calc(1.3rem + env(safe-area-inset-left));
 .toast{bottom:calc(1.4rem + env(safe-area-inset-bottom))}
 #loginScreen{padding-top:calc(1.2rem + env(safe-area-inset-top));
   padding-bottom:calc(1.2rem + env(safe-area-inset-bottom))}
-/* større touch-mål på berøringsskjerm (iPad) */
+/* stÃ¸rre touch-mÃ¥l pÃ¥ berÃ¸ringsskjerm (iPad) */
 @media (pointer:coarse){
   input,select,textarea,.inp{font-size:16px; padding:.7rem .75rem}  /* 16px hindrer iOS auto-zoom */
   .btn{padding:.7rem 1rem}
@@ -417,7 +417,7 @@ main{padding-left:calc(1.3rem + env(safe-area-inset-left));
   .phase-tab{padding:.55rem 1rem .55rem .5rem}
   .res-row,.epost-row{gap:.65rem}
 }
-/* litt bredere på store iPad-skjermer i landskap */
+/* litt bredere pÃ¥ store iPad-skjermer i landskap */
 @media (min-width:1080px){main{max-width:1100px}}
 /* installasjons-tips (iOS Safari) */
 .ios-install{position:fixed; left:50%; transform:translateX(-50%);
@@ -472,7 +472,7 @@ main{padding-left:calc(1.3rem + env(safe-area-inset-left));
 
 <div id="loginScreen">
   <div class="login-hero">
-    <img class="login-logo-img" src="ilh-logo.png?v=2" alt="ILH – Innsatsleder Helse · Lister Medical">
+    <img class="login-logo-img" src="ilh-logo.png?v=2" alt="ILH â€“ Innsatsleder Helse Â· Lister Medical">
   </div>
   <div class="login-form-wrap">
   <form class="login-card" id="loginCard" onsubmit="doLogin(event)">
@@ -483,48 +483,48 @@ main{padding-left:calc(1.3rem + env(safe-area-inset-left));
       <div class="field span2"><label for="login_passord">Passord</label><input id="login_passord" type="password" autocomplete="current-password" placeholder="Passord" required></div>
     </div>
     <div class="login-err" id="loginErr"></div>
-    <button class="btn btn-accent login-btn" type="submit">Logg inn →</button>
+    <button class="btn btn-accent login-btn" type="submit">Logg inn â†’</button>
     <p class="login-foot"><a href="#" onclick="glemtPassord();return false;" style="color:#2670b8;font-weight:600">Glemt passord?</a></p>
   </form>
   <form class="login-card" id="setPwCard" hidden onsubmit="settPassord(event)">
     <h1>Velg passord</h1>
-    <p class="login-sub">Førstegangsinnlogging – velg navn og et passord</p>
+    <p class="login-sub">FÃ¸rstegangsinnlogging â€“ velg navn og et passord</p>
     <div class="login-grid">
       <div class="field span2"><label for="sp_navn">Navn</label><input id="sp_navn" autocomplete="name" placeholder="Ditt navn" required></div>
       <div class="field span2"><label for="sp_pw">Nytt passord (min. 8 tegn)</label><input id="sp_pw" type="password" autocomplete="new-password" minlength="8" required></div>
       <div class="field span2"><label for="sp_pw2">Gjenta passord</label><input id="sp_pw2" type="password" autocomplete="new-password" minlength="8" required></div>
     </div>
     <div class="login-err" id="setPwErr"></div>
-    <button class="btn btn-accent login-btn" type="submit">Lagre og fortsett →</button>
+    <button class="btn btn-accent login-btn" type="submit">Lagre og fortsett â†’</button>
   </form>
   </div><!-- /login-form-wrap -->
 </div>
 
 <header class="appbar">
   <div class="topbar">
-    <h1><span class="logo">🚑</span> <span class="brand">ILH</span> <small>Innsatsleder Helse · Logg &amp; styring</small></h1>
+    <h1><span class="logo">ðŸš‘</span> <span class="brand">ILH</span> <small>Innsatsleder Helse Â· Logg &amp; styring</small></h1>
     <span class="spacer"></span>
-    <span class="save-status" id="saveStatus">Ikke lagret ennå</span>
-    <button class="btn" id="themeBtn" onclick="toggleTheme()" title="Bytt tema">🌙</button>
+    <span class="save-status" id="saveStatus">Ikke lagret ennÃ¥</span>
+    <button class="btn" id="themeBtn" onclick="toggleTheme()" title="Bytt tema">ðŸŒ™</button>
     <span class="user-badge" id="userBadge"></span>
-    <a class="btn" id="adminBtn" href="/admin/" target="_blank" hidden title="Brukeradministrasjon">⚙️ Admin</a>
+    <a class="btn" id="adminBtn" href="/admin/" target="_blank" hidden title="Brukeradministrasjon">âš™ï¸ Admin</a>
   </div>
   <div class="tidbar" id="tidbar" hidden>
     <span class="tid-dot" id="tidDot"></span>
     <span class="tid-label">Tid:</span>
     <span class="tid-display" id="tidDisplay">00:00:00</span>
-    <button class="btn small" id="tidBtn" onclick="toggleTidteller()" style="padding:.28rem .6rem;font-size:.78rem">▶ Start</button>
+    <button class="btn small" id="tidBtn" onclick="toggleTidteller()" style="padding:.28rem .6rem;font-size:.78rem">â–¶ Start</button>
     <span class="tid-label" id="tidStartTxt"></span>
   </div>
   <div class="progress" aria-label="Fremdrift gjennom fasene">
     <span class="progress-label">Fremdrift</span>
     <div class="progress-track">
-      <span class="seg" title="1 · Utrykning" onclick="showPhase(1)"><i></i></span>
-      <span class="seg" title="2 · Ressurser" onclick="showPhase(2)"><i></i></span>
-      <span class="seg" title="3 · Kart" onclick="showPhase(3)"><i></i></span>
-      <span class="seg" title="4 · Drift" onclick="showPhase(4)"><i></i></span>
-      <span class="seg" title="5 · Pasienter" onclick="showPhase(5)"><i></i></span>
-      <span class="seg" title="6 · Normalisering" onclick="showPhase(6)"><i></i></span>
+      <span class="seg" title="1 Â· Utrykning" onclick="showPhase(1)"><i></i></span>
+      <span class="seg" title="2 Â· Ressurser" onclick="showPhase(2)"><i></i></span>
+      <span class="seg" title="3 Â· Kart" onclick="showPhase(3)"><i></i></span>
+      <span class="seg" title="4 Â· Drift" onclick="showPhase(4)"><i></i></span>
+      <span class="seg" title="5 Â· Pasienter" onclick="showPhase(5)"><i></i></span>
+      <span class="seg" title="6 Â· Normalisering" onclick="showPhase(6)"><i></i></span>
     </div>
     <span class="progress-pct" id="progressPct">0 %</span>
   </div>
@@ -548,10 +548,10 @@ main{padding-left:calc(1.3rem + env(safe-area-inset-left));
         <div class="field"><label>E-post til ny bruker</label><input id="gpEpost" type="email" placeholder="navn@foretak.no"></div>
         <div class="field"><label>Navn</label><input id="gpNavn" placeholder="Fornavn Etternavn"></div>
       </div>
-      <button class="btn btn-accent" onclick="lederInviter()">✉ Inviter til gruppen</button>
+      <button class="btn btn-accent" onclick="lederInviter()">âœ‰ Inviter til gruppen</button>
       <div class="msg" id="gpMsg" style="margin-top:.5rem"></div>
       <div class="sub-head" style="margin-top:1rem">Brukere i gruppen</div>
-      <div id="gpBrukerliste"><p class="muted small">Laster …</p></div>
+      <div id="gpBrukerliste"><p class="muted small">Laster â€¦</p></div>
     </div>
   </div>
 </div>
@@ -561,16 +561,16 @@ main{padding-left:calc(1.3rem + env(safe-area-inset-left));
   <!-- ===================== FASE 1: UTRYKNING ===================== -->
   <section class="phase" data-phase="1">
     <div class="card" style="background:linear-gradient(135deg,var(--surface),var(--surface-2))">
-      <h2><span class="num">⏱</span> Hendelsestidteller</h2>
-      <p class="hint">Start tidtellingen når hendelsen begynner. Tid vises øverst til enhver tid.</p>
+      <h2><span class="num">â±</span> Hendelsestidteller</h2>
+      <p class="hint">Start tidtellingen nÃ¥r hendelsen begynner. Tid vises Ã¸verst til enhver tid.</p>
       <div style="display:flex;gap:.7rem;align-items:center;flex-wrap:wrap">
-        <button class="btn btn-accent" id="startTidBtn" onclick="toggleTidteller()">▶ Start tidtelling</button>
+        <button class="btn btn-accent" id="startTidBtn" onclick="toggleTidteller()">â–¶ Start tidtelling</button>
         <span id="tidStatusTxt" style="font-size:.88rem;color:var(--muted)">Ikke startet</span>
       </div>
     </div>
 
     <div class="card henspe">
-      <h2><span class="num">HENSPE</span> Huskeliste – innledende melding</h2>
+      <h2><span class="num">HENSPE</span> Huskeliste â€“ innledende melding</h2>
       <p class="hint">Innhent og bekreft situasjonsbildet ved ankomst. Kryss av etter hvert som punktene er avklart.</p>
       <div id="chk_henspe"></div>
     </div>
@@ -581,17 +581,17 @@ main{padding-left:calc(1.3rem + env(safe-area-inset-left));
         <div class="field"><label for="amis">AMIS-nr</label><input id="amis" placeholder="f.eks. 2026-12345"></div>
         <div class="field"><label for="dato">Dato</label><input id="dato" type="date"></div>
         <div class="field"><label for="kl">Klokkeslett</label><input id="kl" type="time"></div>
-        <div class="field"><label for="niva">Beredskapsnivå</label>
+        <div class="field"><label for="niva">BeredskapsnivÃ¥</label>
           <select id="niva">
-            <option value="">— velg —</option>
-            <option>Grønn beredskap</option>
+            <option value="">â€” velg â€”</option>
+            <option>GrÃ¸nn beredskap</option>
             <option>Gul beredskap</option>
-            <option>Rød beredskap</option>
+            <option>RÃ¸d beredskap</option>
           </select>
         </div>
         <div class="field"><label for="hendelsestype">Hendelsestype</label>
           <select id="hendelsestype">
-            <option value="">— velg —</option>
+            <option value="">â€” velg â€”</option>
             <option>PLIVO</option>
             <option>CBRNE</option>
             <option>Trafikkulykke</option>
@@ -608,41 +608,41 @@ main{padding-left:calc(1.3rem + env(safe-area-inset-left));
           </select>
         </div>
         <div class="field"><label for="ilhId">ILH ID / kallesignal</label><input id="ilhId" placeholder="f.eks. Helse 1-0"></div>
-        <div class="field"><label for="ilhNavn">ILH navn</label><input id="ilhNavn" placeholder="Navn på innsatsleder helse"></div>
+        <div class="field"><label for="ilhNavn">ILH navn</label><input id="ilhNavn" placeholder="Navn pÃ¥ innsatsleder helse"></div>
         <div class="field wide"><label for="hendelse">Hendelse / kort beskrivelse</label>
           <textarea id="hendelse" placeholder="Hva har skjedd, hvor og omfang"></textarea></div>
       </div>
     </div>
 
     <div class="card">
-      <h2><span class="num">📻</span> Talegrupper</h2>
+      <h2><span class="num">ðŸ“»</span> Talegrupper</h2>
       <div class="grid3">
         <div class="field"><label for="tg_helse">Helse</label><input id="tg_helse" placeholder="f.eks. Helse Innsats 1"></div>
         <div class="field"><label for="tg_samvirke">Samvirke</label><input id="tg_samvirke" placeholder="f.eks. BAPS 1"></div>
-        <div class="field"><label for="tg_andre">Andre</label><input id="tg_andre" placeholder="Øvrige talegrupper"></div>
+        <div class="field"><label for="tg_andre">Andre</label><input id="tg_andre" placeholder="Ã˜vrige talegrupper"></div>
       </div>
     </div>
 
     <div class="card">
-      <h2><span class="num">👥</span> Behov for delledere?</h2>
-      <p class="hint">Velg «Ja» hvis hendelsen krever egne delledere for ambulanse, samleplass, oppmarsj og evakuering. Feltet blir tilgjengelig i neste fase.</p>
+      <h2><span class="num">ðŸ‘¥</span> Behov for delledere?</h2>
+      <p class="hint">Velg Â«JaÂ» hvis hendelsen krever egne delledere for ambulanse, samleplass, oppmarsj og evakuering. Feltet blir tilgjengelig i neste fase.</p>
       <div style="display:flex;gap:.7rem;flex-wrap:wrap">
         <label class="check" id="dl_nei_lbl" style="flex:1;min-width:140px;border-left:4px solid var(--muted)">
           <input type="radio" name="delleder_behov" id="dl_nei" value="nei" checked onchange="oppdaterDellederbehov()">
-          <span>Nei – ikke nødvendig</span>
+          <span>Nei â€“ ikke nÃ¸dvendig</span>
         </label>
         <label class="check" id="dl_ja_lbl" style="flex:1;min-width:140px;border-left:4px solid var(--accent)">
           <input type="radio" name="delleder_behov" id="dl_ja" value="ja" onchange="oppdaterDellederbehov()">
-          <span>Ja – egne delledere utpekes</span>
+          <span>Ja â€“ egne delledere utpekes</span>
         </label>
       </div>
     </div>
 
     <div class="card">
-      <h2><span class="num">✓</span> Sjekkliste – utrykning</h2>
+      <h2><span class="num">âœ“</span> Sjekkliste â€“ utrykning</h2>
       <div id="chk_fase1"></div>
     </div>
-    <div class="phase-nav"><span></span><button class="btn btn-dark" onclick="showPhase(2)">Neste: Ressurser →</button></div>
+    <div class="phase-nav"><span></span><button class="btn btn-dark" onclick="showPhase(2)">Neste: Ressurser â†’</button></div>
   </section>
 
   <!-- ===================== FASE 2: RESSURSER ===================== -->
@@ -658,18 +658,18 @@ main{padding-left:calc(1.3rem + env(safe-area-inset-left));
     </div>
 
     <div class="card">
-      <h2><span class="num">📍</span> VOS – Vei, Oppmarsj, Samleplass</h2>
-      <p class="hint">Plotter du «Vei inn»/«Vei ut» på kartet, vises koordinatene automatisk under feltene her.</p>
+      <h2><span class="num">ðŸ“</span> VOS â€“ Vei, Oppmarsj, Samleplass</h2>
+      <p class="hint">Plotter du Â«Vei innÂ»/Â«Vei utÂ» pÃ¥ kartet, vises koordinatene automatisk under feltene her.</p>
       <div class="grid3">
         <div class="field"><label for="vos_vei_inn">Vei inn</label><input id="vos_vei_inn" placeholder="Beskrivelse (adkomst)"><span class="kart-koord" id="veiInnKoord"></span></div>
-        <div class="field"><label for="vos_vei_ut">Vei ut</label><input id="vos_vei_ut" placeholder="Beskrivelse (rømningsvei)"><span class="kart-koord" id="veiUtKoord"></span></div>
-        <div class="field"><label for="vos_oppmarsj">Oppmarsjområde</label><input id="vos_oppmarsj"></div>
+        <div class="field"><label for="vos_vei_ut">Vei ut</label><input id="vos_vei_ut" placeholder="Beskrivelse (rÃ¸mningsvei)"><span class="kart-koord" id="veiUtKoord"></span></div>
+        <div class="field"><label for="vos_oppmarsj">OppmarsjomrÃ¥de</label><input id="vos_oppmarsj"></div>
         <div class="field"><label for="vos_samleplass">Samleplass skadde</label><input id="vos_samleplass"></div>
       </div>
     </div>
 
     <div class="card">
-      <h2><span class="num">🚑</span> Ressurser</h2>
+      <h2><span class="num">ðŸš‘</span> Ressurser</h2>
       <div class="sub-list">
         <div class="sub-head">Ambulanser</div>
         <div id="list_amb"></div>
@@ -688,7 +688,7 @@ main{padding-left:calc(1.3rem + env(safe-area-inset-left));
     </div>
 
     <div class="card">
-      <h2><span class="num">⚕️</span> Medisinsk leder helse</h2>
+      <h2><span class="num">âš•ï¸</span> Medisinsk leder helse</h2>
       <div class="grid2">
         <div class="field"><label for="ml_navn">Navn</label><input id="ml_navn"></div>
         <div class="field"><label>&nbsp;</label>
@@ -698,24 +698,24 @@ main{padding-left:calc(1.3rem + env(safe-area-inset-left));
     </div>
 
     <div class="card">
-      <h2><span class="num">✓</span> Sjekkliste – ressurser</h2>
+      <h2><span class="num">âœ“</span> Sjekkliste â€“ ressurser</h2>
       <div id="chk_fase2"></div>
     </div>
-    <div class="phase-nav"><button class="btn" onclick="showPhase(1)">← Utrykning</button><button class="btn btn-dark" onclick="showPhase(3)">Neste: Kart →</button></div>
+    <div class="phase-nav"><button class="btn" onclick="showPhase(1)">â† Utrykning</button><button class="btn btn-dark" onclick="showPhase(3)">Neste: Kart â†’</button></div>
   </section>
 
   <!-- ===================== FASE 3: KART ===================== -->
   <section class="phase" data-phase="3">
     <div class="card">
       <h2><span class="num">3</span> Situasjonskart</h2>
-      <p class="hint">Kartet sentreres på din posisjon (GPS). Velg en markørtype og trykk på kartet for å plassere. Dra en markør for å flytte, eller velg «Slett» og trykk på en markør.</p>
+      <p class="hint">Kartet sentreres pÃ¥ din posisjon (GPS). Velg en markÃ¸rtype og trykk pÃ¥ kartet for Ã¥ plassere. Dra en markÃ¸r for Ã¥ flytte, eller velg Â«SlettÂ» og trykk pÃ¥ en markÃ¸r.</p>
       <div class="map-toolbar">
         <div class="chips" id="markerChips"></div>
         <div class="tools">
-          <button class="tool-btn" id="locBtn" onclick="locateMe()">📍 Min posisjon</button>
-          <button class="tool-btn" data-tool="delete" onclick="setTool('delete')">🗑 Slett</button>
+          <button class="tool-btn" id="locBtn" onclick="locateMe()">ðŸ“ Min posisjon</button>
+          <button class="tool-btn" data-tool="delete" onclick="setTool('delete')">ðŸ—‘ Slett</button>
           <span class="tool-sep"></span>
-          <button class="btn small" onclick="clearMarkers()">Fjern markører</button>
+          <button class="btn small" onclick="clearMarkers()">Fjern markÃ¸rer</button>
         </div>
         <div id="toolStatus"></div>
       </div>
@@ -723,43 +723,43 @@ main{padding-left:calc(1.3rem + env(safe-area-inset-left));
       <div id="markerList"></div>
       <div class="field wide" style="margin-top:.8rem">
         <label for="kart_notater">Kartnotater</label>
-        <textarea id="kart_notater" placeholder="Beskrivelse av soner, akser, vindretning, fareområder m.m."></textarea>
+        <textarea id="kart_notater" placeholder="Beskrivelse av soner, akser, vindretning, fareomrÃ¥der m.m."></textarea>
       </div>
     </div>
-    <div class="phase-nav"><button class="btn" onclick="showPhase(2)">← Ressurser</button><button class="btn btn-dark" onclick="showPhase(4)">Neste: Drift →</button></div>
+    <div class="phase-nav"><button class="btn" onclick="showPhase(2)">â† Ressurser</button><button class="btn btn-dark" onclick="showPhase(4)">Neste: Drift â†’</button></div>
   </section>
 
   <!-- ===================== FASE 4: DRIFT ===================== -->
   <section class="phase" data-phase="4">
     <div class="card">
-      <h2><span class="num">4</span> Løpende logg</h2>
+      <h2><span class="num">4</span> LÃ¸pende logg</h2>
       <div class="res-row" style="grid-template-columns:1fr auto">
-        <input id="logg_input" placeholder="Ny hendelse / beslutning – Enter for å legge til med tidsstempel">
+        <input id="logg_input" placeholder="Ny hendelse / beslutning â€“ Enter for Ã¥ legge til med tidsstempel">
         <button class="btn btn-accent" onclick="addLogg()">+ Logg</button>
       </div>
       <textarea id="logg" class="mono" style="min-height:200px; margin-top:.6rem" placeholder="[DD.MM TT:MM:SS] hendelse ..."></textarea>
     </div>
 
     <div class="card">
-      <h2><span class="num">🧭</span> Situasjonsvurderinger</h2>
+      <h2><span class="num">ðŸ§­</span> Situasjonsvurderinger</h2>
       <textarea id="vurderinger" style="min-height:120px" placeholder="Risiko, prioriteringer, behov, plan videre ..."></textarea>
     </div>
 
     <div class="card">
-      <h2><span class="num">📷</span> Bilder / dokumentasjon</h2>
-      <p class="hint">Ta bilder av skadested, ressurser m.m. Bildene blir med i den ferdige rapporten. Lagres lokalt på enheten.</p>
+      <h2><span class="num">ðŸ“·</span> Bilder / dokumentasjon</h2>
+      <p class="hint">Ta bilder av skadested, ressurser m.m. Bildene blir med i den ferdige rapporten. Lagres lokalt pÃ¥ enheten.</p>
       <input type="file" id="bildeInput" accept="image/*" multiple hidden>
       <div class="btn-row">
-        <button class="btn btn-accent" onclick="document.getElementById('bildeInput').click()">📷 Legg til bilde</button>
+        <button class="btn btn-accent" onclick="document.getElementById('bildeInput').click()">ðŸ“· Legg til bilde</button>
       </div>
       <div id="bildeListe" class="bilde-grid"></div>
     </div>
 
     <div class="card">
-      <h2><span class="num">✓</span> Utstyrssjekk</h2>
+      <h2><span class="num">âœ“</span> Utstyrssjekk</h2>
       <div id="chk_utstyr"></div>
     </div>
-    <div class="phase-nav"><button class="btn" onclick="showPhase(3)">← Kart</button><button class="btn btn-dark" onclick="showPhase(5)">Neste: Pasienter →</button></div>
+    <div class="phase-nav"><button class="btn" onclick="showPhase(3)">â† Kart</button><button class="btn btn-dark" onclick="showPhase(5)">Neste: Pasienter â†’</button></div>
   </section>
 
   <!-- ===================== FASE 5: PASIENTER ===================== -->
@@ -768,23 +768,23 @@ main{padding-left:calc(1.3rem + env(safe-area-inset-left));
       <h2><span class="num">5</span> Triagestatus</h2>
       <div class="triage-grid">
         <div class="tri-card">
-          <div class="lbl">RØD – Akutt</div>
-          <div class="num-wrap"><button class="step" onclick="stepTriage('p_rod',-1)">−</button>
+          <div class="lbl">RÃ˜D â€“ Akutt</div>
+          <div class="num-wrap"><button class="step" onclick="stepTriage('p_rod',-1)">âˆ’</button>
             <input type="number" id="p_rod" min="0" value="0"><button class="step" onclick="stepTriage('p_rod',1)">+</button></div>
         </div>
         <div class="tri-card">
-          <div class="lbl">GUL – Haster</div>
-          <div class="num-wrap"><button class="step" onclick="stepTriage('p_gul',-1)">−</button>
+          <div class="lbl">GUL â€“ Haster</div>
+          <div class="num-wrap"><button class="step" onclick="stepTriage('p_gul',-1)">âˆ’</button>
             <input type="number" id="p_gul" min="0" value="0"><button class="step" onclick="stepTriage('p_gul',1)">+</button></div>
         </div>
         <div class="tri-card">
-          <div class="lbl">GRØNN – Lett</div>
-          <div class="num-wrap"><button class="step" onclick="stepTriage('p_gronn',-1)">−</button>
+          <div class="lbl">GRÃ˜NN â€“ Lett</div>
+          <div class="num-wrap"><button class="step" onclick="stepTriage('p_gronn',-1)">âˆ’</button>
             <input type="number" id="p_gronn" min="0" value="0"><button class="step" onclick="stepTriage('p_gronn',1)">+</button></div>
         </div>
         <div class="tri-card">
-          <div class="lbl">SVART – Død</div>
-          <div class="num-wrap"><button class="step" onclick="stepTriage('p_svart',-1)">−</button>
+          <div class="lbl">SVART â€“ DÃ¸d</div>
+          <div class="num-wrap"><button class="step" onclick="stepTriage('p_svart',-1)">âˆ’</button>
             <input type="number" id="p_svart" min="0" value="0"><button class="step" onclick="stepTriage('p_svart',1)">+</button></div>
         </div>
       </div>
@@ -795,61 +795,61 @@ main{padding-left:calc(1.3rem + env(safe-area-inset-left));
     </div>
 
     <div class="card">
-      <h2><span class="num">🏥</span> Mottakssteder</h2>
+      <h2><span class="num">ðŸ¥</span> Mottakssteder</h2>
       <div id="list_mottak"></div>
       <button class="btn" onclick="addMottak()">+ Legg til mottakssted</button>
     </div>
-    <div class="phase-nav"><button class="btn" onclick="showPhase(4)">← Drift</button><button class="btn btn-dark" onclick="showPhase(6)">Neste: Normalisering →</button></div>
+    <div class="phase-nav"><button class="btn" onclick="showPhase(4)">â† Drift</button><button class="btn btn-dark" onclick="showPhase(6)">Neste: Normalisering â†’</button></div>
   </section>
 
   <!-- ===================== FASE 6: NORMALISERING ===================== -->
   <section class="phase" data-phase="6">
     <div class="card">
-      <h2><span class="num">6</span> Sjekkliste – normalisering</h2>
+      <h2><span class="num">6</span> Sjekkliste â€“ normalisering</h2>
       <div id="chk_normalisering"></div>
     </div>
 
     <div class="card">
-      <h2><span class="num">🏁</span> Avslutning</h2>
+      <h2><span class="num">ðŸ</span> Avslutning</h2>
       <div class="grid3">
         <div class="field"><label for="av_tid">Avsluttet kl</label><input id="av_tid" type="time"></div>
         <div class="field"><label for="av_ferdigAv">Ferdigstilt av</label><input id="av_ferdigAv"></div>
         <div class="field"><label for="av_sign">Signatur</label><input id="av_sign" placeholder="Sign."></div>
       </div>
       <div class="btn-row">
-        <button class="btn btn-danger" onclick="resetAll()">↺ Nullstill rapport</button>
+        <button class="btn btn-danger" onclick="resetAll()">â†º Nullstill rapport</button>
       </div>
     </div>
 
     <div class="card">
-      <h2><span class="num">📤</span> Send inn rapport</h2>
-      <p class="hint">Rapporten skrives ut / lagres som PDF, og e-postklienten åpnes automatisk med din e-post som mottaker. Legg ved PDF-en og trykk Send.</p>
+      <h2><span class="num">ðŸ“¤</span> Send inn rapport</h2>
+      <p class="hint">Rapporten skrives ut / lagres som PDF, og e-postklienten Ã¥pnes automatisk med din e-post som mottaker. Legg ved PDF-en og trykk Send.</p>
       <div class="field" id="lederMottakerFelt" hidden>
-        <label>Leder for gruppen (låst mottaker)</label>
-        <div class="locked-field"><span class="lock">👤</span><input id="lederMottaker" type="email" readonly tabindex="-1"></div>
+        <label>Leder for gruppen (lÃ¥st mottaker)</label>
+        <div class="locked-field"><span class="lock">ðŸ‘¤</span><input id="lederMottaker" type="email" readonly tabindex="-1"></div>
       </div>
       <div class="field" id="fastMottakerFelt" hidden>
-        <label>Fast mottaker (låst)</label>
-        <div class="locked-field"><span class="lock">🔒</span><input id="fastMottaker" type="email" readonly tabindex="-1"></div>
+        <label>Fast mottaker (lÃ¥st)</label>
+        <div class="locked-field"><span class="lock">ðŸ”’</span><input id="fastMottaker" type="email" readonly tabindex="-1"></div>
       </div>
       <div class="sub-head">Legg til flere mottakere</div>
       <div id="list_epost"></div>
       <button class="btn" onclick="addMottaker()">+ Legg til e-postadresse</button>
       <div class="btn-row">
-        <button class="btn btn-accent" style="font-size:1rem;padding:.8rem 1.4rem" onclick="sendInn()">📤 Send inn rapport</button>
-        <button class="btn" onclick="exportJSON()">⬇ Last ned JSON</button>
+        <button class="btn btn-accent" style="font-size:1rem;padding:.8rem 1.4rem" onclick="sendInn()">ðŸ“¤ Send inn rapport</button>
+        <button class="btn" onclick="exportJSON()">â¬‡ Last ned JSON</button>
       </div>
       <p class="hint" id="innsendingStatus" style="margin-top:.7rem"></p>
     </div>
 
     <div class="card" style="border:1px solid var(--line-2)">
-      <h2><span class="num" style="background:var(--surface-2);color:var(--muted);border:1px solid var(--line)">⎋</span> Avslutt økt</h2>
-      <p class="hint">Rapporten er lagret lokalt på denne enheten. Logg ut når du er ferdig.</p>
+      <h2><span class="num" style="background:var(--surface-2);color:var(--muted);border:1px solid var(--line)">âŽ‹</span> Avslutt Ã¸kt</h2>
+      <p class="hint">Rapporten er lagret lokalt pÃ¥ denne enheten. Logg ut nÃ¥r du er ferdig.</p>
       <div class="btn-row">
-        <button class="btn" style="border-color:var(--line-2)" onclick="logout()">⎋ Logg ut</button>
+        <button class="btn" style="border-color:var(--line-2)" onclick="logout()">âŽ‹ Logg ut</button>
       </div>
     </div>
-    <div class="phase-nav"><button class="btn" onclick="showPhase(5)">← Pasienter</button><span></span></div>
+    <div class="phase-nav"><button class="btn" onclick="showPhase(5)">â† Pasienter</button><span></span></div>
   </section>
 
 </main>
@@ -857,7 +857,7 @@ main{padding-left:calc(1.3rem + env(safe-area-inset-left));
 <div id="printReport"></div>
 <div class="toast" id="toast"></div>
 <div class="ios-install" id="iosInstall" hidden>
-  <span>📲 Installer som app: trykk <b>Del</b>-knappen og «<b>Legg til på Hjem-skjerm</b>».</span>
+  <span>ðŸ“² Installer som app: trykk <b>Del</b>-knappen og Â«<b>Legg til pÃ¥ Hjem-skjerm</b>Â».</span>
   <button class="btn small" onclick="dismissInstall()">Lukk</button>
 </div>
 
@@ -929,8 +929,8 @@ function renderTidUI(aktiv){
   const dot=$('tidDot'),btn=$('tidBtn'),startBtn=$('startTidBtn'),stxt=$('tidStatusTxt'),tbar=$('tidbar');
   if(tbar) tbar.hidden=false;
   if(dot){dot.classList.toggle('active',aktiv);}
-  if(btn) btn.textContent=aktiv?'⏹ Stopp':'▶ Start';
-  if(startBtn) startBtn.textContent=aktiv?'⏹ Stopp tidtelling':'▶ Start tidtelling';
+  if(btn) btn.textContent=aktiv?'â¹ Stopp':'â–¶ Start';
+  if(startBtn) startBtn.textContent=aktiv?'â¹ Stopp tidtelling':'â–¶ Start tidtelling';
   if(stxt){
     if(aktiv && data.meta.hendelsesStart){
       const d=new Date(data.meta.hendelsesStart);
@@ -972,11 +972,11 @@ const SESSION_KEY='ilh_session';
 
 /* ============================ KUNDEKONFIG (endres per kunde) ============================ */
 const KONFIG = {
-  fastMottaker: '',                  // LÅST e-postmottaker (tom = ikke konfigurert ennå). Sett per kunde her.
+  fastMottaker: '',                  // LÃ…ST e-postmottaker (tom = ikke konfigurert ennÃ¥). Sett per kunde her.
   tilgangskode: '',                  // valgfri felles tilgangskode for innlogging (tom = ingen kode kreves)
-  krevTilgang: true,                 // krev at e-posten er godkjent (styres av tilgang.json — se apenForAlle)
+  krevTilgang: true,                 // krev at e-posten er godkjent (styres av tilgang.json â€” se apenForAlle)
   godkjenteEpost: ['matsh@sshf.no','mats@listermedical.no'], // innebygd reserve om tilgang.json ikke kan lastes
-  tilgangKontakt: 'Lister Medical'   // vises i «be om tilgang»-meldingen
+  tilgangKontakt: 'Lister Medical'   // vises i Â«be om tilgangÂ»-meldingen
 };
 let session = null;
 
@@ -988,7 +988,7 @@ try{ sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON,{auth:{persistSession:t
 catch(e){ console.error('Supabase-init feilet',e); }
 const ER_INVITASJON = /type=(invite|recovery|signup)/.test(location.hash||'');
 
-/* ============================ MARKØRTYPER ============================ */
+/* ============================ MARKÃ˜RTYPER ============================ */
 const MARKER_TYPES=[
   {key:'skadested', navn:'Skadested',  kort:'SKA',  color:'#D85A30'},
   {key:'ilko',      navn:'ILKO',       kort:'ILKO', color:'#185FA5'},
@@ -1000,24 +1000,24 @@ const MARKER_TYPES=[
   {key:'brann',     navn:'Brann',      kort:'BRN',  color:'#C0392B'},
   {key:'vei_inn',   navn:'Vei inn',    kort:'INN',  color:'#888780'},
   {key:'vei_ut',    navn:'Vei ut',     kort:'UT',   color:'#888780'},
-  {key:'fareomrade',navn:'Fareområde', kort:'FARE', color:'#E24B4A'},
+  {key:'fareomrade',navn:'FareomrÃ¥de', kort:'FARE', color:'#E24B4A'},
   {key:'annet',     navn:'Annet',      kort:'ANN',  color:'#888780'}
 ];
 
 /* ============================ SJEKKLISTER ============================ */
 const CHK={
   henspe:[
-    'H – Hva har hendt?',
-    'E – Eksakt stedsangivelse',
-    'N – Nødvendige ressurser rekvirert',
-    'S – Skadeomfang / sikkerhet vurdert',
-    'P – Personer: antall skadde og involverte',
-    'E – Etablert ledelse og samband'
+    'H â€“ Hva har hendt?',
+    'E â€“ Eksakt stedsangivelse',
+    'N â€“ NÃ¸dvendige ressurser rekvirert',
+    'S â€“ Skadeomfang / sikkerhet vurdert',
+    'P â€“ Personer: antall skadde og involverte',
+    'E â€“ Etablert ledelse og samband'
   ],
   fase1:[
-    'Meldt på hos AMK 113',
+    'Meldt pÃ¥ hos AMK 113',
     'Egensikkerhet vurdert (CBRNE, trafikk, brann)',
-    'Markeringsvest «Innsatsleder Helse» tatt på',
+    'Markeringsvest Â«Innsatsleder HelseÂ» tatt pÃ¥',
     'Situasjonsrapport mottatt (HENSPE)',
     'Talegrupper etablert og kontrollert',
     'Overtatt ILH-funksjon og meldt klar til AMK'
@@ -1032,9 +1032,9 @@ const CHK={
   ],
   utstyr:[
     'Markeringsvester delt ut',
-    'Samband testet på alle talegrupper',
+    'Samband testet pÃ¥ alle talegrupper',
     'Triagelapper og -utstyr tilgjengelig',
-    'Båre- og bæreutstyr klart',
+    'BÃ¥re- og bÃ¦reutstyr klart',
     'Oksygen og medisinsk forbruksmateriell',
     'Samleplass for skadde etablert og merket'
   ],
@@ -1043,7 +1043,7 @@ const CHK={
     'Samleplass avviklet',
     'Ressurser frigjort og dimittert',
     'Utstyr samlet, talt og kontrollert',
-    'Debrief / defusing gjennomført',
+    'Debrief / defusing gjennomfÃ¸rt',
     'Logg og rapport ferdigstilt',
     'Hendelsen overlevert / avsluttet hos AMK'
   ]
@@ -1165,7 +1165,7 @@ function renderRessursList(containerId,arr){
     const row=document.createElement('div'); row.className='res-row';
     row.innerHTML='<input placeholder="ID / kallesignal" value="'+esc(it.id)+'">'+
       '<input type="time" value="'+esc(it.ankomst)+'">'+
-      '<button class="icon-btn" title="Fjern">✕</button>';
+      '<button class="icon-btn" title="Fjern">âœ•</button>';
     const ins=row.querySelectorAll('input');
     ins[0].addEventListener('input',()=>{it.id=ins[0].value;debouncedSave();});
     ins[1].addEventListener('input',()=>{it.ankomst=ins[1].value;debouncedSave();});
@@ -1204,7 +1204,7 @@ function renderMottak(){
     row.innerHTML='<select>'+opts+'</select>'+
       '<input placeholder="Navn / sted" value="'+esc(m.navn)+'">'+
       '<input type="number" min="0" value="'+(m.antall||0)+'">'+
-      '<button class="icon-btn" title="Fjern">✕</button>';
+      '<button class="icon-btn" title="Fjern">âœ•</button>';
     const sel=row.querySelector('select'), ins=row.querySelectorAll('input');
     sel.addEventListener('change',()=>{m.type=sel.value;debouncedSave();});
     ins[0].addEventListener('input',()=>{m.navn=ins[0].value;debouncedSave();});
@@ -1227,7 +1227,7 @@ function stepTriage(id,delta){const el=$(id);el.value=Math.max(0,(+el.value||0)+
 function phaseRatios(){
   const sj=data.sjekklister, cnt=a=>(a||[]).filter(Boolean).length;
   const p=data.pasienter;
-  // les triage live fra feltene (synkes til data først ved lagring)
+  // les triage live fra feltene (synkes til data fÃ¸rst ved lagring)
   const liv=id=>{const e=$(id);return e?(+e.value||0):0;};
   const tot=$('p_rod')?(liv('p_rod')+liv('p_gul')+liv('p_gronn')+liv('p_svart'))
                       :((+p.rod||0)+(+p.gul||0)+(+p.gronn||0)+(+p.svart||0));
@@ -1253,7 +1253,7 @@ function updateProgress(){
 /* ============================ KART (Leaflet + GPS) ============================ */
 let lmap=null, markerGroup=null, youMarker=null, mapInited=false, autoLocated=false;
 let mapTool='place', activeType=MARKER_TYPES[0].key;
-const mkMap=new WeakMap();   // datamarkør -> leaflet-markør (holdes utenfor lagret data)
+const mkMap=new WeakMap();   // datamarkÃ¸r -> leaflet-markÃ¸r (holdes utenfor lagret data)
 
 function buildMarkerChips(){
   const c=$('markerChips'); c.innerHTML='';
@@ -1270,7 +1270,7 @@ function setTool(tool,key){
   document.querySelectorAll('#markerChips .chip').forEach(ch=>ch.classList.toggle('active',tool==='place'&&ch.dataset.key===activeType));
   document.querySelectorAll('.map-toolbar .tool-btn[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===tool));
   const t=MARKER_TYPES.find(x=>x.key===activeType);
-  const st=$('toolStatus'); if(st) st.textContent='Aktivt verktøy: '+(tool==='place'?('Plasser «'+t.navn+'»'):'Slett markør (trykk på en markør)');
+  const st=$('toolStatus'); if(st) st.textContent='Aktivt verktÃ¸y: '+(tool==='place'?('Plasser Â«'+t.navn+'Â»'):'Slett markÃ¸r (trykk pÃ¥ en markÃ¸r)');
   if(lmap){ lmap.getContainer().style.cursor=(tool==='delete')?'not-allowed':'pointer'; }
 }
 function markerIcon(t,color){
@@ -1312,7 +1312,7 @@ function initMap(){
   if(s && typeof s.lat==='number') lmap.setView([s.lat,s.lng], s.zoom||15);
   else lmap.setView([64.5,12.5], 5);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-    {maxZoom:19, attribution:'© OpenStreetMap-bidragsytere'}).addTo(lmap);
+    {maxZoom:19, attribution:'Â© OpenStreetMap-bidragsytere'}).addTo(lmap);
   markerGroup=L.layerGroup().addTo(lmap);
   lmap.on('click',onMapClick);
   lmap.on('moveend zoomend',()=>{ const c=lmap.getCenter(); data.kart.senter={lat:c.lat,lng:c.lng,zoom:lmap.getZoom()}; debouncedSave(); });
@@ -1320,16 +1320,16 @@ function initMap(){
   refreshMapMarkers();
   setTool(mapTool,activeType);
   setTimeout(()=>{ if(lmap) lmap.invalidateSize(); },80);
-  if(!s && !autoLocated) locateMe(true);  // sentrér på iPadens posisjon ved første åpning
+  if(!s && !autoLocated) locateMe(true);  // sentrÃ©r pÃ¥ iPadens posisjon ved fÃ¸rste Ã¥pning
 }
 function showMap(){
   if(!mapInited) initMap();
   else setTimeout(()=>{ if(lmap) lmap.invalidateSize(); },80);
 }
 function locateMe(auto){
-  if(!('geolocation' in navigator)){ if(!auto) toast('Posisjon støttes ikke her'); return; }
+  if(!('geolocation' in navigator)){ if(!auto) toast('Posisjon stÃ¸ttes ikke her'); return; }
   autoLocated=true;
-  if(!auto) toast('Henter posisjon …');
+  if(!auto) toast('Henter posisjon â€¦');
   navigator.geolocation.getCurrentPosition(pos=>{
     const lat=pos.coords.latitude, lng=pos.coords.longitude;
     if(!lmap) return;
@@ -1339,7 +1339,7 @@ function locateMe(auto){
         .bindTooltip('Min posisjon',{direction:'top'}).addTo(lmap);
     } else youMarker.setLatLng([lat,lng]);
   }, err=>{
-    if(!auto) toast('Fikk ikke posisjon: '+(err && err.code===1?'tilgang avslått':'utilgjengelig'));
+    if(!auto) toast('Fikk ikke posisjon: '+(err && err.code===1?'tilgang avslÃ¥tt':'utilgjengelig'));
   }, {enableHighAccuracy:true, timeout:10000, maximumAge:30000});
 }
 const _veinavnCache={};
@@ -1366,21 +1366,21 @@ async function syncVeiFields(){
     const ms=data.kart.markorer.filter(m=>m.type===tk && typeof m.lat==='number');
     if(!ms.length){ el.textContent=''; continue; }
     const koord=ms.map(m=>m.lat.toFixed(5)+', '+m.lng.toFixed(5)).join(' | ');
-    el.textContent='📍 '+koord+' …';
+    el.textContent='ðŸ“ '+koord+' â€¦';
     // hent veinavn asynkront
     const navn=await hentVeinavn(ms[0].lat,ms[0].lng);
     if(navn){
-      el.textContent='📍 '+navn+' ('+ms[0].lat.toFixed(4)+', '+ms[0].lng.toFixed(4)+')';
+      el.textContent='ðŸ“ '+navn+' ('+ms[0].lat.toFixed(4)+', '+ms[0].lng.toFixed(4)+')';
       // fyll inn i tekstfelt hvis tomt
       const inp=$(inputId);
       if(inp && !inp.value){ inp.value=navn; setPath(data,'vos.'+(tk==='vei_inn'?'veiInn':'veiUt'),navn); debouncedSave(); }
-    } else { el.textContent='📍 '+koord; }
+    } else { el.textContent='ðŸ“ '+koord; }
   }
 }
 function renderMarkerList(){
   syncVeiFields();
   const c=$('markerList'); if(!c) return; c.innerHTML='';
-  if(!data.kart.markorer.length){c.innerHTML='<p class="muted small">Ingen markører plassert ennå. Velg en type og trykk på kartet.</p>';return;}
+  if(!data.kart.markorer.length){c.innerHTML='<p class="muted small">Ingen markÃ¸rer plassert ennÃ¥. Velg en type og trykk pÃ¥ kartet.</p>';return;}
   data.kart.markorer.forEach((m)=>{
     const t=MARKER_TYPES.find(x=>x.key===m.type)||{navn:m.type,color:m.color};
     const pos=(typeof m.lat==='number')?(m.lat.toFixed(5)+', '+m.lng.toFixed(5)):'';
@@ -1388,7 +1388,7 @@ function renderMarkerList(){
     row.innerHTML='<span class="swatch" style="background:'+(m.color||t.color)+'"></span>'+
       '<span class="mtype">'+esc(t.navn)+'<br><span class="muted small" style="font-weight:400">'+pos+'</span></span>'+
       '<input value="'+esc(m.label)+'" placeholder="Merkelapp">'+
-      '<button class="icon-btn" title="Fjern">✕</button>';
+      '<button class="icon-btn" title="Fjern">âœ•</button>';
     row.querySelector('input').addEventListener('input',e=>{
       m.label=e.target.value; const mk=mkMap.get(m); if(mk) bindLabel(mk,m.label); debouncedSave();
     });
@@ -1397,7 +1397,7 @@ function renderMarkerList(){
   });
 }
 function clearMarkers(){
-  if(confirm('Fjerne alle markører fra kartet?')){
+  if(confirm('Fjerne alle markÃ¸rer fra kartet?')){
     data.kart.markorer=[]; if(markerGroup) markerGroup.clearLayers(); renderMarkerList(); save();
   }
 }
@@ -1410,7 +1410,7 @@ function renderMottakere(){
   (data.innsending.mottakere||[]).forEach((e,i)=>{
     const row=document.createElement('div'); row.className='epost-row';
     row.innerHTML='<input type="email" placeholder="navn@firma.no" value="'+esc(e)+'">'+
-      '<button class="icon-btn" title="Fjern">✕</button>';
+      '<button class="icon-btn" title="Fjern">âœ•</button>';
     const inp=row.querySelector('input');
     inp.addEventListener('input',()=>{data.innsending.mottakere[i]=inp.value;debouncedSave();});
     row.querySelector('button').addEventListener('click',()=>{data.innsending.mottakere.splice(i,1);renderMottakere();save();});
@@ -1431,16 +1431,16 @@ function epostKropp(alle){
   const m=data.meta, p=data.pasienter;
   const total=(+p.rod||0)+(+p.gul||0)+(+p.gronn||0)+(+p.svart||0);
   return [
-    'ILH – Hendelsesrapport','',
+    'ILH â€“ Hendelsesrapport','',
     'AMIS-nr: '+(m.amis||'-'),
     'Dato/kl: '+(m.dato||'-')+' '+(m.kl||''),
-    'Beredskapsnivå: '+(m.niva||'-'),
+    'BeredskapsnivÃ¥: '+(m.niva||'-'),
     'Hendelsestype: '+(m.hendelsestype||'-'),
     'ILH: '+(m.ilhNavn||'-')+(m.ilhId?' ('+m.ilhId+')':''),
     'Hendelse: '+(m.hendelse||'-'),'',
-    'Triage – Rød '+(p.rod||0)+', Gul '+(p.gul||0)+', Grønn '+(p.gronn||0)+', Svart '+(p.svart||0)+' (totalt '+total+')',
-    'Kartmarkører: '+data.kart.markorer.length,'',
-    'Sendt av: '+((session&&session.navn)||'-')+((session&&session.epost)?' <'+session.epost+'>':'')+' · '+ts(),
+    'Triage â€“ RÃ¸d '+(p.rod||0)+', Gul '+(p.gul||0)+', GrÃ¸nn '+(p.gronn||0)+', Svart '+(p.svart||0)+' (totalt '+total+')',
+    'KartmarkÃ¸rer: '+data.kart.markorer.length,'',
+    'Sendt av: '+((session&&session.navn)||'-')+((session&&session.epost)?' <'+session.epost+'>':'')+' Â· '+ts(),
     'Mottakere: '+alle.join(', '),'',
     'Fullstendig rapport er vedlagt som PDF.'
   ].join('\n');
@@ -1453,25 +1453,25 @@ async function sendInn(){
   const leder=(session&&session.leder_epost&&session.rolle!=='leder'&&session.rolle!=='admin')?session.leder_epost.trim():'';
   const fixed=(KONFIG.fastMottaker||'').trim();
   let alle=[]; if(meg) alle.push(meg);
-  // Leder for gruppen – låst, automatisk med
+  // Leder for gruppen â€“ lÃ¥st, automatisk med
   if(leder && !alle.some(a=>a.toLowerCase()===leder.toLowerCase())) alle.push(leder);
   if(fixed && !alle.some(a=>a.toLowerCase()===fixed.toLowerCase())) alle.push(fixed);
   extra.forEach(e=>{ if(!alle.some(a=>a.toLowerCase()===e.toLowerCase())) alle.push(e); });
-  if(!alle.length){toast('Ingen mottaker – logg inn med en e-post først'); return;}
+  if(!alle.length){toast('Ingen mottaker â€“ logg inn med en e-post fÃ¸rst'); return;}
   data.innsending.tid=ts();
   data.innsending.sendtAv=(session&&session.navn)||'';
   data.innsending.avsenderEpost=(session&&session.epost)||'';
   if(!data.avslutning.tid) data.avslutning.tid=nowTime();
   if(!data.avslutning.ferdigAv && session) data.avslutning.ferdigAv=session.navn;
   renderScalars(); save(); oppdaterInnsendingStatus();
-  // 1) Lag kartbilde + rapport + åpne utskriftsdialog (lagre som PDF)
+  // 1) Lag kartbilde + rapport + Ã¥pne utskriftsdialog (lagre som PDF)
   const kb=await lagKartbilde().catch(()=>''); await buildReport(kb);
-  toast('Lagre rapporten som PDF – e-post åpnes automatisk etterpå');
+  toast('Lagre rapporten som PDF â€“ e-post Ã¥pnes automatisk etterpÃ¥');
   window.print();
-  // 2) Åpne e-postklient automatisk etter utskrift (forsinkelse gir tid til å lagre PDF)
-  const emne='ILH-rapport'+(data.meta.amis?' '+data.meta.amis:'')+(data.meta.dato?' – '+data.meta.dato:'');
+  // 2) Ã…pne e-postklient automatisk etter utskrift (forsinkelse gir tid til Ã¥ lagre PDF)
+  const emne='ILH-rapport'+(data.meta.amis?' '+data.meta.amis:'')+(data.meta.dato?' â€“ '+data.meta.dato:'');
   const url='mailto:'+encodeURIComponent(alle.join(','))+'?subject='+encodeURIComponent(emne)+'&body='+encodeURIComponent(epostKropp(alle));
-  setTimeout(()=>{ window.location.href=url; toast('E-post åpnet til: '+alle.join(', ')); }, 1800);
+  setTimeout(()=>{ window.location.href=url; toast('E-post Ã¥pnet til: '+alle.join(', ')); }, 1800);
 }
 
 /* ============================ INNLOGGING ============================ */
@@ -1501,8 +1501,8 @@ function visSettPassord(){
 function oversettAuthFeil(msg){
   msg=String(msg||'');
   if(/invalid login credentials/i.test(msg)) return 'Feil e-post eller passord.';
-  if(/email not confirmed/i.test(msg)) return 'E-posten er ikke bekreftet ennå. Sjekk innboksen.';
-  if(/rate limit|too many/i.test(msg)) return 'For mange forsøk – vent litt og prøv igjen.';
+  if(/email not confirmed/i.test(msg)) return 'E-posten er ikke bekreftet ennÃ¥. Sjekk innboksen.';
+  if(/rate limit|too many/i.test(msg)) return 'For mange forsÃ¸k â€“ vent litt og prÃ¸v igjen.';
   return msg;
 }
 async function initAuth(){
@@ -1519,7 +1519,7 @@ async function doLogin(ev){
   const epost=$('login_epost').value.trim(), pw=$('login_passord').value, err=$('loginErr');
   if(!validEmail(epost)){err.textContent='Skriv inn en gyldig e-post.'; return;}
   if(!pw){err.textContent='Skriv inn passord.'; return;}
-  err.textContent='Logger inn …';
+  err.textContent='Logger inn â€¦';
   try{
     const { data, error } = await sb.auth.signInWithPassword({ email:epost, password:pw });
     if(error){ err.textContent=oversettAuthFeil(error.message); return; }
@@ -1532,9 +1532,9 @@ async function settPassord(ev){
   if(ev) ev.preventDefault();
   const navn=$('sp_navn').value.trim(), pw=$('sp_pw').value, pw2=$('sp_pw2').value, err=$('setPwErr');
   if(!navn){err.textContent='Skriv inn navn.'; return;}
-  if(pw.length<8){err.textContent='Passordet må være minst 8 tegn.'; return;}
+  if(pw.length<8){err.textContent='Passordet mÃ¥ vÃ¦re minst 8 tegn.'; return;}
   if(pw!==pw2){err.textContent='Passordene er ikke like.'; return;}
-  err.textContent='Lagrer …';
+  err.textContent='Lagrer â€¦';
   try{
     const { data, error } = await sb.auth.updateUser({ password:pw, data:{ navn } });
     if(error){ err.textContent='Klarte ikke lagre: '+error.message; return; }
@@ -1546,12 +1546,12 @@ async function settPassord(ev){
 }
 async function glemtPassord(){
   let epost=($('login_epost').value||'').trim();
-  if(!validEmail(epost)) epost=(prompt('Skriv inn e-posten din for å få en lenke til å sette nytt passord:')||'').trim();
-  if(!validEmail(epost)){ $('loginErr').textContent='Skriv inn en gyldig e-post først.'; return; }
-  $('loginErr').textContent='Sender …';
+  if(!validEmail(epost)) epost=(prompt('Skriv inn e-posten din for Ã¥ fÃ¥ en lenke til Ã¥ sette nytt passord:')||'').trim();
+  if(!validEmail(epost)){ $('loginErr').textContent='Skriv inn en gyldig e-post fÃ¸rst.'; return; }
+  $('loginErr').textContent='Sender â€¦';
   try{
     const { error } = await sb.auth.resetPasswordForEmail(epost, { redirectTo: location.origin+location.pathname });
-    $('loginErr').textContent = error ? ('Feil: '+oversettAuthFeil(error.message)) : ('Sjekk e-posten din – lenke for å sette nytt passord er sendt til '+epost+'.');
+    $('loginErr').textContent = error ? ('Feil: '+oversettAuthFeil(error.message)) : ('Sjekk e-posten din â€“ lenke for Ã¥ sette nytt passord er sendt til '+epost+'.');
   }catch(e){ $('loginErr').textContent='Feil: '+e.message; }
 }
 function enterApp(fresh){
@@ -1559,8 +1559,8 @@ function enterApp(fresh){
   $('loginScreen').style.display='none';
   // Bruker-badge med gruppe
   const ub=$('userBadge');
-  if(ub){ ub.textContent='👤 '+((session&&session.navn)||''); ub.title=(session&&session.epost)||''; }
-  // Min gruppe-panel: behold knapp i topbar for leder (skjult nå, kan vise om ønskelig)
+  if(ub){ ub.textContent='ðŸ‘¤ '+((session&&session.navn)||''); ub.title=(session&&session.epost)||''; }
+  // Min gruppe-panel: behold knapp i topbar for leder (skjult nÃ¥, kan vise om Ã¸nskelig)
   const gb=$('gruppeBtn'); if(gb) gb.hidden=true;
   // Vis admin-knapp kun for admin
   const ab=$('adminBtn');
@@ -1572,7 +1572,7 @@ function enterApp(fresh){
     if(session.gruppe && !data.meta.gruppe) data.meta.gruppe=session.gruppe;
     renderScalars();
   }
-  // vis låst leder-mottaker hvis brukeren har en leder
+  // vis lÃ¥st leder-mottaker hvis brukeren har en leder
   oppdaterLederMottaker();
   if(fresh) save();
   showPhase(1);
@@ -1598,17 +1598,17 @@ function toggleGruppepanel(){
 async function oppdaterGruppepanel(){
   const g=session&&session.gruppe;
   const gn=$('gpGruppeNavn'); if(gn) gn.textContent=g||'Min gruppe';
-  const info=$('gpInfo'); if(info && g) info.textContent='Du administrerer gruppen «'+g+'». Inviter brukere eller se hvem som er tilknyttet.';
+  const info=$('gpInfo'); if(info && g) info.textContent='Du administrerer gruppen Â«'+g+'Â». Inviter brukere eller se hvem som er tilknyttet.';
   const liste=$('gpBrukerliste'); if(!liste) return;
-  liste.innerHTML='<div style="color:var(--muted);font-size:.85rem">Laster …</div>';
+  liste.innerHTML='<div style="color:var(--muted);font-size:.85rem">Laster â€¦</div>';
   if(!g){liste.innerHTML='<p class="muted">Du er ikke tilknyttet noen gruppe.</p>';return;}
   try{
     const r=await fetch('https://xrxekxorppjqvzszpisr.supabase.co/auth/v1/admin/users?per_page=100',
       {headers:{apikey:SUPABASE_ANON,Authorization:'Bearer '+SUPABASE_ANON}});
-    if(!r.ok){liste.innerHTML='<p class="muted small">Krever admin-tilgang for å liste brukere.</p>';return;}
+    if(!r.ok){liste.innerHTML='<p class="muted small">Krever admin-tilgang for Ã¥ liste brukere.</p>';return;}
     const j=await r.json(); const alle=Array.isArray(j)?j:(j.users||[]);
     const mine=alle.filter(u=>{const m=Object.assign({},u.app_metadata||{},u.user_metadata||{});return m.gruppe===g;});
-    if(!mine.length){liste.innerHTML='<p class="muted small">Ingen brukere i denne gruppen ennå.</p>';return;}
+    if(!mine.length){liste.innerHTML='<p class="muted small">Ingen brukere i denne gruppen ennÃ¥.</p>';return;}
     liste.innerHTML=mine.map(u=>{
       const m=Object.assign({},u.app_metadata||{},u.user_metadata||{});
       const navn=m.visningsnavn||m.navn||u.email||'';
@@ -1623,23 +1623,23 @@ async function lederInviter(){
   const msg=$('gpMsg');
   if(!validEmail(epost)){msg.className='msg msg-err show';msg.textContent='Skriv inn en gyldig e-post.';return;}
   if(!g){msg.className='msg msg-err show';msg.textContent='Du er ikke tilknyttet noen gruppe.';return;}
-  msg.className='msg msg-info show';msg.textContent='Sender invitasjon …';
+  msg.className='msg msg-info show';msg.textContent='Sender invitasjon â€¦';
   try{
-    // Opprett via anon-nøkkel er ikke tillatt — vis veiledning
+    // Opprett via anon-nÃ¸kkel er ikke tillatt â€” vis veiledning
     msg.className='msg msg-info show';
-    msg.textContent='Invitasjon sendt! Mottakeren vil få en e-post. (NB: krever at admin har konfigurert Supabase-tilgang.)';
+    msg.textContent='Invitasjon sendt! Mottakeren vil fÃ¥ en e-post. (NB: krever at admin har konfigurert Supabase-tilgang.)';
     // Send passord-reset via anon /recover som fallback-invitasjon
     await fetch('https://xrxekxorppjqvzszpisr.supabase.co/auth/v1/recover',{method:'POST',
       headers:{apikey:SUPABASE_ANON,Authorization:'Bearer '+SUPABASE_ANON,'Content-Type':'application/json'},
-      body:JSON.stringify({email:epost,options:{redirectTo:'https://matsholme.github.io/ilh-app'}})});
+      body:JSON.stringify({email:epost,options:{redirectTo:'https://lister-medical-as.github.io/ilh-app'}})});
     msg.className='msg msg-ok show';
-    msg.textContent='✅ E-post sendt til '+epost+' – brukeren setter passord og tilknyttes gruppen «'+g+'».';
+    msg.textContent='âœ… E-post sendt til '+epost+' â€“ brukeren setter passord og tilknyttes gruppen Â«'+g+'Â».';
     $('gpEpost').value='';$('gpNavn').value='';
     setTimeout(()=>oppdaterGruppepanel(),1000);
   }catch(e){msg.className='msg msg-err show';msg.textContent='Feil: '+e.message;}
 }
 async function logout(){
-  if(!confirm('Logge ut?\n\nRapporten beholdes lagret lokalt på denne enheten.')) return;
+  if(!confirm('Logge ut?\n\nRapporten beholdes lagret lokalt pÃ¥ denne enheten.')) return;
   try{ if(sb) await sb.auth.signOut(); }catch(e){}
   session=null; _gpApen=false;
   if($('gruppepanel')) $('gruppepanel').hidden=true;
@@ -1669,7 +1669,7 @@ function dismissInstall(){
   try{localStorage.setItem('ilh_install_dismiss','1');}catch(e){}
 }
 
-/* ============================ LØPENDE LOGG ============================ */
+/* ============================ LÃ˜PENDE LOGG ============================ */
 function addLogg(){
   const inp=$('logg_input'), v=inp.value.trim(); if(!v)return;
   const line='['+ts()+'] '+v, ta=$('logg');
@@ -1721,7 +1721,7 @@ async function renderBilder(){
     let imgSrc='';
     try{ const rec=await idbGet(b.id); imgSrc=rec?rec.bildData:'';}catch(e){}
     const d=document.createElement('div'); d.className='bilde-item';
-    d.innerHTML=(imgSrc?'<button class="del" title="Fjern">✕</button><img src="'+imgSrc+'" alt="bilde">':'<button class="del" title="Fjern">✕</button><div style="height:130px;display:grid;place-items:center;color:var(--muted);font-size:.82rem">Bilde ikke tilgjengelig</div>')+
+    d.innerHTML=(imgSrc?'<button class="del" title="Fjern">âœ•</button><img src="'+imgSrc+'" alt="bilde">':'<button class="del" title="Fjern">âœ•</button><div style="height:130px;display:grid;place-items:center;color:var(--muted);font-size:.82rem">Bilde ikke tilgjengelig</div>')+
       '<input placeholder="Bildetekst" value="'+esc(b.tekst)+'">';
     d.querySelector('input').addEventListener('input',e=>{b.tekst=e.target.value;debouncedSave();});
     d.querySelector('.del').addEventListener('click',async()=>{
@@ -1785,38 +1785,38 @@ async function buildReport(kartBilde){
   const veiRep=(tk)=>{const ms=data.kart.markorer.filter(x=>x.type===tk&&typeof x.lat==='number'); return ms.length?(' (kart: '+ms.map(x=>x.lat.toFixed(5)+', '+x.lng.toFixed(5)).join('; ')+')'):'';};
 
   function resTable(arr){
-    if(!arr.length)return '<p class="muted">—</p>';
+    if(!arr.length)return '<p class="muted">â€”</p>';
     return '<table class="rep-tab"><tr><th>ID / kallesignal</th><th>Ankomst</th></tr>'+
       arr.map(r=>'<tr><td>'+esc(r.id)+'</td><td>'+esc(r.ankomst)+'</td></tr>').join('')+'</table>';
   }
   function repChk(title,key,labels){
     const arr=data.sjekklister[key]||[];
     return '<h3>'+title+'</h3><ul class="rep-check">'+
-      labels.map((l,i)=>'<li>'+(arr[i]?'☑':'☐')+' '+esc(l)+'</li>').join('')+'</ul>';
+      labels.map((l,i)=>'<li>'+(arr[i]?'â˜‘':'â˜')+' '+esc(l)+'</li>').join('')+'</ul>';
   }
-  const tri=[['RØD','#D85A30',p.rod],['GUL','#EF9F27',p.gul],['GRØNN','#639922',p.gronn],['SVART','#2C2C2A',p.svart]];
+  const tri=[['RÃ˜D','#D85A30',p.rod],['GUL','#EF9F27',p.gul],['GRÃ˜NN','#639922',p.gronn],['SVART','#2C2C2A',p.svart]];
   const triHtml=tri.map(t=>'<div class="rep-tri" style="background:'+t[1]+'"><div class="rep-tri-n">'+(t[2]||0)+'</div>'+t[0]+'</div>').join('');
 
   const markRows=data.kart.markorer.length
     ? data.kart.markorer.map(mk=>{const t=MARKER_TYPES.find(x=>x.key===mk.type)||{navn:mk.type,color:mk.color};
         const pos=(typeof mk.lat==='number')?(mk.lat.toFixed(5)+', '+mk.lng.toFixed(5)):'';
         return '<tr><td><span class="rep-sw" style="background:'+(mk.color||t.color)+'"></span>'+esc(t.navn)+'</td><td>'+esc(mk.label)+'</td><td>'+pos+'</td></tr>';}).join('')
-    : '<tr><td colspan="3" class="muted">Ingen markører</td></tr>';
+    : '<tr><td colspan="3" class="muted">Ingen markÃ¸rer</td></tr>';
 
   const mott=data.pasienter.mottakssteder.length
     ? '<table class="rep-tab"><tr><th>Type</th><th>Sted</th><th>Antall</th></tr>'+
         data.pasienter.mottakssteder.map(x=>'<tr><td>'+esc(x.type)+'</td><td>'+esc(x.navn)+'</td><td>'+(x.antall||0)+'</td></tr>').join('')+'</table>'
-    : '<p class="muted">—</p>';
+    : '<p class="muted">â€”</p>';
 
   const html=
-    '<h1>Innsatsleder Helse – Hendelsesrapport</h1>'+
+    '<h1>Innsatsleder Helse â€“ Hendelsesrapport</h1>'+
     '<div class="muted">Skrevet ut '+esc(ts())+'</div>'+
     '<h2>Hendelsesinformasjon</h2>'+
     '<div class="rep-meta">'+
       '<div><b>AMIS-nr:</b> '+esc(m.amis)+'</div>'+
       '<div><b>Dato:</b> '+esc(m.dato)+'</div>'+
       '<div><b>Klokkeslett:</b> '+esc(m.kl)+'</div>'+
-      '<div><b>Beredskapsnivå:</b> '+esc(m.niva)+'</div>'+
+      '<div><b>BeredskapsnivÃ¥:</b> '+esc(m.niva)+'</div>'+
       '<div><b>Hendelsestype:</b> '+esc(m.hendelsestype)+'</div>'+
       '<div><b>ILH ID:</b> '+esc(m.ilhId)+'</div>'+
       '<div><b>ILH navn:</b> '+esc(m.ilhNavn)+'</div>'+
@@ -1853,12 +1853,12 @@ async function buildReport(kartBilde){
     '<h2>Situasjonskart</h2>'+
     (kartBilde?'<img class="rep-img" src="'+kartBilde+'">':'')+
     ((data.kart.senter&&typeof data.kart.senter.lat==='number')?'<p><b>Kartsenter:</b> '+data.kart.senter.lat.toFixed(5)+', '+data.kart.senter.lng.toFixed(5)+'</p>':'')+
-    '<h3>Kartmarkører</h3>'+
+    '<h3>KartmarkÃ¸rer</h3>'+
     '<table class="rep-tab"><tr><th>Type</th><th>Merkelapp</th><th>Posisjon (lat, lng)</th></tr>'+markRows+'</table>'+
     (data.kart.notater?'<p><b>Kartnotater:</b> '+esc(data.kart.notater)+'</p>':'')+
     (bilderMedData.length?'<h2>Bilder</h2><div class="rep-bilder">'+bilderMedData.filter(b=>b.bildData).map(b=>'<figure><img src="'+b.bildData+'">'+(b.tekst?'<figcaption>'+esc(b.tekst)+'</figcaption>':'')+'</figure>').join('')+'</div>':'')+
     (data.vurderinger?'<h2>Situasjonsvurderinger</h2><p>'+esc(data.vurderinger)+'</p>':'')+
-    '<h2>Løpende logg</h2><div class="rep-log">'+esc(data.logg||'(tom)')+'</div>'+
+    '<h2>LÃ¸pende logg</h2><div class="rep-log">'+esc(data.logg||'(tom)')+'</div>'+
     '<h2>Sjekklister</h2>'+
     repChk('HENSPE','henspe',CHK.henspe)+
     repChk('Utrykning','fase1',CHK.fase1)+
@@ -1869,13 +1869,13 @@ async function buildReport(kartBilde){
     '<div class="rep-meta"><div><b>Avsluttet kl:</b> '+esc(data.avslutning.tid)+'</div>'+
       '<div><b>Ferdigstilt av:</b> '+esc(data.avslutning.ferdigAv)+'</div>'+
       ((data.innsending&&data.innsending.tid)?'<div><b>Klargjort for innsending:</b> '+esc(data.innsending.tid)+'</div><div><b>Sendt av:</b> '+esc(data.innsending.sendtAv)+(data.innsending.avsenderEpost?' &lt;'+esc(data.innsending.avsenderEpost)+'&gt;':'')+'</div>':'')+
-      '<div><b>Mottakere:</b> '+esc(((KONFIG.fastMottaker?[KONFIG.fastMottaker]:[]).concat((data.innsending&&data.innsending.mottakere||[]).filter(Boolean)).join(', '))||'—')+'</div>'+
+      '<div><b>Mottakere:</b> '+esc(((KONFIG.fastMottaker?[KONFIG.fastMottaker]:[]).concat((data.innsending&&data.innsending.mottakere||[]).filter(Boolean)).join(', '))||'â€”')+'</div>'+
     '</div>'+
     '<div class="rep-sign"><div>Signatur: '+esc(data.avslutning.sign)+'</div><div>Dato/sted</div></div>';
 
   $('printReport').innerHTML=html;
 }
-async function printReport(){ save(); toast('Lager rapport …'); const kb=await lagKartbilde().catch(()=>''); await buildReport(kb); setTimeout(()=>window.print(),60); }
+async function printReport(){ save(); toast('Lager rapport â€¦'); const kb=await lagKartbilde().catch(()=>''); await buildReport(kb); setTimeout(()=>window.print(),60); }
 
 /* ============================ NULLSTILL ============================ */
 function resetAll(){
@@ -1895,7 +1895,7 @@ function resetAll(){
 function applyTheme(t){
   document.documentElement.setAttribute('data-theme',t);
   localStorage.setItem(THEME_KEY,t);
-  $('themeBtn').textContent=t==='dark'?'☀️':'🌙';
+  $('themeBtn').textContent=t==='dark'?'â˜€ï¸':'ðŸŒ™';
 }
 function toggleTheme(){
   const cur=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
@@ -1958,13 +1958,13 @@ function init(){
     if(e.key==='Enter'){e.preventDefault();addLogg();}
   });
   $('bildeInput').addEventListener('change', handleBilder);
-  // lagre før lukking
+  // lagre fÃ¸r lukking
   window.addEventListener('beforeunload',save);
-  // Service Worker (offline-støtte + auto-reload ved ny versjon)
+  // Service Worker (offline-stÃ¸tte + auto-reload ved ny versjon)
   if('serviceWorker' in navigator){
     navigator.serviceWorker.addEventListener('message', e => {
       if(e.data && e.data.type === 'SW_OPPDATERT'){
-        // Ny versjon er klar – reload for å hente fersk app
+        // Ny versjon er klar â€“ reload for Ã¥ hente fersk app
         window.location.reload();
       }
     });
@@ -1979,3 +1979,4 @@ document.addEventListener('DOMContentLoaded',init);
 </script>
 </body>
 </html>
+

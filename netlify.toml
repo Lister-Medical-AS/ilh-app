@@ -1,4 +1,4 @@
-# Netlify-konfig for ILH (statisk side)
+﻿# Netlify-konfig for ILH (statisk side)
 [build]
   publish = "."
 
@@ -13,3 +13,13 @@
   for = "/manifest.json"
   [headers.values]
     Cache-Control = "public, max-age=3600"
+
+[[redirects]]
+  from = "/admin"
+  to   = "/admin/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/"
+  to   = "/admin/index.html"
+  status = 200

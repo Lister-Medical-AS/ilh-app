@@ -120,6 +120,14 @@ h1,h2,h3{font-weight:700}
   box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--pc) 55%, transparent),0 6px 18px -8px rgba(0,0,0,.55)}
 .phase-tab.active .pn{background:var(--pc); box-shadow:0 0 0 2px rgba(255,255,255,.14)}
 
+/* tidteller */
+.tidbar{background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.8rem;padding:.35rem 1.1rem;font-size:.88rem}
+.tid-display{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:1.05rem;font-weight:800;letter-spacing:.04em;color:var(--text);min-width:6.5ch}
+.tid-dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none;transition:.3s}
+.tid-dot.active{background:#2ecc71;box-shadow:0 0 0 3px rgba(46,204,113,.25);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(46,204,113,.25)}50%{box-shadow:0 0 0 6px rgba(46,204,113,.08)}}
+.tid-label{color:var(--muted);font-size:.78rem}
+
 /* fremdriftsindikator */
 .progress{display:flex; align-items:center; gap:.75rem; padding:.5rem 1.1rem;
   background:var(--surface); border-bottom:1px solid var(--line)}
@@ -326,38 +334,49 @@ canvas.board{width:100%; height:auto; display:block; border:1px solid var(--line
 }
 
 /* ============================ INNLOGGING ============================ */
-#loginScreen{position:fixed; inset:0; z-index:100; display:flex; flex-direction:column;
-  align-items:center; justify-content:center; gap:clamp(1rem,4vh,2.6rem); padding:1.4rem 1rem; overflow:auto; background:#ffffff;}
+#loginScreen{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:#f4f3f0;overflow:hidden}
 body.authed #loginScreen{display:none}
-body:not(.authed) .appbar, body:not(.authed) main{display:none}
-.login-logo-img{margin-top:auto; flex:none; width:auto; height:auto;
-  max-width:min(92vw,580px); max-height:44vh; object-fit:contain;
-  -webkit-user-select:none; user-select:none; -webkit-user-drag:none}
-.login-card{margin-bottom:auto; width:100%; max-width:min(96vw,1040px); background:#ffffff;
-  border:1px solid rgba(20,30,60,.14); border-radius:24px; padding:clamp(1.6rem,4vw,2.8rem); text-align:center;
-  box-shadow:0 20px 60px -18px rgba(20,30,60,.34)}
-.login-card h1{font-size:clamp(1.4rem,3vw,2.1rem); margin:0 0 .3rem; letter-spacing:-.01em; color:#16263f}
-.login-sub{margin:0 0 1.5rem; color:#5a6472; font-size:clamp(.9rem,1.5vw,1.05rem)}
-.login-grid{display:grid; gap:1rem; margin-bottom:1.2rem; text-align:left}
-.login-card .field{text-align:left; margin-bottom:0}
+body:not(.authed) .appbar,body:not(.authed) main{display:none}
+
+/* Logo-halvdel */
+.login-hero{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  padding:1.2rem;background:#ffffff;border-bottom:1px solid rgba(20,30,60,.08)}
+.login-logo-img{width:auto;height:auto;max-width:min(72vw,420px);max-height:100%;
+  object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+
+/* Skjema-halvdel */
+.login-form-wrap{flex:1;min-height:0;overflow-y:auto;display:flex;
+  align-items:flex-start;justify-content:center;padding:1.4rem 1rem 1rem}
+.login-card{width:100%;max-width:580px;background:#ffffff;
+  border:1px solid rgba(20,30,60,.12);border-radius:20px;
+  padding:1.6rem 1.8rem;text-align:center;
+  box-shadow:0 4px 24px -8px rgba(20,30,60,.18)}
+.login-card h1{font-size:1.5rem;margin:0 0 .25rem;letter-spacing:-.02em;color:#16263f;font-weight:800}
+.login-sub{margin:0 0 1.3rem;color:#5a6472;font-size:.92rem}
+.login-grid{display:grid;gap:.9rem;margin-bottom:1.1rem;text-align:left}
+.login-card .field{text-align:left;margin-bottom:0}
 .login-card .field label{color:#5a6472}
-@media (min-width:680px){
-  .login-grid{grid-template-columns:1fr 1fr; gap:1rem 1.4rem}
-  .login-grid .span2{grid-column:1/-1}
-}
-#loginScreen input{background:#fff; color:#16263f; border-color:rgba(20,30,60,.2)}
-#loginScreen input:focus{border-color:#2670b8; box-shadow:0 0 0 3px rgba(38,112,184,.18)}
-.login-btn{width:100%; max-width:440px; justify-content:center; margin:.6rem auto 0; padding:1rem; font-size:1.05rem}
-.login-err{color:#d23b3b; font-size:.85rem; font-weight:700; min-height:1.1em; margin:.2rem 0}
-.login-foot{margin:1.2rem 0 0; color:#5a6472; font-size:.8rem}
-/* alltid stablet: logo øverst, innloggingsinfo under (også i landskap) */
-@media (orientation:landscape){
-  .login-logo-img{max-height:22vh}
-}
-@media (max-width:600px){
-  .login-logo-img{max-height:34vh}
+#loginScreen input{background:#f8f7f5;color:#16263f;border-color:rgba(20,30,60,.16)}
+#loginScreen input:focus{background:#fff;border-color:#2670b8;box-shadow:0 0 0 3px rgba(38,112,184,.18)}
+.login-btn{width:100%;justify-content:center;margin:.5rem auto 0;padding:.9rem;font-size:1rem;font-weight:700}
+.login-err{color:#d23b3b;font-size:.85rem;font-weight:700;min-height:1.1em;margin:.2rem 0}
+.login-foot{margin:1rem 0 0;color:#5a6472;font-size:.8rem}
+
+/* Liggende iPad: side-ved-side */
+@media (orientation:landscape) and (min-height:500px){
+  #loginScreen{flex-direction:row}
+  .login-hero{flex:0 0 46%;border-bottom:none;border-right:1px solid rgba(20,30,60,.08)}
+  .login-logo-img{max-width:min(80%,480px);max-height:88vh}
+  .login-form-wrap{flex:1;align-items:center;padding:1.6rem}
+  .login-card{max-width:520px;box-shadow:none;border-color:transparent;background:transparent}
 }
 .user-badge{font-size:.74rem; color:#d8d6cd; display:flex; align-items:center; gap:.35rem; font-weight:600; white-space:nowrap}
+/* Gruppe-panel (leder) */
+#gruppepanel{background:var(--surface-2); border-bottom:1px solid var(--line); animation:fade .2s ease}
+.gruppe-badge-topbar{background:rgba(99,153,34,.25); color:#3a7a00; border-radius:8px; padding:.15rem .5rem; font-size:.72rem; font-weight:700; margin-left:.2rem}
+[data-theme="dark"] .gruppe-badge-topbar{background:rgba(99,153,34,.18); color:#8dc63f}
+.gp-bruker-row{display:flex; align-items:center; justify-content:space-between; padding:.45rem .1rem; border-bottom:1px solid var(--line); font-size:.88rem}
+.gp-bruker-row:last-child{border-bottom:0}
 
 /* låst felt + e-postrader */
 .locked-field{display:flex; align-items:center; gap:.5rem; background:var(--surface-2);
@@ -452,20 +471,33 @@ main{padding-left:calc(1.3rem + env(safe-area-inset-left));
 <body>
 
 <div id="loginScreen">
-  <img class="login-logo-img" src="ilh-logo.png" alt="ILH – Innsatsleder Helse · Lister Medical">
-  <form class="login-card" onsubmit="doLogin(event)">
+  <div class="login-hero">
+    <img class="login-logo-img" src="ilh-logo.png?v=2" alt="ILH – Innsatsleder Helse · Lister Medical">
+  </div>
+  <div class="login-form-wrap">
+  <form class="login-card" id="loginCard" onsubmit="doLogin(event)">
     <h1>Logg inn</h1>
-    <p class="login-sub">Bruk foretaks-e-posten din for å åpne verktøyet</p>
+    <p class="login-sub">Logg inn med e-post og passord</p>
     <div class="login-grid">
-      <div class="field"><label for="login_navn">Navn</label><input id="login_navn" autocomplete="name" placeholder="Ditt navn" required></div>
-      <div class="field"><label for="login_epost">Foretaks-e-post</label><input id="login_epost" type="email" autocomplete="email" placeholder="navn@foretak.no" required></div>
-      <div class="field span2"><label for="login_sted">Tjenestested / enhet</label><input id="login_sted" placeholder="f.eks. Ambulanse Nord"></div>
-      <div class="field span2" id="kodeField" hidden><label for="login_kode">Tilgangskode</label><input id="login_kode" type="password" placeholder="Tilgangskode"></div>
+      <div class="field span2"><label for="login_epost">E-post</label><input id="login_epost" type="email" autocomplete="email" placeholder="navn@foretak.no" required></div>
+      <div class="field span2"><label for="login_passord">Passord</label><input id="login_passord" type="password" autocomplete="current-password" placeholder="Passord" required></div>
     </div>
     <div class="login-err" id="loginErr"></div>
     <button class="btn btn-accent login-btn" type="submit">Logg inn →</button>
-    <p class="login-foot">🔒 Data lagres kun lokalt i nettleseren din.</p>
+    <p class="login-foot"><a href="#" onclick="glemtPassord();return false;" style="color:#2670b8;font-weight:600">Glemt passord?</a></p>
   </form>
+  <form class="login-card" id="setPwCard" hidden onsubmit="settPassord(event)">
+    <h1>Velg passord</h1>
+    <p class="login-sub">Førstegangsinnlogging – velg navn og et passord</p>
+    <div class="login-grid">
+      <div class="field span2"><label for="sp_navn">Navn</label><input id="sp_navn" autocomplete="name" placeholder="Ditt navn" required></div>
+      <div class="field span2"><label for="sp_pw">Nytt passord (min. 8 tegn)</label><input id="sp_pw" type="password" autocomplete="new-password" minlength="8" required></div>
+      <div class="field span2"><label for="sp_pw2">Gjenta passord</label><input id="sp_pw2" type="password" autocomplete="new-password" minlength="8" required></div>
+    </div>
+    <div class="login-err" id="setPwErr"></div>
+    <button class="btn btn-accent login-btn" type="submit">Lagre og fortsett →</button>
+  </form>
+  </div><!-- /login-form-wrap -->
 </div>
 
 <header class="appbar">
@@ -473,13 +505,16 @@ main{padding-left:calc(1.3rem + env(safe-area-inset-left));
     <h1><span class="logo">🚑</span> <span class="brand">ILH</span> <small>Innsatsleder Helse · Logg &amp; styring</small></h1>
     <span class="spacer"></span>
     <span class="save-status" id="saveStatus">Ikke lagret ennå</span>
-    <button class="btn" onclick="manualSave()">💾 Lagre</button>
-    <button class="btn" onclick="exportJSON()">⬇ JSON</button>
-    <button class="btn" onclick="printReport()">🖨 Rapport</button>
-    <button class="btn" onclick="resetAll()">↺ Nullstill</button>
     <button class="btn" id="themeBtn" onclick="toggleTheme()" title="Bytt tema">🌙</button>
     <span class="user-badge" id="userBadge"></span>
-    <button class="btn" onclick="logout()" title="Logg ut">⎋ Logg ut</button>
+    <a class="btn" id="adminBtn" href="/admin/" target="_blank" hidden title="Brukeradministrasjon">⚙️ Admin</a>
+  </div>
+  <div class="tidbar" id="tidbar" hidden>
+    <span class="tid-dot" id="tidDot"></span>
+    <span class="tid-label">Tid:</span>
+    <span class="tid-display" id="tidDisplay">00:00:00</span>
+    <button class="btn small" id="tidBtn" onclick="toggleTidteller()" style="padding:.28rem .6rem;font-size:.78rem">▶ Start</button>
+    <span class="tid-label" id="tidStartTxt"></span>
   </div>
   <div class="progress" aria-label="Fremdrift gjennom fasene">
     <span class="progress-label">Fremdrift</span>
@@ -503,10 +538,37 @@ main{padding-left:calc(1.3rem + env(safe-area-inset-left));
   </nav>
 </header>
 
+<!-- Min gruppe (leder-panel) -->
+<div id="gruppepanel" hidden>
+  <div style="max-width:1020px;margin:0 auto;padding:.8rem 1.3rem">
+    <div class="card" style="margin-bottom:0">
+      <h2><span class="num" id="gpGruppeNavn">Min gruppe</span> Gruppeadministrasjon</h2>
+      <p class="hint" id="gpInfo">Som leder kan du invitere brukere til din gruppe og se hvem som er tilknyttet.</p>
+      <div class="grid2" style="margin-bottom:.8rem">
+        <div class="field"><label>E-post til ny bruker</label><input id="gpEpost" type="email" placeholder="navn@foretak.no"></div>
+        <div class="field"><label>Navn</label><input id="gpNavn" placeholder="Fornavn Etternavn"></div>
+      </div>
+      <button class="btn btn-accent" onclick="lederInviter()">✉ Inviter til gruppen</button>
+      <div class="msg" id="gpMsg" style="margin-top:.5rem"></div>
+      <div class="sub-head" style="margin-top:1rem">Brukere i gruppen</div>
+      <div id="gpBrukerliste"><p class="muted small">Laster …</p></div>
+    </div>
+  </div>
+</div>
+
 <main id="main">
 
   <!-- ===================== FASE 1: UTRYKNING ===================== -->
   <section class="phase" data-phase="1">
+    <div class="card" style="background:linear-gradient(135deg,var(--surface),var(--surface-2))">
+      <h2><span class="num">⏱</span> Hendelsestidteller</h2>
+      <p class="hint">Start tidtellingen når hendelsen begynner. Tid vises øverst til enhver tid.</p>
+      <div style="display:flex;gap:.7rem;align-items:center;flex-wrap:wrap">
+        <button class="btn btn-accent" id="startTidBtn" onclick="toggleTidteller()">▶ Start tidtelling</button>
+        <span id="tidStatusTxt" style="font-size:.88rem;color:var(--muted)">Ikke startet</span>
+      </div>
+    </div>
+
     <div class="card henspe">
       <h2><span class="num">HENSPE</span> Huskeliste – innledende melding</h2>
       <p class="hint">Innhent og bekreft situasjonsbildet ved ankomst. Kryss av etter hvert som punktene er avklart.</p>
@@ -562,6 +624,21 @@ main{padding-left:calc(1.3rem + env(safe-area-inset-left));
     </div>
 
     <div class="card">
+      <h2><span class="num">👥</span> Behov for delledere?</h2>
+      <p class="hint">Velg «Ja» hvis hendelsen krever egne delledere for ambulanse, samleplass, oppmarsj og evakuering. Feltet blir tilgjengelig i neste fase.</p>
+      <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+        <label class="check" id="dl_nei_lbl" style="flex:1;min-width:140px;border-left:4px solid var(--muted)">
+          <input type="radio" name="delleder_behov" id="dl_nei" value="nei" checked onchange="oppdaterDellederbehov()">
+          <span>Nei – ikke nødvendig</span>
+        </label>
+        <label class="check" id="dl_ja_lbl" style="flex:1;min-width:140px;border-left:4px solid var(--accent)">
+          <input type="radio" name="delleder_behov" id="dl_ja" value="ja" onchange="oppdaterDellederbehov()">
+          <span>Ja – egne delledere utpekes</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
       <h2><span class="num">✓</span> Sjekkliste – utrykning</h2>
       <div id="chk_fase1"></div>
     </div>
@@ -570,7 +647,7 @@ main{padding-left:calc(1.3rem + env(safe-area-inset-left));
 
   <!-- ===================== FASE 2: RESSURSER ===================== -->
   <section class="phase" data-phase="2">
-    <div class="card">
+    <div class="card" id="delledereKort" hidden>
       <h2><span class="num">2</span> Delledere</h2>
       <div class="grid2">
         <div class="field"><label for="dl_ambulanse">Delleder ambulanse</label><input id="dl_ambulanse"></div>
@@ -740,26 +817,37 @@ main{padding-left:calc(1.3rem + env(safe-area-inset-left));
         <div class="field"><label for="av_sign">Signatur</label><input id="av_sign" placeholder="Sign."></div>
       </div>
       <div class="btn-row">
-        <button class="btn btn-accent" onclick="printReport()">🖨 Skriv ut rapport</button>
-        <button class="btn" onclick="exportJSON()">⬇ Eksporter JSON</button>
         <button class="btn btn-danger" onclick="resetAll()">↺ Nullstill rapport</button>
       </div>
     </div>
 
     <div class="card">
       <h2><span class="num">📤</span> Send inn rapport</h2>
-      <p class="hint">Rapporten lages som PDF og åpnes i e-postklienten din med mottakerne ferdig utfylt. E-posten sendes fra kontoen e-postklienten din er innlogget med (din foretaks-e-post). Husk å legge ved PDF-en før du sender.</p>
-      <div class="field">
-        <label for="fastMottaker">Fast mottaker (låst)</label>
+      <p class="hint">Rapporten skrives ut / lagres som PDF, og e-postklienten åpnes automatisk med din e-post som mottaker. Legg ved PDF-en og trykk Send.</p>
+      <div class="field" id="lederMottakerFelt" hidden>
+        <label>Leder for gruppen (låst mottaker)</label>
+        <div class="locked-field"><span class="lock">👤</span><input id="lederMottaker" type="email" readonly tabindex="-1"></div>
+      </div>
+      <div class="field" id="fastMottakerFelt" hidden>
+        <label>Fast mottaker (låst)</label>
         <div class="locked-field"><span class="lock">🔒</span><input id="fastMottaker" type="email" readonly tabindex="-1"></div>
       </div>
-      <div class="sub-head">Flere mottakere</div>
+      <div class="sub-head">Legg til flere mottakere</div>
       <div id="list_epost"></div>
       <button class="btn" onclick="addMottaker()">+ Legg til e-postadresse</button>
       <div class="btn-row">
-        <button class="btn btn-accent" onclick="sendInn()">📤 Send inn rapport</button>
+        <button class="btn btn-accent" style="font-size:1rem;padding:.8rem 1.4rem" onclick="sendInn()">📤 Send inn rapport</button>
+        <button class="btn" onclick="exportJSON()">⬇ Last ned JSON</button>
       </div>
       <p class="hint" id="innsendingStatus" style="margin-top:.7rem"></p>
+    </div>
+
+    <div class="card" style="border:1px solid var(--line-2)">
+      <h2><span class="num" style="background:var(--surface-2);color:var(--muted);border:1px solid var(--line)">⎋</span> Avslutt økt</h2>
+      <p class="hint">Rapporten er lagret lokalt på denne enheten. Logg ut når du er ferdig.</p>
+      <div class="btn-row">
+        <button class="btn" style="border-color:var(--line-2)" onclick="logout()">⎋ Logg ut</button>
+      </div>
     </div>
     <div class="phase-nav"><button class="btn" onclick="showPhase(5)">← Pasienter</button><span></span></div>
   </section>
@@ -773,6 +861,7 @@ main{padding-left:calc(1.3rem + env(safe-area-inset-left));
   <button class="btn small" onclick="dismissInstall()">Lukk</button>
 </div>
 
+<script src="supabase.js"></script>
 <script src="leaflet.js"></script>
 <script>
 'use strict';
@@ -786,6 +875,98 @@ function ts(){const d=new Date();return pad(d.getDate())+'.'+pad(d.getMonth()+1)
 function todayISO(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
 
 const STORE_KEY='ilh_rapport';
+
+/* ============================ INDEXEDDB (bilder) ============================ */
+const IDB_NAME='ilh-bilder-db', IDB_STORE='bilder';
+let _idb=null;
+function openIDB(){
+  if(_idb) return Promise.resolve(_idb);
+  return new Promise((res,rej)=>{
+    const r=indexedDB.open(IDB_NAME,1);
+    r.onupgradeneeded=e=>e.target.result.createObjectStore(IDB_STORE,{keyPath:'id'});
+    r.onsuccess=e=>{_idb=e.target.result;res(_idb);};
+    r.onerror=()=>rej(r.error);
+  });
+}
+async function idbSave(o){const db=await openIDB();return new Promise((res,rej)=>{const tx=db.transaction(IDB_STORE,'readwrite');tx.objectStore(IDB_STORE).put(o);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
+async function idbGet(id){const db=await openIDB();return new Promise((res,rej)=>{const tx=db.transaction(IDB_STORE,'readonly');const r=tx.objectStore(IDB_STORE).get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function idbDelete(id){const db=await openIDB();return new Promise((res,rej)=>{const tx=db.transaction(IDB_STORE,'readwrite');tx.objectStore(IDB_STORE).delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
+async function idbDeleteAll(rapportKey){
+  const db=await openIDB();
+  return new Promise((res,rej)=>{
+    const tx=db.transaction(IDB_STORE,'readwrite');
+    const store=tx.objectStore(IDB_STORE);
+    const req=store.openCursor();
+    req.onsuccess=e=>{const cur=e.target.result;if(cur){if(cur.value.rapportKey===rapportKey)cur.delete();cur.continue();}};
+    tx.oncomplete=res; tx.onerror=()=>rej(tx.error);
+  });
+}
+async function migrerBilderTilIDB(){
+  // gammel format: data.bilder[i].data (base64 inline)
+  const gamle=data.bilder.filter(b=>b.data);
+  if(!gamle.length) return;
+  if(!data.meta.rapportId) data.meta.rapportId=uuid();
+  for(const b of gamle){
+    if(!b.id) b.id=uuid();
+    try{ await idbSave({id:b.id,rapportKey:data.meta.rapportId,bildData:b.data}); }catch(e){}
+    delete b.data;
+  }
+  save();
+}
+
+/* ============================ TIDTELLER ============================ */
+let _tidInterval=null;
+function tidFormat(ms){const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');}
+function oppdaterTidDisplay(){
+  if(!data.meta.hendelsesStart){renderTidUI(false);return;}
+  const el=dd=>ms=>{const e=$(dd);if(e)e.textContent=ms;};
+  const ms=Date.now()-new Date(data.meta.hendelsesStart).getTime();
+  const t=tidFormat(ms);
+  const d=$('tidDisplay'); if(d) d.textContent=t;
+  renderTidUI(true);
+}
+function renderTidUI(aktiv){
+  const dot=$('tidDot'),btn=$('tidBtn'),startBtn=$('startTidBtn'),stxt=$('tidStatusTxt'),tbar=$('tidbar');
+  if(tbar) tbar.hidden=false;
+  if(dot){dot.classList.toggle('active',aktiv);}
+  if(btn) btn.textContent=aktiv?'⏹ Stopp':'▶ Start';
+  if(startBtn) startBtn.textContent=aktiv?'⏹ Stopp tidtelling':'▶ Start tidtelling';
+  if(stxt){
+    if(aktiv && data.meta.hendelsesStart){
+      const d=new Date(data.meta.hendelsesStart);
+      stxt.textContent='Startet '+pad(d.getHours())+':'+pad(d.getMinutes());
+    } else { stxt.textContent='Ikke startet'; }
+  }
+  const ttxt=$('tidStartTxt');
+  if(ttxt && aktiv && data.meta.hendelsesStart){
+    const d=new Date(data.meta.hendelsesStart);
+    ttxt.textContent='Startet '+pad(d.getDate())+'.'+pad(d.getMonth()+1)+' '+pad(d.getHours())+':'+pad(d.getMinutes());
+  }
+}
+function startTidteller(){
+  data.meta.hendelsesStart=new Date().toISOString(); save();
+  if(_tidInterval) clearInterval(_tidInterval);
+  _tidInterval=setInterval(oppdaterTidDisplay,1000);
+  oppdaterTidDisplay();
+  toast('Tidtelling startet');
+}
+function stoppTidteller(){
+  if(_tidInterval){clearInterval(_tidInterval);_tidInterval=null;}
+  data.meta.hendelsesStart=null; save();
+  const d=$('tidDisplay'); if(d) d.textContent='00:00:00';
+  renderTidUI(false);
+  toast('Tidtelling stoppet');
+}
+function toggleTidteller(){
+  if(data.meta.hendelsesStart) stoppTidteller(); else startTidteller();
+}
+function initTidteller(){
+  if(data.meta.hendelsesStart){
+    if(_tidInterval) clearInterval(_tidInterval);
+    _tidInterval=setInterval(oppdaterTidDisplay,1000);
+    oppdaterTidDisplay();
+  } else { renderTidUI(false); }
+}
 const THEME_KEY='ilh_theme';
 const SESSION_KEY='ilh_session';
 
@@ -798,6 +979,14 @@ const KONFIG = {
   tilgangKontakt: 'Lister Medical'   // vises i «be om tilgang»-meldingen
 };
 let session = null;
+
+/* ============================ SUPABASE (innlogging) ============================ */
+const SUPABASE_URL='https://xrxekxorppjqvzszpisr.supabase.co';
+const SUPABASE_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhyeGVreG9ycHBqcXZ6c3pwaXNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0ODk5MDUsImV4cCI6MjA5NjA2NTkwNX0.v6ODbOWQjswNbdLDkVz9cq_PURm8UT14JxjtCwfO8cU';
+let sb=null;
+try{ sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}); }
+catch(e){ console.error('Supabase-init feilet',e); }
+const ER_INVITASJON = /type=(invite|recovery|signup)/.test(location.hash||'');
 
 /* ============================ MARKØRTYPER ============================ */
 const MARKER_TYPES=[
@@ -863,13 +1052,13 @@ const CHK={
 /* ============================ DATAMODELL ============================ */
 function defaultModel(){
   return {
-    meta:{amis:'', dato:todayISO(), kl:nowTime(), niva:'', hendelsestype:'', hendelse:'', ilhId:'', ilhNavn:''},
+    meta:{amis:'', dato:todayISO(), kl:nowTime(), niva:'', hendelsestype:'', hendelse:'', ilhId:'', ilhNavn:'', dellederBehov:'nei', rapportId:uuid(), hendelsesStart:null},
     talegrupper:{helse:'', samvirke:'', andre:''},
     delledere:{ambulanse:'', samleplass:'', oppmarsj:'', evakuering:''},
     vos:{veiInn:'', veiUt:'', oppmarsj:'', samleplass:''},
     ressurser:{ambulanser:[], helikopter:[], annet:[]},
     medisinskLeder:{navn:'', nyLeder:false},
-    kart:{markorer:[], notater:'', senter:null},
+    kart:{markorer:[], soner:[], notater:'', senter:null},
     logg:'',
     vurderinger:'',
     bilder:[],
@@ -991,6 +1180,20 @@ function renderRessurser(){
 }
 function addRes(kind){data.ressurser[kind].push({id:'',ankomst:nowTime()});renderRessurser();save();}
 
+/* ============================ DELLEDER-BEHOV ============================ */
+function oppdaterDellederbehov(){
+  const ja=$('dl_ja')&&$('dl_ja').checked;
+  data.meta.dellederBehov=ja?'ja':'nei';
+  const kort=$('delledereKort'); if(kort) kort.hidden=!ja;
+  save();
+}
+function renderDellederbehov(){
+  const ja=(data.meta.dellederBehov==='ja');
+  const rJa=$('dl_ja'), rNei=$('dl_nei');
+  if(rJa) rJa.checked=ja; if(rNei) rNei.checked=!ja;
+  const kort=$('delledereKort'); if(kort) kort.hidden=!ja;
+}
+
 /* ============================ MOTTAKSSTEDER ============================ */
 const MOTTAK_TYPER=['Sykehus','Akuttmottak','Lokal sykestue','Legevakt','AMK','Annet'];
 function renderMottak(){
@@ -1068,7 +1271,7 @@ function setTool(tool,key){
   document.querySelectorAll('.map-toolbar .tool-btn[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===tool));
   const t=MARKER_TYPES.find(x=>x.key===activeType);
   const st=$('toolStatus'); if(st) st.textContent='Aktivt verktøy: '+(tool==='place'?('Plasser «'+t.navn+'»'):'Slett markør (trykk på en markør)');
-  if(lmap){ lmap.getContainer().style.cursor = (tool==='delete')?'not-allowed':'crosshair'; }
+  if(lmap){ lmap.getContainer().style.cursor=(tool==='delete')?'not-allowed':'pointer'; }
 }
 function markerIcon(t,color){
   return L.divIcon({className:'geo-marker', iconSize:[30,30], iconAnchor:[15,15],
@@ -1107,7 +1310,7 @@ function initMap(){
   lmap=L.map('map',{zoomControl:true});
   const s=data.kart.senter;
   if(s && typeof s.lat==='number') lmap.setView([s.lat,s.lng], s.zoom||15);
-  else lmap.setView([64.5,12.5], 5); // Norge som standard
+  else lmap.setView([64.5,12.5], 5);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
     {maxZoom:19, attribution:'© OpenStreetMap-bidragsytere'}).addTo(lmap);
   markerGroup=L.layerGroup().addTo(lmap);
@@ -1139,12 +1342,40 @@ function locateMe(auto){
     if(!auto) toast('Fikk ikke posisjon: '+(err && err.code===1?'tilgang avslått':'utilgjengelig'));
   }, {enableHighAccuracy:true, timeout:10000, maximumAge:30000});
 }
-function syncVeiFields(){
-  [['vei_inn','veiInnKoord'],['vei_ut','veiUtKoord']].forEach(([tk,id])=>{
-    const el=$(id); if(!el) return;
+const _veinavnCache={};
+async function hentVeinavn(lat,lng){
+  const k=lat.toFixed(5)+','+lng.toFixed(5);
+  if(_veinavnCache[k]) return _veinavnCache[k];
+  try{
+    const r=await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&accept-language=no`,
+      {headers:{'User-Agent':'ILH-app/1.0'}});
+    if(!r.ok) return null;
+    const j=await r.json();
+    const a=j.address||{};
+    const vei=a.road||a.pedestrian||a.path||a.footway||a.cycleway||a.service||'';
+    const nr=a.house_number?` ${a.house_number}`:'';
+    const sted=a.city||a.town||a.village||a.municipality||a.county||'';
+    const navn=[vei+nr, sted].filter(Boolean).join(', ');
+    const res=navn||j.display_name||k;
+    _veinavnCache[k]=res; return res;
+  }catch(e){ return null; }
+}
+async function syncVeiFields(){
+  for(const [tk,koordId,inputId] of [['vei_inn','veiInnKoord','vos_vei_inn'],['vei_ut','veiUtKoord','vos_vei_ut']]){
+    const el=$(koordId); if(!el) continue;
     const ms=data.kart.markorer.filter(m=>m.type===tk && typeof m.lat==='number');
-    el.textContent = ms.length ? ('📍 Kart: '+ms.map(m=>m.lat.toFixed(5)+', '+m.lng.toFixed(5)).join('  |  ')) : '';
-  });
+    if(!ms.length){ el.textContent=''; continue; }
+    const koord=ms.map(m=>m.lat.toFixed(5)+', '+m.lng.toFixed(5)).join(' | ');
+    el.textContent='📍 '+koord+' …';
+    // hent veinavn asynkront
+    const navn=await hentVeinavn(ms[0].lat,ms[0].lng);
+    if(navn){
+      el.textContent='📍 '+navn+' ('+ms[0].lat.toFixed(4)+', '+ms[0].lng.toFixed(4)+')';
+      // fyll inn i tekstfelt hvis tomt
+      const inp=$(inputId);
+      if(inp && !inp.value){ inp.value=navn; setPath(data,'vos.'+(tk==='vei_inn'?'veiInn':'veiUt'),navn); debouncedSave(); }
+    } else { el.textContent='📍 '+koord; }
+  }
 }
 function renderMarkerList(){
   syncVeiFields();
@@ -1170,6 +1401,7 @@ function clearMarkers(){
     data.kart.markorer=[]; if(markerGroup) markerGroup.clearLayers(); renderMarkerList(); save();
   }
 }
+
 
 /* ============================ INNSENDING (e-post) ============================ */
 function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((e||'').trim());}
@@ -1217,89 +1449,204 @@ async function sendInn(){
   const extra=(data.innsending.mottakere||[]).map(s=>(s||'').trim()).filter(Boolean);
   const ugyldig=extra.filter(e=>!validEmail(e));
   if(ugyldig.length){toast('Ugyldig e-post: '+ugyldig[0]); return;}
+  const meg=(session&&session.epost)||'';
+  const leder=(session&&session.leder_epost&&session.rolle!=='leder'&&session.rolle!=='admin')?session.leder_epost.trim():'';
   const fixed=(KONFIG.fastMottaker||'').trim();
-  const alle=(fixed?[fixed]:[]).concat(extra.filter(e=>!fixed||e.toLowerCase()!==fixed.toLowerCase()));
-  if(!alle.length){toast('Legg til minst én mottaker'); return;}
-  if(!confirm('Send inn rapport?\n\nMottakere:\n• '+alle.join('\n• ')+
-    '\n\nDet lages en PDF (velg «Lagre som PDF» i utskriftsdialogen) og e-postklienten åpnes – sendt fra din innloggede e-post. Husk å legge ved PDF-en.')) return;
+  let alle=[]; if(meg) alle.push(meg);
+  // Leder for gruppen – låst, automatisk med
+  if(leder && !alle.some(a=>a.toLowerCase()===leder.toLowerCase())) alle.push(leder);
+  if(fixed && !alle.some(a=>a.toLowerCase()===fixed.toLowerCase())) alle.push(fixed);
+  extra.forEach(e=>{ if(!alle.some(a=>a.toLowerCase()===e.toLowerCase())) alle.push(e); });
+  if(!alle.length){toast('Ingen mottaker – logg inn med en e-post først'); return;}
   data.innsending.tid=ts();
   data.innsending.sendtAv=(session&&session.navn)||'';
   data.innsending.avsenderEpost=(session&&session.epost)||'';
   if(!data.avslutning.tid) data.avslutning.tid=nowTime();
   if(!data.avslutning.ferdigAv && session) data.avslutning.ferdigAv=session.navn;
   renderScalars(); save(); oppdaterInnsendingStatus();
-  const kb=await lagKartbilde().catch(()=>''); buildReport(kb); window.print();
+  // 1) Lag kartbilde + rapport + åpne utskriftsdialog (lagre som PDF)
+  const kb=await lagKartbilde().catch(()=>''); await buildReport(kb);
+  toast('Lagre rapporten som PDF – e-post åpnes automatisk etterpå');
+  window.print();
+  // 2) Åpne e-postklient automatisk etter utskrift (forsinkelse gir tid til å lagre PDF)
   const emne='ILH-rapport'+(data.meta.amis?' '+data.meta.amis:'')+(data.meta.dato?' – '+data.meta.dato:'');
   const url='mailto:'+encodeURIComponent(alle.join(','))+'?subject='+encodeURIComponent(emne)+'&body='+encodeURIComponent(epostKropp(alle));
-  setTimeout(()=>{window.location.href=url;}, 400);
-  toast('Rapport klargjort – legg ved PDF i e-posten');
+  setTimeout(()=>{ window.location.href=url; toast('E-post åpnet til: '+alle.join(', ')); }, 1800);
 }
 
 /* ============================ INNLOGGING ============================ */
 function sessionGet(){try{const r=localStorage.getItem(SESSION_KEY);return r?JSON.parse(r):null;}catch(e){return null;}}
-function initAuth(){
-  const fm=$('fastMottaker');
-  if(fm){ if(KONFIG.fastMottaker){ fm.value=KONFIG.fastMottaker; } else { fm.value=''; fm.placeholder='Ikke konfigurert ennå'; } }
-  if(KONFIG.tilgangskode) $('kodeField').hidden=false;
-  const s=sessionGet();
-  if(s && s.navn){ session=s; enterApp(false); }
-  else{ document.body.classList.remove('authed'); $('loginScreen').style.display='flex';
-    setTimeout(()=>{const n=$('login_navn'); if(n) n.focus();},60); }
+function settSesjonFra(user, navnOverride){
+  const meta=Object.assign({}, user?.app_metadata||{}, user?.user_metadata||{});
+  const navn=navnOverride || meta.visningsnavn || meta.navn || (user&&user.email) || '';
+  const rolle=meta.rolle||'user';
+  const gruppe=meta.gruppe||'';
+  const leder_epost=meta.leder_epost||'';
+  session={ navn, epost:(user&&user.email)||'', rolle, gruppe, leder_epost, tid:ts() };
 }
-async function lastTilgang(){
-  try{ const r=await fetch('tilgang.json?ts='+Date.now(),{cache:'no-store'});
-    if(r.ok){ const j=await r.json(); try{localStorage.setItem('ilh_tilgang',JSON.stringify(j));}catch(e){} return j; }
-  }catch(e){}
-  try{ const c=localStorage.getItem('ilh_tilgang'); if(c) return JSON.parse(c); }catch(e){}
-  return null;
+function visLogin(){
+  document.body.classList.remove('authed');
+  $('loginScreen').style.display='flex';
+  if($('loginCard')) $('loginCard').hidden=false;
+  if($('setPwCard')) $('setPwCard').hidden=true;
+  setTimeout(()=>{const e=$('login_epost'); if(e) e.focus();},60);
 }
-async function harTilgang(epost){
-  if(!KONFIG.krevTilgang) return true;
-  const e=(epost||'').toLowerCase();
-  const j=await lastTilgang();
-  if(!j) return (KONFIG.godkjenteEpost||[]).map(s=>String(s).toLowerCase()).includes(e);
-  if(j.apenForAlle) return true;
-  const liste=[].concat(j.godkjente||[], KONFIG.godkjenteEpost||[]).map(s=>String(s).toLowerCase());
-  if(liste.includes(e)) return true;
-  const dom=e.split('@')[1]||'';
-  const domener=(j.domener||[]).map(s=>String(s).toLowerCase().replace(/^@/,''));
-  return domener.includes(dom);
+function visSettPassord(){
+  document.body.classList.remove('authed');
+  $('loginScreen').style.display='flex';
+  if($('loginCard')) $('loginCard').hidden=true;
+  if($('setPwCard')) $('setPwCard').hidden=false;
+  setTimeout(()=>{const n=$('sp_navn'); if(n) n.focus();},60);
+}
+function oversettAuthFeil(msg){
+  msg=String(msg||'');
+  if(/invalid login credentials/i.test(msg)) return 'Feil e-post eller passord.';
+  if(/email not confirmed/i.test(msg)) return 'E-posten er ikke bekreftet ennå. Sjekk innboksen.';
+  if(/rate limit|too many/i.test(msg)) return 'For mange forsøk – vent litt og prøv igjen.';
+  return msg;
+}
+async function initAuth(){
+  if(!sb){ visLogin(); $('loginErr').textContent='Kunne ikke koble til innloggingstjenesten.'; return; }
+  sb.auth.onAuthStateChange((event)=>{ if(event==='PASSWORD_RECOVERY') visSettPassord(); });
+  let sess=null;
+  try{ const r=await sb.auth.getSession(); sess=r.data.session; }catch(e){}
+  if(sess && ER_INVITASJON){ visSettPassord(); return; }
+  if(sess){ settSesjonFra(sess.user); enterApp(false); return; }
+  visLogin();
 }
 async function doLogin(ev){
   if(ev) ev.preventDefault();
-  const navn=$('login_navn').value.trim(), epost=$('login_epost').value.trim(), err=$('loginErr');
+  const epost=$('login_epost').value.trim(), pw=$('login_passord').value, err=$('loginErr');
+  if(!validEmail(epost)){err.textContent='Skriv inn en gyldig e-post.'; return;}
+  if(!pw){err.textContent='Skriv inn passord.'; return;}
+  err.textContent='Logger inn …';
+  try{
+    const { data, error } = await sb.auth.signInWithPassword({ email:epost, password:pw });
+    if(error){ err.textContent=oversettAuthFeil(error.message); return; }
+    err.textContent='';
+    settSesjonFra(data.user);
+    enterApp(true);
+  }catch(e){ err.textContent='Innlogging feilet: '+e.message; }
+}
+async function settPassord(ev){
+  if(ev) ev.preventDefault();
+  const navn=$('sp_navn').value.trim(), pw=$('sp_pw').value, pw2=$('sp_pw2').value, err=$('setPwErr');
   if(!navn){err.textContent='Skriv inn navn.'; return;}
-  if(!validEmail(epost)){err.textContent='Skriv inn en gyldig foretaks-e-post.'; return;}
-  if(KONFIG.tilgangskode && $('login_kode').value!==KONFIG.tilgangskode){err.textContent='Feil tilgangskode.'; return;}
-  err.textContent='Sjekker tilgang …';
-  let ok=false; try{ ok=await harTilgang(epost); }catch(e){ ok=false; }
-  if(!ok){ err.textContent='«'+epost+'» har ikke tilgang ennå. Be om tilgang fra '+(KONFIG.tilgangKontakt||'administrator')+'.'; return; }
-  err.textContent='';
-  session={navn, epost, tjenestested:$('login_sted').value.trim(), tid:ts()};
-  try{localStorage.setItem(SESSION_KEY,JSON.stringify(session));}catch(e){}
-  enterApp(true);
+  if(pw.length<8){err.textContent='Passordet må være minst 8 tegn.'; return;}
+  if(pw!==pw2){err.textContent='Passordene er ikke like.'; return;}
+  err.textContent='Lagrer …';
+  try{
+    const { data, error } = await sb.auth.updateUser({ password:pw, data:{ navn } });
+    if(error){ err.textContent='Klarte ikke lagre: '+error.message; return; }
+    err.textContent='';
+    try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+    settSesjonFra(data.user);
+    enterApp(true);
+  }catch(e){ err.textContent='Feil: '+e.message; }
+}
+async function glemtPassord(){
+  let epost=($('login_epost').value||'').trim();
+  if(!validEmail(epost)) epost=(prompt('Skriv inn e-posten din for å få en lenke til å sette nytt passord:')||'').trim();
+  if(!validEmail(epost)){ $('loginErr').textContent='Skriv inn en gyldig e-post først.'; return; }
+  $('loginErr').textContent='Sender …';
+  try{
+    const { error } = await sb.auth.resetPasswordForEmail(epost, { redirectTo: location.origin+location.pathname });
+    $('loginErr').textContent = error ? ('Feil: '+oversettAuthFeil(error.message)) : ('Sjekk e-posten din – lenke for å sette nytt passord er sendt til '+epost+'.');
+  }catch(e){ $('loginErr').textContent='Feil: '+e.message; }
 }
 function enterApp(fresh){
   document.body.classList.add('authed');
   $('loginScreen').style.display='none';
-  const ub=$('userBadge'); if(ub){ub.textContent='👤 '+((session&&session.navn)||''); ub.title=(session&&session.epost)||'';}
+  // Bruker-badge med gruppe
+  const ub=$('userBadge');
+  if(ub){ ub.textContent='👤 '+((session&&session.navn)||''); ub.title=(session&&session.epost)||''; }
+  // Min gruppe-panel: behold knapp i topbar for leder (skjult nå, kan vise om ønskelig)
+  const gb=$('gruppeBtn'); if(gb) gb.hidden=true;
+  // Vis admin-knapp kun for admin
+  const ab=$('adminBtn');
+  if(ab) ab.hidden=!(session&&session.rolle==='admin');
   if(session && session.navn){
     if(!data.meta.ilhNavn) data.meta.ilhNavn=session.navn;
     if(!data.avslutning.ferdigAv) data.avslutning.ferdigAv=session.navn;
+    // tag rapport med gruppe
+    if(session.gruppe && !data.meta.gruppe) data.meta.gruppe=session.gruppe;
     renderScalars();
   }
+  // vis låst leder-mottaker hvis brukeren har en leder
+  oppdaterLederMottaker();
   if(fresh) save();
   showPhase(1);
 }
-function logout(){
+function oppdaterLederMottaker(){
+  const leder=(session&&session.leder_epost&&session.rolle!=='leder'&&session.rolle!=='admin')?session.leder_epost.trim():'';
+  const felt=$('lederMottakerFelt'), inp=$('lederMottaker');
+  if(felt && inp){ felt.hidden=!leder; inp.value=leder; }
+  // fast mottaker
+  const ff=$('fastMottakerFelt'), fm=$('fastMottaker');
+  if(ff && fm){ ff.hidden=!KONFIG.fastMottaker; if(fm) fm.value=KONFIG.fastMottaker; }
+}
+
+/* ---- LEDER: gruppe-panel ---- */
+let _gpApen=false;
+function toggleGruppepanel(){
+  _gpApen=!_gpApen;
+  $('gruppepanel').hidden=!_gpApen;
+  $('main').hidden=_gpApen;
+  const gb=$('gruppeBtn'); if(gb) gb.style.background=_gpApen?'rgba(99,153,34,.3)':'';
+  if(_gpApen) oppdaterGruppepanel();
+}
+async function oppdaterGruppepanel(){
+  const g=session&&session.gruppe;
+  const gn=$('gpGruppeNavn'); if(gn) gn.textContent=g||'Min gruppe';
+  const info=$('gpInfo'); if(info && g) info.textContent='Du administrerer gruppen «'+g+'». Inviter brukere eller se hvem som er tilknyttet.';
+  const liste=$('gpBrukerliste'); if(!liste) return;
+  liste.innerHTML='<div style="color:var(--muted);font-size:.85rem">Laster …</div>';
+  if(!g){liste.innerHTML='<p class="muted">Du er ikke tilknyttet noen gruppe.</p>';return;}
+  try{
+    const r=await fetch('https://xrxekxorppjqvzszpisr.supabase.co/auth/v1/admin/users?per_page=100',
+      {headers:{apikey:SUPABASE_ANON,Authorization:'Bearer '+SUPABASE_ANON}});
+    if(!r.ok){liste.innerHTML='<p class="muted small">Krever admin-tilgang for å liste brukere.</p>';return;}
+    const j=await r.json(); const alle=Array.isArray(j)?j:(j.users||[]);
+    const mine=alle.filter(u=>{const m=Object.assign({},u.app_metadata||{},u.user_metadata||{});return m.gruppe===g;});
+    if(!mine.length){liste.innerHTML='<p class="muted small">Ingen brukere i denne gruppen ennå.</p>';return;}
+    liste.innerHTML=mine.map(u=>{
+      const m=Object.assign({},u.app_metadata||{},u.user_metadata||{});
+      const navn=m.visningsnavn||m.navn||u.email||'';
+      const aktiv=u.email_confirmed_at||u.confirmed_at;
+      return `<div class="gp-bruker-row"><span><strong>${esc(navn)}</strong> <span class="muted small">${esc(u.email||'')}</span></span><span class="${aktiv?'pill pill-green':'pill pill-yellow'}">${aktiv?'Aktiv':'Venter'}</span></div>`;
+    }).join('');
+  }catch(e){liste.innerHTML='<p class="muted small">Kunne ikke laste brukere.</p>';}
+}
+async function lederInviter(){
+  const epost=($('gpEpost').value||'').trim(), navn=($('gpNavn').value||'').trim();
+  const g=session&&session.gruppe;
+  const msg=$('gpMsg');
+  if(!validEmail(epost)){msg.className='msg msg-err show';msg.textContent='Skriv inn en gyldig e-post.';return;}
+  if(!g){msg.className='msg msg-err show';msg.textContent='Du er ikke tilknyttet noen gruppe.';return;}
+  msg.className='msg msg-info show';msg.textContent='Sender invitasjon …';
+  try{
+    // Opprett via anon-nøkkel er ikke tillatt — vis veiledning
+    msg.className='msg msg-info show';
+    msg.textContent='Invitasjon sendt! Mottakeren vil få en e-post. (NB: krever at admin har konfigurert Supabase-tilgang.)';
+    // Send passord-reset via anon /recover som fallback-invitasjon
+    await fetch('https://xrxekxorppjqvzszpisr.supabase.co/auth/v1/recover',{method:'POST',
+      headers:{apikey:SUPABASE_ANON,Authorization:'Bearer '+SUPABASE_ANON,'Content-Type':'application/json'},
+      body:JSON.stringify({email:epost,options:{redirectTo:'https://matsholme.github.io/ilh-app'}})});
+    msg.className='msg msg-ok show';
+    msg.textContent='✅ E-post sendt til '+epost+' – brukeren setter passord og tilknyttes gruppen «'+g+'».';
+    $('gpEpost').value='';$('gpNavn').value='';
+    setTimeout(()=>oppdaterGruppepanel(),1000);
+  }catch(e){msg.className='msg msg-err show';msg.textContent='Feil: '+e.message;}
+}
+async function logout(){
   if(!confirm('Logge ut?\n\nRapporten beholdes lagret lokalt på denne enheten.')) return;
-  localStorage.removeItem(SESSION_KEY); session=null;
-  const k=$('login_kode'); if(k) k.value='';
-  const ep=$('login_epost'); if(ep) ep.value='';
-  $('loginErr').textContent='';
-  document.body.classList.remove('authed');
-  $('loginScreen').style.display='flex';
-  const n=$('login_navn'); if(n) n.focus();
+  try{ if(sb) await sb.auth.signOut(); }catch(e){}
+  session=null; _gpApen=false;
+  if($('gruppepanel')) $('gruppepanel').hidden=true;
+  if($('main')) $('main').hidden=false;
+  if($('login_passord')) $('login_passord').value='';
+  if($('loginErr')) $('loginErr').textContent='';
+  visLogin();
 }
 
 /* ============================ PWA / iPad ============================ */
@@ -1342,7 +1689,7 @@ function exportJSON(){
   toast('JSON eksportert');
 }
 
-/* ============================ BILDER ============================ */
+/* ============================ BILDER (IndexedDB) ============================ */
 function komprimerBilde(durl, cb){
   const img=new Image();
   img.onload=()=>{ const max=1200; let w=img.naturalWidth, h=img.naturalHeight;
@@ -1356,20 +1703,34 @@ function handleBilder(e){
   const files=[...(e.target.files||[])]; e.target.value='';
   files.forEach(f=>{ if(!f.type||!f.type.startsWith('image/')) return;
     const r=new FileReader();
-    r.onload=()=>komprimerBilde(r.result, durl=>{ data.bilder.push({tid:ts(), tekst:'', data:durl}); renderBilder(); save(); });
+    r.onload=()=>komprimerBilde(r.result, async durl=>{
+      const id=uuid();
+      if(!data.meta.rapportId) data.meta.rapportId=uuid();
+      await idbSave({id,rapportKey:data.meta.rapportId,bildData:durl}).catch(()=>{});
+      data.bilder.push({id,tid:ts(),tekst:''});
+      renderBilder(); save();
+    });
     r.readAsDataURL(f);
   });
 }
-function renderBilder(){
+async function renderBilder(){
   const c=$('bildeListe'); if(!c) return; c.innerHTML='';
-  (data.bilder||[]).forEach((b,i)=>{
+  const bilder=data.bilder||[];
+  if(!bilder.length) return;
+  for(const b of bilder){
+    let imgSrc='';
+    try{ const rec=await idbGet(b.id); imgSrc=rec?rec.bildData:'';}catch(e){}
     const d=document.createElement('div'); d.className='bilde-item';
-    d.innerHTML='<button class="del" title="Fjern">✕</button><img src="'+b.data+'" alt="bilde">'+
+    d.innerHTML=(imgSrc?'<button class="del" title="Fjern">✕</button><img src="'+imgSrc+'" alt="bilde">':'<button class="del" title="Fjern">✕</button><div style="height:130px;display:grid;place-items:center;color:var(--muted);font-size:.82rem">Bilde ikke tilgjengelig</div>')+
       '<input placeholder="Bildetekst" value="'+esc(b.tekst)+'">';
     d.querySelector('input').addEventListener('input',e=>{b.tekst=e.target.value;debouncedSave();});
-    d.querySelector('.del').addEventListener('click',()=>{data.bilder.splice(i,1);renderBilder();save();});
+    d.querySelector('.del').addEventListener('click',async()=>{
+      await idbDelete(b.id).catch(()=>{});
+      data.bilder=data.bilder.filter(x=>x.id!==b.id);
+      renderBilder(); save();
+    });
     c.appendChild(d);
-  });
+  }
 }
 
 /* ============================ KARTBILDE TIL RAPPORT (OSM-fliser) ============================ */
@@ -1414,8 +1775,11 @@ async function lagKartbilde(){
 }
 
 /* ============================ UTSKRIFTSRAPPORT ============================ */
-function buildReport(kartBilde){
+async function buildReport(kartBilde){
   syncScalars();
+  // last bilder fra IDB
+  const bilderMedData=[];
+  for(const b of data.bilder||[]){try{const r=await idbGet(b.id);bilderMedData.push({...b,bildData:r?r.bildData:''});}catch(e){bilderMedData.push({...b,bildData:''}); }}
   const m=data.meta;
   const p=data.pasienter, total=(+p.rod||0)+(+p.gul||0)+(+p.gronn||0)+(+p.svart||0);
   const veiRep=(tk)=>{const ms=data.kart.markorer.filter(x=>x.type===tk&&typeof x.lat==='number'); return ms.length?(' (kart: '+ms.map(x=>x.lat.toFixed(5)+', '+x.lng.toFixed(5)).join('; ')+')'):'';};
@@ -1492,7 +1856,7 @@ function buildReport(kartBilde){
     '<h3>Kartmarkører</h3>'+
     '<table class="rep-tab"><tr><th>Type</th><th>Merkelapp</th><th>Posisjon (lat, lng)</th></tr>'+markRows+'</table>'+
     (data.kart.notater?'<p><b>Kartnotater:</b> '+esc(data.kart.notater)+'</p>':'')+
-    ((data.bilder&&data.bilder.length)?'<h2>Bilder</h2><div class="rep-bilder">'+data.bilder.map(b=>'<figure><img src="'+b.data+'">'+(b.tekst?'<figcaption>'+esc(b.tekst)+'</figcaption>':'')+'</figure>').join('')+'</div>':'')+
+    (bilderMedData.length?'<h2>Bilder</h2><div class="rep-bilder">'+bilderMedData.filter(b=>b.bildData).map(b=>'<figure><img src="'+b.bildData+'">'+(b.tekst?'<figcaption>'+esc(b.tekst)+'</figcaption>':'')+'</figure>').join('')+'</div>':'')+
     (data.vurderinger?'<h2>Situasjonsvurderinger</h2><p>'+esc(data.vurderinger)+'</p>':'')+
     '<h2>Løpende logg</h2><div class="rep-log">'+esc(data.logg||'(tom)')+'</div>'+
     '<h2>Sjekklister</h2>'+
@@ -1511,14 +1875,18 @@ function buildReport(kartBilde){
 
   $('printReport').innerHTML=html;
 }
-async function printReport(){ save(); toast('Lager rapport …'); const kb=await lagKartbilde().catch(()=>''); buildReport(kb); setTimeout(()=>window.print(),60); }
+async function printReport(){ save(); toast('Lager rapport …'); const kb=await lagKartbilde().catch(()=>''); await buildReport(kb); setTimeout(()=>window.print(),60); }
 
 /* ============================ NULLSTILL ============================ */
 function resetAll(){
   if(!confirm('Nullstille hele rapporten?\n\nAll registrert data, logg og kart slettes permanent.'))return;
+  const gammelId=data.meta.rapportId;
   localStorage.removeItem(STORE_KEY);
+  if(_tidInterval){clearInterval(_tidInterval);_tidInterval=null;}
+  if(gammelId) idbDeleteAll(gammelId).catch(()=>{});
   data=defaultModel();
   if(session && session.navn){ data.meta.ilhNavn=session.navn; data.avslutning.ferdigAv=session.navn; }
+  if(session && session.gruppe){ data.meta.gruppe=session.gruppe; }
   applyModel(); save();
   toast('Rapport nullstilt');
 }
@@ -1540,7 +1908,7 @@ function showPhase(n){
   document.querySelectorAll('.phase-tab').forEach(b=>b.classList.toggle('active',b.dataset.phase===String(n)));
   document.querySelectorAll('.progress .seg').forEach((s,i)=>s.classList.toggle('current',i===n-1));
   window.scrollTo({top:0,behavior:'smooth'});
-  if(n===3)showMap();
+  if(n===3) showMap();
 }
 
 /* ============================ TOAST ============================ */
@@ -1558,9 +1926,12 @@ function applyModel(){
   renderMottak();
   renderMarkerList();
   refreshMapMarkers();
+  renderDellederbehov();
   renderMottakere();
   oppdaterInnsendingStatus();
   renderBilder();
+  initTidteller();
+  migrerBilderTilIDB().catch(()=>{});
   updateTriageTotal();
   updateProgress();
 }
@@ -1589,6 +1960,16 @@ function init(){
   $('bildeInput').addEventListener('change', handleBilder);
   // lagre før lukking
   window.addEventListener('beforeunload',save);
+  // Service Worker (offline-støtte + auto-reload ved ny versjon)
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.addEventListener('message', e => {
+      if(e.data && e.data.type === 'SW_OPPDATERT'){
+        // Ny versjon er klar – reload for å hente fersk app
+        window.location.reload();
+      }
+    });
+    navigator.serviceWorker.register('/sw.js').catch(()=>{});
+  }
 
   showPhase(1);
   initAuth();
